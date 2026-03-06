@@ -1,0 +1,67 @@
+[*] Start mutation process:
+   - targets: mutpy/result_132_BigCodeBench_238/result_132_BigCodeBench_238.py
+   - tests: mutpy/result_132_BigCodeBench_238/test_result_132_BigCodeBench_238.py
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[*] 5 tests passed:
+   - test_result_132_BigCodeBench_238 [0.22833 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_132_BigCodeBench_238: 
+--------------------------------------------------------------------------------
+  31:     
+  32:     return (df_unique, ax)
+  33: 
+  34: 
+- 35: if __name__ == '__main__':
++ 35: if not (__name__ == '__main__'):
+  36:     data = pd.DataFrame([\
+  37:         {'Name': 'James', 'Age': 30, 'Score': 85}, \
+  38:         {'Name': 'James', 'Age': 35, 'Score': 90}, \
+  39:         {'Name': 'Lily', 'Age': 28, 'Score': 92}, \
+--------------------------------------------------------------------------------
+Figure(640x480)
+    Name       Age     Score
+0  James -0.797724 -0.285365
+2   Lily -1.025645  1.312679
+3    Sam  0.341882  0.399511
+4   Nick  1.481487 -1.426825
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.06695 s] survived
+   - [#   2] ROR result_132_BigCodeBench_238: 
+--------------------------------------------------------------------------------
+  31:     
+  32:     return (df_unique, ax)
+  33: 
+  34: 
+- 35: if __name__ == '__main__':
++ 35: if __name__ != '__main__':
+  36:     data = pd.DataFrame([\
+  37:         {'Name': 'James', 'Age': 30, 'Score': 85}, \
+  38:         {'Name': 'James', 'Age': 35, 'Score': 90}, \
+  39:         {'Name': 'Lily', 'Age': 28, 'Score': 92}, \
+--------------------------------------------------------------------------------
+Figure(640x480)
+    Name       Age     Score
+0  James -0.797724 -0.285365
+2   Lily -1.025645  1.312679
+3    Sam  0.341882  0.399511
+4   Nick  1.481487 -1.426825
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.07018 s] survived
+[*] Mutation score [1.29941 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

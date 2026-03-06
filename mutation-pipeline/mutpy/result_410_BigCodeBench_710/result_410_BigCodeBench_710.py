@@ -1,0 +1,31 @@
+import pandas as pd
+from sklearn.preprocessing import MinMaxScaler
+
+def task_func(data_path):
+    """
+    Normalizes a dataset from a .csv file.
+    
+    Parameters:
+    - data_path (str): The path to the csv data file.
+
+    Returns:
+    - df (DataFrame): The normalized dataset.
+
+    Requirements:
+    - pandas
+    - sklearn
+    
+    Example:
+    >>> df = task_func('path_to_data_file.csv')
+    """
+    # Load the dataset
+    df = pd.read_csv(data_path)
+    
+    # Initialize the MinMaxScaler
+    scaler = MinMaxScaler()
+    
+    # Fit and transform the data
+    # Assuming all columns are numeric and need to be normalized
+    df_normalized = pd.DataFrame(scaler.fit_transform(df), columns=df.columns)
+    
+    return df_normalized

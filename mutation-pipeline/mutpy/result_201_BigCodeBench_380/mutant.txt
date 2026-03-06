@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_201_BigCodeBench_380/result_201_BigCodeBench_380.py
+   - tests: mutpy/result_201_BigCodeBench_380/test_result_201_BigCodeBench_380.py
+[*] Tests failed:
+   - fail in test_case_1 (test_result_201_BigCodeBench_380.TestCases) - NameError: name 'os' is not defined

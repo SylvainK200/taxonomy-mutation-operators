@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_443_BigCodeBench_763/result_443_BigCodeBench_763.py
+   - tests: mutpy/result_443_BigCodeBench_763/test_result_443_BigCodeBench_763.py
+[*] Tests failed:
+   - fail in test_case_1 (test_result_443_BigCodeBench_763.TestCases) - NameError: name 'json' is not defined

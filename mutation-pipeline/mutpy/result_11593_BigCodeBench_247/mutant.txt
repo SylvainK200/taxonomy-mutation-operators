@@ -1,0 +1,136 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11593_BigCodeBench_247/result_11593_BigCodeBench_247.py
+   - tests: mutpy/result_11593_BigCodeBench_247/test_result_11593_BigCodeBench_247.py
+[*] 5 tests passed:
+   - test_result_11593_BigCodeBench_247 [0.00688 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOD result_11593_BigCodeBench_247: 
+--------------------------------------------------------------------------------
+   49:     df = pd.DataFrame(data, columns=['Normalized Value'])
+   50:     
+   51:     
+   52:     scaler = StandardScaler()
+-  53:     df['Normalized Value'] = scaler.fit_transform(df['Normalized Value'].values.reshape(-1, 1))
++  53:     df['Normalized Value'] = scaler.fit_transform(df['Normalized Value'].values.reshape(1, 1))
+   54:     
+   55:     return df
+   56: 
+   57: if __name__ == '__main__':
+--------------------------------------------------------------------------------
+[0.01235 s] killed by test_custom_parameters (test_result_11593_BigCodeBench_247.TestCases)
+   - [#   2] AOR result_11593_BigCodeBench_247: 
+--------------------------------------------------------------------------------
+   49:     df = pd.DataFrame(data, columns=['Normalized Value'])
+   50:     
+   51:     
+   52:     scaler = StandardScaler()
+-  53:     df['Normalized Value'] = scaler.fit_transform(df['Normalized Value'].values.reshape(-1, 1))
++  53:     df['Normalized Value'] = scaler.fit_transform(df['Normalized Value'].values.reshape(+1, 1))
+   54:     
+   55:     return df
+   56: 
+   57: if __name__ == '__main__':
+--------------------------------------------------------------------------------
+[0.00971 s] killed by test_custom_parameters (test_result_11593_BigCodeBench_247.TestCases)
+   - [#   3] COI result_11593_BigCodeBench_247: 
+--------------------------------------------------------------------------------
+   35:     >>> normalized_data = task_func(5000, 5, 5)
+   36:     >>> print(normalized_data[\'Normalized Value\'][0])
+   37:     0.0
+   38:     '''
+-  39:     if max_value < min_value:
++  39:     if not (max_value < min_value):
+   40:         raise ValueError('max_value must be greater than or equal to min_value')
+   41:     
+   42:     
+   43:     data = [random.uniform(min_value, max_value) for _ in range(n_data_points)]
+--------------------------------------------------------------------------------
+[0.00496 s] killed by test_custom_parameters (test_result_11593_BigCodeBench_247.TestCases)
+   - [#   4] COI result_11593_BigCodeBench_247: 
+--------------------------------------------------------------------------------
+   53:     df['Normalized Value'] = scaler.fit_transform(df['Normalized Value'].values.reshape(-1, 1))
+   54:     
+   55:     return df
+   56: 
+-  57: if __name__ == '__main__':
++  57: if not (__name__ == '__main__'):
+   58:     
+   59:     random.seed(0)
+   60:     normalized_data = task_func(N_DATA_POINTS, MIN_VALUE, MAX_VALUE)
+   61:     print(normalized_data['Normalized Value'][0])
+--------------------------------------------------------------------------------
+1.1782416413301664
+-1.259267531415111
+1.580864030163736
+-0.9043408531342207
+-0.924219741727673
+0.42610871898784014
+0.9954864227415761
+-0.5865816367500237
+-0.9428233869582695
+-0.11752822131353209
+0.24421694869335517
+-0.15198359082548302
+-0.10419328720993325
+[0.01295 s] survived
+   - [#   5] ROR result_11593_BigCodeBench_247: 
+--------------------------------------------------------------------------------
+   35:     >>> normalized_data = task_func(5000, 5, 5)
+   36:     >>> print(normalized_data[\'Normalized Value\'][0])
+   37:     0.0
+   38:     '''
+-  39:     if max_value < min_value:
++  39:     if max_value > min_value:
+   40:         raise ValueError('max_value must be greater than or equal to min_value')
+   41:     
+   42:     
+   43:     data = [random.uniform(min_value, max_value) for _ in range(n_data_points)]
+--------------------------------------------------------------------------------
+[0.00555 s] killed by test_custom_parameters (test_result_11593_BigCodeBench_247.TestCases)
+   - [#   6] ROR result_11593_BigCodeBench_247: 
+--------------------------------------------------------------------------------
+   35:     >>> normalized_data = task_func(5000, 5, 5)
+   36:     >>> print(normalized_data[\'Normalized Value\'][0])
+   37:     0.0
+   38:     '''
+-  39:     if max_value < min_value:
++  39:     if max_value <= min_value:
+   40:         raise ValueError('max_value must be greater than or equal to min_value')
+   41:     
+   42:     
+   43:     data = [random.uniform(min_value, max_value) for _ in range(n_data_points)]
+--------------------------------------------------------------------------------
+[0.01711 s] survived
+   - [#   7] ROR result_11593_BigCodeBench_247: 
+--------------------------------------------------------------------------------
+   53:     df['Normalized Value'] = scaler.fit_transform(df['Normalized Value'].values.reshape(-1, 1))
+   54:     
+   55:     return df
+   56: 
+-  57: if __name__ == '__main__':
++  57: if __name__ != '__main__':
+   58:     
+   59:     random.seed(0)
+   60:     normalized_data = task_func(N_DATA_POINTS, MIN_VALUE, MAX_VALUE)
+   61:     print(normalized_data['Normalized Value'][0])
+--------------------------------------------------------------------------------
+1.1782416413301664
+-1.259267531415111
+1.580864030163736
+-0.9043408531342207
+-0.924219741727673
+0.42610871898784014
+0.9954864227415761
+-0.5865816367500237
+-0.9428233869582695
+-0.11752822131353209
+0.24421694869335517
+-0.15198359082548302
+-0.10419328720993325
+[0.01512 s] survived
+[*] Mutation score [1.17915 s]: 57.1%
+   - all: 7
+   - killed: 4 (57.1%)
+   - survived: 3 (42.9%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

@@ -1,0 +1,82 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11738_BigCodeBench_435/result_11738_BigCodeBench_435.py
+   - tests: mutpy/result_11738_BigCodeBench_435/test_result_11738_BigCodeBench_435.py
+[*] 8 tests passed:
+   - test_result_11738_BigCodeBench_435 [0.01156 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_11738_BigCodeBench_435: 
+--------------------------------------------------------------------------------
+   53:     
+   54:     
+   55:     employee_details_with_job_title = {**\
+   56:         employee_details, \
+-  57:         'Job Title': job_titles[randint(0, len(job_titles) - 1)]}
++  57:         'Job Title': job_titles[randint(0, len(job_titles) + 1)]}
+   58:     
+   59:     
+   60:     
+   61:     data_df = pd.DataFrame(employee_details_with_job_title, index=[0])
+--------------------------------------------------------------------------------
+[0.01058 s] killed by test_case_6 (test_result_11738_BigCodeBench_435.TestCases)
+   - [#   2] COD result_11738_BigCodeBench_435: 
+--------------------------------------------------------------------------------
+   35:     
+   36:     
+   37:     
+   38:     
+-  39:     if name not in ['John', 'Alice', 'Bob', 'Charlie', 'David']:
++  39:     if name in ['John', 'Alice', 'Bob', 'Charlie', 'David']:
+   40:         raise ValueError('Invalid name')
+   41:     
+   42:     
+   43:     employee_details = {\
+--------------------------------------------------------------------------------
+[0.00404 s] killed by test_case_1 (test_result_11738_BigCodeBench_435.TestCases)
+   - [#   3] COI result_11738_BigCodeBench_435: 
+--------------------------------------------------------------------------------
+   35:     
+   36:     
+   37:     
+   38:     
+-  39:     if name not in ['John', 'Alice', 'Bob', 'Charlie', 'David']:
++  39:     if not (name not in ['John', 'Alice', 'Bob', 'Charlie', 'David']):
+   40:         raise ValueError('Invalid name')
+   41:     
+   42:     
+   43:     employee_details = {\
+--------------------------------------------------------------------------------
+[0.00561 s] killed by test_case_1 (test_result_11738_BigCodeBench_435.TestCases)
+   - [#   4] COI result_11738_BigCodeBench_435: 
+--------------------------------------------------------------------------------
+   62:     
+   63:     return data_df
+   64: 
+   65: 
+-  66: if __name__ == '__main__':
++  66: if not (__name__ == '__main__'):
+   67:     
+   68:     random.seed(0)
+   69:     df = task_func('John', 30, 'A10B', 5000.0, 'This is a bio with spaces')
+   70:     print(df)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   5] ROR result_11738_BigCodeBench_435: 
+--------------------------------------------------------------------------------
+   62:     
+   63:     return data_df
+   64: 
+   65: 
+-  66: if __name__ == '__main__':
++  66: if __name__ != '__main__':
+   67:     
+   68:     random.seed(0)
+   69:     df = task_func('John', 30, 'A10B', 5000.0, 'This is a bio with spaces')
+   70:     print(df)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.49164 s]: 100.0%
+   - all: 5
+   - killed: 3 (60.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 2 (40.0%)
+   - timeout: 0 (0.0%)

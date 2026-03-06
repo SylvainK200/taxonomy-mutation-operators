@@ -1,0 +1,54 @@
+[*] Start mutation process:
+   - targets: mutpy/result_230_BigCodeBench_435/result_230_BigCodeBench_435.py
+   - tests: mutpy/result_230_BigCodeBench_435/test_result_230_BigCodeBench_435.py
+[*] 8 tests passed:
+   - test_result_230_BigCodeBench_435 [0.01319 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_230_BigCodeBench_435: 
+--------------------------------------------------------------------------------
+  10:     if name not in valid_names:
+  11:         raise ValueError(f'Name must be one of {valid_names}')
+  12:     
+  13:     
+- 14:     job_title = job_titles[randint(0, len(job_titles) - 1)]
++ 14:     job_title = job_titles[randint(0, len(job_titles) + 1)]
+  15:     
+  16:     
+  17:     data = {\
+  18:         'Name': [name], \
+--------------------------------------------------------------------------------
+[0.01115 s] killed by test_case_3 (test_result_230_BigCodeBench_435.TestCases)
+   - [#   2] COD result_230_BigCodeBench_435: 
+--------------------------------------------------------------------------------
+   6:     valid_names = ['John', 'Alice', 'Bob', 'Charlie', 'David']
+   7:     job_titles = ['Engineer', 'Manager', 'Analyst', 'Developer', 'Tester']
+   8:     
+   9:     
+- 10:     if name not in valid_names:
++ 10:     if name in valid_names:
+  11:         raise ValueError(f'Name must be one of {valid_names}')
+  12:     
+  13:     
+  14:     job_title = job_titles[randint(0, len(job_titles) - 1)]
+--------------------------------------------------------------------------------
+[0.00584 s] killed by test_case_1 (test_result_230_BigCodeBench_435.TestCases)
+   - [#   3] COI result_230_BigCodeBench_435: 
+--------------------------------------------------------------------------------
+   6:     valid_names = ['John', 'Alice', 'Bob', 'Charlie', 'David']
+   7:     job_titles = ['Engineer', 'Manager', 'Analyst', 'Developer', 'Tester']
+   8:     
+   9:     
+- 10:     if name not in valid_names:
++ 10:     if not (name not in valid_names):
+  11:         raise ValueError(f'Name must be one of {valid_names}')
+  12:     
+  13:     
+  14:     job_title = job_titles[randint(0, len(job_titles) - 1)]
+--------------------------------------------------------------------------------
+[0.00527 s] killed by test_case_1 (test_result_230_BigCodeBench_435.TestCases)
+[*] Mutation score [0.34618 s]: 100.0%
+   - all: 3
+   - killed: 3 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

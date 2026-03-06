@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_175_BigCodeBench_328/result_175_BigCodeBench_328.py
+   - tests: mutpy/result_175_BigCodeBench_328/test_result_175_BigCodeBench_328.py
+[*] Tests failed:
+   - fail in test_return_type (test_result_175_BigCodeBench_328.TestCases) - NameError: name 'collections' is not defined

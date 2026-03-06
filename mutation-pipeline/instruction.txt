@@ -1,0 +1,2 @@
+I want you to extract the value of fields all, killed, survived, timeout, incompetent in the content of mutation results. Ensure to take in account only the informations after Mutation score.
+if after the line mutation score do not exist, or the information after Mutation score line do not look like ( - all: value (percentage), - survived: value (percentage)... ), the values fields the value 0

@@ -1,0 +1,94 @@
+[*] Start mutation process:
+   - targets: mutpy/result_248_BigCodeBench_462/result_248_BigCodeBench_462.py
+   - tests: mutpy/result_248_BigCodeBench_462/test_result_248_BigCodeBench_462.py
+[*] 9 tests passed:
+   - test_result_248_BigCodeBench_462 [0.26602 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_248_BigCodeBench_462: 
+--------------------------------------------------------------------------------
+   3: import matplotlib.pyplot as plt
+   4: 
+   5: def task_func(num_rows=100, categories=['a', 'b', 'c', 'd', 'e'], random_seed=42):
+   6:     
+-  7:     if num_rows < 1:
++  7:     if not (num_rows < 1):
+   8:         raise ValueError('num_rows must be at least 1.')
+   9:     
+  10:     
+  11:     random.seed(random_seed)
+--------------------------------------------------------------------------------
+[0.00722 s] killed by test_case_1 (test_result_248_BigCodeBench_462.TestCases)
+   - [#   2] COI result_248_BigCodeBench_462: 
+--------------------------------------------------------------------------------
+  28:     
+  29:     return (df, ax)
+  30: 
+  31: 
+- 32: if __name__ == '__main__':
++ 32: if not (__name__ == '__main__'):
+  33:     (df, ax) = task_func(num_rows=5)
+  34:     print(df)
+  35:     plt.show()
+--------------------------------------------------------------------------------
+  Category  Value
+0        a     18
+1        a     95
+2        c     14
+3        b     87
+4        b     95
+Figure(640x480)
+[0.10619 s] survived
+   - [#   3] ROR result_248_BigCodeBench_462: 
+--------------------------------------------------------------------------------
+   3: import matplotlib.pyplot as plt
+   4: 
+   5: def task_func(num_rows=100, categories=['a', 'b', 'c', 'd', 'e'], random_seed=42):
+   6:     
+-  7:     if num_rows < 1:
++  7:     if num_rows > 1:
+   8:         raise ValueError('num_rows must be at least 1.')
+   9:     
+  10:     
+  11:     random.seed(random_seed)
+--------------------------------------------------------------------------------
+[0.00587 s] killed by test_case_1 (test_result_248_BigCodeBench_462.TestCases)
+   - [#   4] ROR result_248_BigCodeBench_462: 
+--------------------------------------------------------------------------------
+   3: import matplotlib.pyplot as plt
+   4: 
+   5: def task_func(num_rows=100, categories=['a', 'b', 'c', 'd', 'e'], random_seed=42):
+   6:     
+-  7:     if num_rows < 1:
++  7:     if num_rows <= 1:
+   8:         raise ValueError('num_rows must be at least 1.')
+   9:     
+  10:     
+  11:     random.seed(random_seed)
+--------------------------------------------------------------------------------
+[0.10848 s] survived
+   - [#   5] ROR result_248_BigCodeBench_462: 
+--------------------------------------------------------------------------------
+  28:     
+  29:     return (df, ax)
+  30: 
+  31: 
+- 32: if __name__ == '__main__':
++ 32: if __name__ != '__main__':
+  33:     (df, ax) = task_func(num_rows=5)
+  34:     print(df)
+  35:     plt.show()
+--------------------------------------------------------------------------------
+  Category  Value
+0        a     18
+1        a     95
+2        c     14
+3        b     87
+4        b     95
+Figure(640x480)
+[0.11357 s] survived
+[*] Mutation score [1.21345 s]: 40.0%
+   - all: 5
+   - killed: 2 (40.0%)
+   - survived: 3 (60.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

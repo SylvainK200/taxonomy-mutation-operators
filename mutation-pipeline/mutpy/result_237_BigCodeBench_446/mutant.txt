@@ -1,0 +1,38 @@
+[*] Start mutation process:
+   - targets: mutpy/result_237_BigCodeBench_446/result_237_BigCodeBench_446.py
+   - tests: mutpy/result_237_BigCodeBench_446/test_result_237_BigCodeBench_446.py
+[*] 7 tests passed:
+   - test_result_237_BigCodeBench_446 [0.34345 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_237_BigCodeBench_446: 
+--------------------------------------------------------------------------------
+  35:     
+  36:     return (X, y, ax)
+  37: 
+  38: 
+- 39: if __name__ == '__main__':
++ 39: if not (__name__ == '__main__'):
+  40:     (X, y, ax) = task_func(n_samples=500, centers=5, random_seed=0)
+  41:     plt.show()
+--------------------------------------------------------------------------------
+Figure(640x480)
+[0.26638 s] survived
+   - [#   2] ROR result_237_BigCodeBench_446: 
+--------------------------------------------------------------------------------
+  35:     
+  36:     return (X, y, ax)
+  37: 
+  38: 
+- 39: if __name__ == '__main__':
++ 39: if __name__ != '__main__':
+  40:     (X, y, ax) = task_func(n_samples=500, centers=5, random_seed=0)
+  41:     plt.show()
+--------------------------------------------------------------------------------
+Figure(640x480)
+[0.26017 s] survived
+[*] Mutation score [1.81836 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

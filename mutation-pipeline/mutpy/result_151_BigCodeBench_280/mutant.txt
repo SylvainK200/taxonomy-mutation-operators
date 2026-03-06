@@ -1,0 +1,7 @@
+[*] Start mutation process:
+   - targets: mutpy/result_151_BigCodeBench_280/result_151_BigCodeBench_280.py
+   - tests: mutpy/result_151_BigCodeBench_280/test_result_151_BigCodeBench_280.py
+Figure(1000x600)
+[0.-0.j 0.-2.j 0.-0.j 0.+2.j]
+[*] Tests failed:
+   - fail in test_case_1 (test_result_151_BigCodeBench_280.TestCases) - NameError: name 'np' is not defined

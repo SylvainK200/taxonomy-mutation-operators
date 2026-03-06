@@ -1,0 +1,138 @@
+[*] Start mutation process:
+   - targets: mutpy/result_124_BigCodeBench_225/result_124_BigCodeBench_225.py
+   - tests: mutpy/result_124_BigCodeBench_225/test_result_124_BigCodeBench_225.py
+[*] 6 tests passed:
+   - test_result_124_BigCodeBench_225 [0.00563 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_124_BigCodeBench_225: 
+--------------------------------------------------------------------------------
+  17:     Raises:
+  18:     - ValueError: If input df is not a DataFrame.
+  19:     """
+  20:     
+- 21:     if not (isinstance(df, pd.DataFrame)):
++ 21:     if isinstance(df, pd.DataFrame):
+  22:         raise ValueError('Input df must be a pandas DataFrame.')
+  23:     
+  24:     
+  25:     modified_df = df.replace(dct)
+--------------------------------------------------------------------------------
+[0.00863 s] killed by test_basic_functionality (test_result_124_BigCodeBench_225.TestCases)
+   - [#   2] COI result_124_BigCodeBench_225: 
+--------------------------------------------------------------------------------
+  17:     Raises:
+  18:     - ValueError: If input df is not a DataFrame.
+  19:     """
+  20:     
+- 21:     if not (isinstance(df, pd.DataFrame)):
++ 21:     if not ((not (isinstance(df, pd.DataFrame)))):
+  22:         raise ValueError('Input df must be a pandas DataFrame.')
+  23:     
+  24:     
+  25:     modified_df = df.replace(dct)
+--------------------------------------------------------------------------------
+[0.01124 s] killed by test_basic_functionality (test_result_124_BigCodeBench_225.TestCases)
+   - [#   3] COI result_124_BigCodeBench_225: 
+--------------------------------------------------------------------------------
+  24:     
+  25:     modified_df = df.replace(dct)
+  26:     
+  27:     
+- 28:     if (plot_histograms and columns is not None):
++ 28:     if not ((plot_histograms and columns is not None)):
+  29:         for column in columns:
+  30:             if column in modified_df.columns:
+  31:                 plt.figure()
+  32:                 modified_df[column].hist()
+--------------------------------------------------------------------------------
+[5.00617 s] timeout
+   - [#   4] COI result_124_BigCodeBench_225: 
+--------------------------------------------------------------------------------
+  26:     
+  27:     
+  28:     if (plot_histograms and columns is not None):
+  29:         for column in columns:
+- 30:             if column in modified_df.columns:
++ 30:             if not (column in modified_df.columns):
+  31:                 plt.figure()
+  32:                 modified_df[column].hist()
+  33:                 plt.title(f'Histogram of {column}')
+  34:                 plt.xlabel(column)
+--------------------------------------------------------------------------------
+[0.19847 s] killed by test_columns_not_in_dataframe (test_result_124_BigCodeBench_225.TestCases)
+   - [#   5] COI result_124_BigCodeBench_225: 
+--------------------------------------------------------------------------------
+  26:     
+  27:     
+  28:     if (plot_histograms and columns is not None):
+  29:         for column in columns:
+- 30:             if column in modified_df.columns:
++ 30:             if column not in modified_df.columns:
+  31:                 plt.figure()
+  32:                 modified_df[column].hist()
+  33:                 plt.title(f'Histogram of {column}')
+  34:                 plt.xlabel(column)
+--------------------------------------------------------------------------------
+[0.19637 s] killed by test_columns_not_in_dataframe (test_result_124_BigCodeBench_225.TestCases)
+   - [#   6] COI result_124_BigCodeBench_225: 
+--------------------------------------------------------------------------------
+  37:     
+  38:     return modified_df
+  39: 
+  40: 
+- 41: if __name__ == '__main__':
++ 41: if not (__name__ == '__main__'):
+  42:     df = pd.DataFrame({'col1': [1, 2, 3, 4], 'col2': [5, 6, 7, 8], 'col3': [9, 10, 11, 12]})
+  43:     dct = {1: 'a', 2: 'b', 3: 'c', 4: 'd', 5: 'e', 6: 'f', 7: 'g', 8: 'h', 9: 'i', 10: 'j', 11: 'k', 12: 'l'}
+  44:     modified_df = task_func(df, dct, columns=['col1', 'col2'], plot_histograms=True)
+  45:     print(modified_df)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+  col1 col2 col3
+0    a    e    i
+1    b    f    j
+2    c    g    k
+3    d    h    l
+[0.01334 s] survived
+   - [#   7] LCR result_124_BigCodeBench_225: 
+--------------------------------------------------------------------------------
+  24:     
+  25:     modified_df = df.replace(dct)
+  26:     
+  27:     
+- 28:     if (plot_histograms and columns is not None):
++ 28:     if (plot_histograms or columns is not None):
+  29:         for column in columns:
+  30:             if column in modified_df.columns:
+  31:                 plt.figure()
+  32:                 modified_df[column].hist()
+--------------------------------------------------------------------------------
+[0.01278 s] survived
+   - [#   8] ROR result_124_BigCodeBench_225: 
+--------------------------------------------------------------------------------
+  37:     
+  38:     return modified_df
+  39: 
+  40: 
+- 41: if __name__ == '__main__':
++ 41: if __name__ != '__main__':
+  42:     df = pd.DataFrame({'col1': [1, 2, 3, 4], 'col2': [5, 6, 7, 8], 'col3': [9, 10, 11, 12]})
+  43:     dct = {1: 'a', 2: 'b', 3: 'c', 4: 'd', 5: 'e', 6: 'f', 7: 'g', 8: 'h', 9: 'i', 10: 'j', 11: 'k', 12: 'l'}
+  44:     modified_df = task_func(df, dct, columns=['col1', 'col2'], plot_histograms=True)
+  45:     print(modified_df)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+  col1 col2 col3
+0    a    e    i
+1    b    f    j
+2    c    g    k
+3    d    h    l
+[0.01371 s] survived
+[*] Mutation score [6.32672 s]: 62.5%
+   - all: 8
+   - killed: 4 (50.0%)
+   - survived: 3 (37.5%)
+   - incompetent: 0 (0.0%)
+   - timeout: 1 (12.5%)

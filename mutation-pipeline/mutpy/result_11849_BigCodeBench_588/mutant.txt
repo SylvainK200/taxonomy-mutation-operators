@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11849_BigCodeBench_588/result_11849_BigCodeBench_588.py
+   - tests: mutpy/result_11849_BigCodeBench_588/test_result_11849_BigCodeBench_588.py
+[*] Tests failed:
+   - fail in test_dataframe_shape (test_result_11849_BigCodeBench_588.TestCases) - NameError: name 'SIZE' is not defined

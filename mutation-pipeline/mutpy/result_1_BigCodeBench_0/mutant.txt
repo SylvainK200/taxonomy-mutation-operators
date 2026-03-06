@@ -1,0 +1,87 @@
+[*] Start mutation process:
+   - targets: mutpy/result_1_BigCodeBench_0/result_1_BigCodeBench_0.py
+   - tests: mutpy/result_1_BigCodeBench_0/test_result_1_BigCodeBench_0.py
+2.5
+[*] 10 tests passed:
+   - test_result_1_BigCodeBench_0 [11.56610 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_1_BigCodeBench_0: 
+--------------------------------------------------------------------------------
+  24:         perm_list = list(perm)
+  25:         shuffle(perm_list)
+  26:         
+  27:         
+- 28:         sum_diff = sum((abs(perm_list[i] - perm_list[i + 1]) for i in range(len(perm_list) - 1)))
++ 28:         sum_diff = sum((abs(perm_list[i] + perm_list[i + 1]) for i in range(len(perm_list) - 1)))
+  29:         
+  30:         
+  31:         sum_of_differences.append(sum_diff)
+  32:     
+--------------------------------------------------------------------------------
+7.833333333333333
+[0.00391 s] killed by test_identical_elements (test_result_1_BigCodeBench_0.TestCases)
+   - [#   2] AOR result_1_BigCodeBench_0: 
+--------------------------------------------------------------------------------
+  24:         perm_list = list(perm)
+  25:         shuffle(perm_list)
+  26:         
+  27:         
+- 28:         sum_diff = sum((abs(perm_list[i] - perm_list[i + 1]) for i in range(len(perm_list) - 1)))
++ 28:         sum_diff = sum((abs(perm_list[i] - perm_list[i - 1]) for i in range(len(perm_list) - 1)))
+  29:         
+  30:         
+  31:         sum_of_differences.append(sum_diff)
+  32:     
+--------------------------------------------------------------------------------
+2.5
+[12.31105 s] survived
+   - [#   3] AOR result_1_BigCodeBench_0: 
+--------------------------------------------------------------------------------
+  24:         perm_list = list(perm)
+  25:         shuffle(perm_list)
+  26:         
+  27:         
+- 28:         sum_diff = sum((abs(perm_list[i] - perm_list[i + 1]) for i in range(len(perm_list) - 1)))
++ 28:         sum_diff = sum((abs(perm_list[i] - perm_list[i + 1]) for i in range(len(perm_list) + 1)))
+  29:         
+  30:         
+  31:         sum_of_differences.append(sum_diff)
+  32:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   4] AOR result_1_BigCodeBench_0: 
+--------------------------------------------------------------------------------
+  30:         
+  31:         sum_of_differences.append(sum_diff)
+  32:     
+  33:     
+- 34:     average_sum_of_differences = sum(sum_of_differences) / len(sum_of_differences)
++ 34:     average_sum_of_differences = sum(sum_of_differences) // len(sum_of_differences)
+  35:     
+  36:     return average_sum_of_differences
+  37: 
+  38: 
+--------------------------------------------------------------------------------
+2
+[0.00553 s] killed by test_custom_list (test_result_1_BigCodeBench_0.TestCases)
+   - [#   5] AOR result_1_BigCodeBench_0: 
+--------------------------------------------------------------------------------
+  30:         
+  31:         sum_of_differences.append(sum_diff)
+  32:     
+  33:     
+- 34:     average_sum_of_differences = sum(sum_of_differences) / len(sum_of_differences)
++ 34:     average_sum_of_differences = sum(sum_of_differences) * len(sum_of_differences)
+  35:     
+  36:     return average_sum_of_differences
+  37: 
+  38: 
+--------------------------------------------------------------------------------
+102
+[0.00461 s] killed by test_custom_list (test_result_1_BigCodeBench_0.TestCases)
+[*] Mutation score [23.98870 s]: 75.0%
+   - all: 5
+   - killed: 3 (60.0%)
+   - survived: 1 (20.0%)
+   - incompetent: 1 (20.0%)
+   - timeout: 0 (0.0%)

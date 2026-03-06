@@ -1,0 +1,64 @@
+[*] Start mutation process:
+   - targets: mutpy/result_6_BigCodeBench_6/result_6_BigCodeBench_6.py
+   - tests: mutpy/result_6_BigCodeBench_6/test_result_6_BigCodeBench_6.py
+[*] 5 tests passed:
+   - test_result_6_BigCodeBench_6 [0.00179 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_6_BigCodeBench_6: 
+--------------------------------------------------------------------------------
+   9:         
+  10:         matching_files = [f for f in files if re.match(pattern, f)]
+  11:         
+  12:         
+- 13:         if not matching_files:
++ 13:         if matching_files:
+  14:             return None
+  15:         
+  16:         
+  17:         full_paths = [os.path.join(log_dir, f) for f in matching_files]
+--------------------------------------------------------------------------------
+An error occurred: max() arg is an empty sequence
+[0.00561 s] killed by test_case_2 (test_result_6_BigCodeBench_6.TestCases)
+   - [#   2] COI result_6_BigCodeBench_6: 
+--------------------------------------------------------------------------------
+   9:         
+  10:         matching_files = [f for f in files if re.match(pattern, f)]
+  11:         
+  12:         
+- 13:         if not matching_files:
++ 13:         if not ((not matching_files)):
+  14:             return None
+  15:         
+  16:         
+  17:         full_paths = [os.path.join(log_dir, f) for f in matching_files]
+--------------------------------------------------------------------------------
+An error occurred: max() arg is an empty sequence
+[0.00613 s] killed by test_case_2 (test_result_6_BigCodeBench_6.TestCases)
+   - [#   3] EHD result_6_BigCodeBench_6: 
+--------------------------------------------------------------------------------
+  22:         return latest_file
+  23:     
+  24:     except Exception as e:
+  25:         
+- 26:         print(f'An error occurred: {e}')
+- 27:         return None
++ 26:         raise
+--------------------------------------------------------------------------------
+[0.01000 s] survived
+   - [#   4] EXS result_6_BigCodeBench_6: 
+--------------------------------------------------------------------------------
+  22:         return latest_file
+  23:     
+  24:     except Exception as e:
+  25:         
+- 26:         print(f'An error occurred: {e}')
+- 27:         return None
++ 26:         pass
+--------------------------------------------------------------------------------
+[0.01055 s] survived
+[*] Mutation score [0.11845 s]: 50.0%
+   - all: 4
+   - killed: 2 (50.0%)
+   - survived: 2 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

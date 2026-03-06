@@ -1,0 +1,55 @@
+[*] Start mutation process:
+   - targets: mutpy/result_99_BigCodeBench_183/result_99_BigCodeBench_183.py
+   - tests: mutpy/result_99_BigCodeBench_183/test_result_99_BigCodeBench_183.py
+[*] 5 tests passed:
+   - test_result_99_BigCodeBench_183 [0.00041 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_99_BigCodeBench_183: 
+--------------------------------------------------------------------------------
+  23:     
+  24:     return response
+  25: 
+  26: 
+- 27: if __name__ == '__main__':
++ 27: if not (__name__ == '__main__'):
+  28:     
+  29:     json_data = json.dumps({'Sample-Key': 'Sample-Value'})
+  30:     
+  31:     
+--------------------------------------------------------------------------------
+True
+dd018b59-d8d2-4e4e-87a3-165e6f68cfa5
+[0.00399 s] survived
+   - [#   2] COI result_99_BigCodeBench_183: 
+--------------------------------------------------------------------------------
+  31:     
+  32:     response = task_func(json_data)
+  33:     
+  34:     
+- 35:     print('UUID' in response)
++ 35:     print('UUID' not in response)
+  36:     print(response['UUID'])
+--------------------------------------------------------------------------------
+[0.00387 s] survived
+   - [#   3] ROR result_99_BigCodeBench_183: 
+--------------------------------------------------------------------------------
+  23:     
+  24:     return response
+  25: 
+  26: 
+- 27: if __name__ == '__main__':
++ 27: if __name__ != '__main__':
+  28:     
+  29:     json_data = json.dumps({'Sample-Key': 'Sample-Value'})
+  30:     
+  31:     
+--------------------------------------------------------------------------------
+True
+e5476fac-e8fb-489d-8233-869fd1d1239f
+[0.00580 s] survived
+[*] Mutation score [0.13255 s]: 0.0%
+   - all: 3
+   - killed: 0 (0.0%)
+   - survived: 3 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

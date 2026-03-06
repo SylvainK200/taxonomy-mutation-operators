@@ -1,0 +1,90 @@
+[*] Start mutation process:
+   - targets: mutpy/result_221_BigCodeBench_422/result_221_BigCodeBench_422.py
+   - tests: mutpy/result_221_BigCodeBench_422/test_result_221_BigCodeBench_422.py
+   a  b
+3  4  8
+0  1  5
+2  3  7
+   a  b
+1  2  6
+3    1
+0    0
+2    0
+Name: target, dtype: int64
+1    1
+Name: target, dtype: int64
+[*] 6 tests passed:
+   - test_result_221_BigCodeBench_422 [0.00677 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_221_BigCodeBench_422: 
+--------------------------------------------------------------------------------
+   2: from sklearn.model_selection import train_test_split
+   3: 
+   4: def task_func(df, target_column, column_to_remove='c', test_size=0.2):
+   5:     
+-  6:     if isinstance(df, dict):
++  6:     if not (isinstance(df, dict)):
+   7:         df = pd.DataFrame(df)
+   8:     
+   9:     
+  10:     if column_to_remove in df.columns:
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   2] COI result_221_BigCodeBench_422: 
+--------------------------------------------------------------------------------
+   6:     if isinstance(df, dict):
+   7:         df = pd.DataFrame(df)
+   8:     
+   9:     
+- 10:     if column_to_remove in df.columns:
++ 10:     if not (column_to_remove in df.columns):
+  11:         df = df.drop(columns=[column_to_remove])
+  12:     
+  13:     
+  14:     X = df.drop(columns=[target_column])
+--------------------------------------------------------------------------------
+   a  b   c
+3  4  8  12
+0  1  5   9
+2  3  7  11
+   a  b   c
+1  2  6  10
+3    1
+0    0
+2    0
+Name: target, dtype: int64
+1    1
+Name: target, dtype: int64
+[0.01307 s] killed by test_case_1 (test_result_221_BigCodeBench_422.TestCases)
+   - [#   3] COI result_221_BigCodeBench_422: 
+--------------------------------------------------------------------------------
+   6:     if isinstance(df, dict):
+   7:         df = pd.DataFrame(df)
+   8:     
+   9:     
+- 10:     if column_to_remove in df.columns:
++ 10:     if column_to_remove not in df.columns:
+  11:         df = df.drop(columns=[column_to_remove])
+  12:     
+  13:     
+  14:     X = df.drop(columns=[target_column])
+--------------------------------------------------------------------------------
+   a  b   c
+3  4  8  12
+0  1  5   9
+2  3  7  11
+   a  b   c
+1  2  6  10
+3    1
+0    0
+2    0
+Name: target, dtype: int64
+1    1
+Name: target, dtype: int64
+[0.01291 s] killed by test_case_1 (test_result_221_BigCodeBench_422.TestCases)
+[*] Mutation score [0.81345 s]: 100.0%
+   - all: 3
+   - killed: 2 (66.7%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (33.3%)
+   - timeout: 0 (0.0%)

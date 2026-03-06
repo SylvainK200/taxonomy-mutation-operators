@@ -1,0 +1,222 @@
+[*] Start mutation process:
+   - targets: mutpy/result_433_BigCodeBench_748/result_433_BigCodeBench_748.py
+   - tests: mutpy/result_433_BigCodeBench_748/test_result_433_BigCodeBench_748.py
+       Age    Weight  shoe_size
+1  1.40400 -0.701695  -1.224745
+2 -0.55507 -0.712504   0.000000
+3 -0.84893  1.414200   1.224745
+        Age    Weight  banana_consumption
+3 -1.083473 -1.192322           -0.666109
+5  0.120386  0.150487           -0.271378
+6  1.565016  1.524165            1.702277
+7 -0.601929 -0.482331           -0.764791
+[*] 5 tests passed:
+   - test_result_433_BigCodeBench_748 [0.00378 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_433_BigCodeBench_748: 
+--------------------------------------------------------------------------------
+   2: from sklearn.preprocessing import StandardScaler
+   3: 
+   4: def task_func(df, age, weight):
+   5:     
+-  6:     if ('Age' not in df.columns or 'Weight' not in df.columns):
++  6:     if ('Age' in df.columns or 'Weight' not in df.columns):
+   7:         raise KeyError("The DataFrame must contain 'Age' and 'Weight' columns.")
+   8:     
+   9:     
+  10:     filtered_df = df[df['Age'] < age & df['Weight'] > weight]
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   2] COD result_433_BigCodeBench_748: 
+--------------------------------------------------------------------------------
+   2: from sklearn.preprocessing import StandardScaler
+   3: 
+   4: def task_func(df, age, weight):
+   5:     
+-  6:     if ('Age' not in df.columns or 'Weight' not in df.columns):
++  6:     if ('Age' not in df.columns or 'Weight' in df.columns):
+   7:         raise KeyError("The DataFrame must contain 'Age' and 'Weight' columns.")
+   8:     
+   9:     
+  10:     filtered_df = df[df['Age'] < age & df['Weight'] > weight]
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   3] COI result_433_BigCodeBench_748: 
+--------------------------------------------------------------------------------
+   2: from sklearn.preprocessing import StandardScaler
+   3: 
+   4: def task_func(df, age, weight):
+   5:     
+-  6:     if ('Age' not in df.columns or 'Weight' not in df.columns):
++  6:     if not (('Age' not in df.columns or 'Weight' not in df.columns)):
+   7:         raise KeyError("The DataFrame must contain 'Age' and 'Weight' columns.")
+   8:     
+   9:     
+  10:     filtered_df = df[df['Age'] < age & df['Weight'] > weight]
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   4] COI result_433_BigCodeBench_748: 
+--------------------------------------------------------------------------------
+   9:     
+  10:     filtered_df = df[df['Age'] < age & df['Weight'] > weight]
+  11:     
+  12:     
+- 13:     if filtered_df.empty:
++ 13:     if not (filtered_df.empty):
+  14:         return filtered_df
+  15:     
+  16:     
+  17:     scaler = StandardScaler()
+--------------------------------------------------------------------------------
+   Age  Weight  shoe_size
+1   51      76          6
+2   11      72          7
+3    5     859          8
+   Age  Weight  banana_consumption
+3    1      24                   2
+5   11     111                   6
+6   23     200                  26
+7    5      70                   1
+[0.01900 s] killed by test_no_rows_meet_criteria (test_result_433_BigCodeBench_748.TestCases)
+   - [#   5] LCR result_433_BigCodeBench_748: 
+--------------------------------------------------------------------------------
+   2: from sklearn.preprocessing import StandardScaler
+   3: 
+   4: def task_func(df, age, weight):
+   5:     
+-  6:     if ('Age' not in df.columns or 'Weight' not in df.columns):
++  6:     if ('Age' not in df.columns and 'Weight' not in df.columns):
+   7:         raise KeyError("The DataFrame must contain 'Age' and 'Weight' columns.")
+   8:     
+   9:     
+  10:     filtered_df = df[df['Age'] < age & df['Weight'] > weight]
+--------------------------------------------------------------------------------
+       Age    Weight  shoe_size
+1  1.40400 -0.701695  -1.224745
+2 -0.55507 -0.712504   0.000000
+3 -0.84893  1.414200   1.224745
+        Age    Weight  banana_consumption
+3 -1.083473 -1.192322           -0.666109
+5  0.120386  0.150487           -0.271378
+6  1.565016  1.524165            1.702277
+7 -0.601929 -0.482331           -0.764791
+[0.01422 s] survived
+   - [#   6] LOR result_433_BigCodeBench_748: 
+--------------------------------------------------------------------------------
+   6:     if ('Age' not in df.columns or 'Weight' not in df.columns):
+   7:         raise KeyError("The DataFrame must contain 'Age' and 'Weight' columns.")
+   8:     
+   9:     
+- 10:     filtered_df = df[df['Age'] < age & df['Weight'] > weight]
++ 10:     filtered_df = df[df['Age'] < age | df['Weight'] > weight]
+  11:     
+  12:     
+  13:     if filtered_df.empty:
+  14:         return filtered_df
+--------------------------------------------------------------------------------
+        Age    Weight  shoe_size
+0 -0.475615 -0.495434   1.921538
+1 -0.349228 -0.447489  -0.960769
+2 -0.615307 -0.461188  -0.480384
+3 -0.655218  2.234020   0.000000
+4 -0.103105 -0.471461   0.480384
+5  2.198474 -0.358448  -0.960769
+        Age    Weight  banana_consumption
+0  0.783905 -0.264666           -0.630845
+1  1.955359 -0.247512           -0.630845
+2 -0.449204 -1.122380            0.085249
+3 -1.127414 -0.916529           -0.511496
+5 -0.510860  0.575894           -0.034100
+6  0.229006  2.102625            2.352880
+7 -0.880792 -0.127432           -0.630845
+[0.01509 s] survived
+   - [#   7] ROR result_433_BigCodeBench_748: 
+--------------------------------------------------------------------------------
+   6:     if ('Age' not in df.columns or 'Weight' not in df.columns):
+   7:         raise KeyError("The DataFrame must contain 'Age' and 'Weight' columns.")
+   8:     
+   9:     
+- 10:     filtered_df = df[df['Age'] < age & df['Weight'] > weight]
++ 10:     filtered_df = df[df['Age'] > age & df['Weight'] > weight]
+  11:     
+  12:     
+  13:     if filtered_df.empty:
+  14:         return filtered_df
+--------------------------------------------------------------------------------
+   Age  Weight  shoe_size
+4 -1.0    -1.0        1.0
+5  1.0     1.0       -1.0
+   Age  Weight  banana_consumption
+1  0.0     0.0                 0.0
+[0.01574 s] killed by test_standard_usage (test_result_433_BigCodeBench_748.TestCases)
+   - [#   8] ROR result_433_BigCodeBench_748: 
+--------------------------------------------------------------------------------
+   6:     if ('Age' not in df.columns or 'Weight' not in df.columns):
+   7:         raise KeyError("The DataFrame must contain 'Age' and 'Weight' columns.")
+   8:     
+   9:     
+- 10:     filtered_df = df[df['Age'] < age & df['Weight'] > weight]
++ 10:     filtered_df = df[df['Age'] <= age & df['Weight'] > weight]
+  11:     
+  12:     
+  13:     if filtered_df.empty:
+  14:         return filtered_df
+--------------------------------------------------------------------------------
+       Age    Weight  shoe_size
+1  1.40400 -0.701695  -1.224745
+2 -0.55507 -0.712504   0.000000
+3 -0.84893  1.414200   1.224745
+        Age    Weight  banana_consumption
+0  1.528183 -0.522996           -0.647239
+3 -1.163503 -1.155922           -0.542846
+5 -0.295217  0.293144           -0.125272
+6  0.746726  1.775523            1.962597
+7 -0.816189 -0.389749           -0.647239
+[0.01573 s] survived
+   - [#   9] ROR result_433_BigCodeBench_748: 
+--------------------------------------------------------------------------------
+   6:     if ('Age' not in df.columns or 'Weight' not in df.columns):
+   7:         raise KeyError("The DataFrame must contain 'Age' and 'Weight' columns.")
+   8:     
+   9:     
+- 10:     filtered_df = df[df['Age'] < age & df['Weight'] > weight]
++ 10:     filtered_df = df[df['Age'] < age & df['Weight'] < weight]
+  11:     
+  12:     
+  13:     if filtered_df.empty:
+  14:         return filtered_df
+--------------------------------------------------------------------------------
+   Age  Weight  shoe_size
+0  0.0     0.0        0.0
+   Age  Weight  banana_consumption
+2  0.0     0.0                 0.0
+[0.01290 s] killed by test_standard_usage (test_result_433_BigCodeBench_748.TestCases)
+   - [#  10] ROR result_433_BigCodeBench_748: 
+--------------------------------------------------------------------------------
+   6:     if ('Age' not in df.columns or 'Weight' not in df.columns):
+   7:         raise KeyError("The DataFrame must contain 'Age' and 'Weight' columns.")
+   8:     
+   9:     
+- 10:     filtered_df = df[df['Age'] < age & df['Weight'] > weight]
++ 10:     filtered_df = df[df['Age'] < age & df['Weight'] >= weight]
+  11:     
+  12:     
+  13:     if filtered_df.empty:
+  14:         return filtered_df
+--------------------------------------------------------------------------------
+       Age    Weight  shoe_size
+1  1.40400 -0.701695  -1.224745
+2 -0.55507 -0.712504   0.000000
+3 -0.84893  1.414200   1.224745
+        Age    Weight  banana_consumption
+3 -1.083473 -1.192322           -0.666109
+5  0.120386  0.150487           -0.271378
+6  1.565016  1.524165            1.702277
+7 -0.601929 -0.482331           -0.764791
+[0.01533 s] survived
+[*] Mutation score [1.02697 s]: 42.9%
+   - all: 10
+   - killed: 3 (30.0%)
+   - survived: 4 (40.0%)
+   - incompetent: 3 (30.0%)
+   - timeout: 0 (0.0%)

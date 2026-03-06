@@ -1,0 +1,124 @@
+[*] Start mutation process:
+   - targets: mutpy/result_208_BigCodeBench_390/result_208_BigCodeBench_390.py
+   - tests: mutpy/result_208_BigCodeBench_390/test_result_208_BigCodeBench_390.py
+[*] 6 tests passed:
+   - test_result_208_BigCodeBench_390 [0.00775 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_208_BigCodeBench_390: 
+--------------------------------------------------------------------------------
+   3:     import requests
+   4:     from io import StringIO
+   5:     
+   6:     
+-  7:     if (not csv_url_dict or 'URL' not in csv_url_dict):
++  7:     if (csv_url_dict or 'URL' not in csv_url_dict):
+   8:         raise ValueError("The dictionary is empty or does not contain the key 'URL'.")
+   9:     
+  10:     
+  11:     response = requests.get(csv_url_dict['URL'])
+--------------------------------------------------------------------------------
+[0.00977 s] killed by test_case_1 (test_result_208_BigCodeBench_390.TestCases)
+   - [#   2] COD result_208_BigCodeBench_390: 
+--------------------------------------------------------------------------------
+   3:     import requests
+   4:     from io import StringIO
+   5:     
+   6:     
+-  7:     if (not csv_url_dict or 'URL' not in csv_url_dict):
++  7:     if (not csv_url_dict or 'URL' in csv_url_dict):
+   8:         raise ValueError("The dictionary is empty or does not contain the key 'URL'.")
+   9:     
+  10:     
+  11:     response = requests.get(csv_url_dict['URL'])
+--------------------------------------------------------------------------------
+[0.00849 s] killed by test_case_1 (test_result_208_BigCodeBench_390.TestCases)
+   - [#   3] COD result_208_BigCodeBench_390: 
+--------------------------------------------------------------------------------
+  16:     csv_data = StringIO(response.text)
+  17:     df = pd.read_csv(csv_data)
+  18:     
+  19:     
+- 20:     if sort_by_column not in df.columns:
++ 20:     if sort_by_column in df.columns:
+  21:         raise ValueError(f'The column {sort_by_column} does not exist in the DataFrame.')
+  22:     
+  23:     
+  24:     sorted_df = df.sort_values(by=sort_by_column)
+--------------------------------------------------------------------------------
+[0.01499 s] killed by test_case_1 (test_result_208_BigCodeBench_390.TestCases)
+   - [#   4] COI result_208_BigCodeBench_390: 
+--------------------------------------------------------------------------------
+   3:     import requests
+   4:     from io import StringIO
+   5:     
+   6:     
+-  7:     if (not csv_url_dict or 'URL' not in csv_url_dict):
++  7:     if not ((not csv_url_dict or 'URL' not in csv_url_dict)):
+   8:         raise ValueError("The dictionary is empty or does not contain the key 'URL'.")
+   9:     
+  10:     
+  11:     response = requests.get(csv_url_dict['URL'])
+--------------------------------------------------------------------------------
+[0.01026 s] killed by test_case_1 (test_result_208_BigCodeBench_390.TestCases)
+   - [#   5] COI result_208_BigCodeBench_390: 
+--------------------------------------------------------------------------------
+   8:         raise ValueError("The dictionary is empty or does not contain the key 'URL'.")
+   9:     
+  10:     
+  11:     response = requests.get(csv_url_dict['URL'])
+- 12:     if response.status_code != 200:
++ 12:     if not (response.status_code != 200):
+  13:         raise ValueError(f'Failed to fetch data from URL: {csv_url_dict['URL']}')
+  14:     
+  15:     
+  16:     csv_data = StringIO(response.text)
+--------------------------------------------------------------------------------
+[0.01048 s] killed by test_case_1 (test_result_208_BigCodeBench_390.TestCases)
+   - [#   6] COI result_208_BigCodeBench_390: 
+--------------------------------------------------------------------------------
+  16:     csv_data = StringIO(response.text)
+  17:     df = pd.read_csv(csv_data)
+  18:     
+  19:     
+- 20:     if sort_by_column not in df.columns:
++ 20:     if not (sort_by_column not in df.columns):
+  21:         raise ValueError(f'The column {sort_by_column} does not exist in the DataFrame.')
+  22:     
+  23:     
+  24:     sorted_df = df.sort_values(by=sort_by_column)
+--------------------------------------------------------------------------------
+[0.01625 s] killed by test_case_1 (test_result_208_BigCodeBench_390.TestCases)
+   - [#   7] LCR result_208_BigCodeBench_390: 
+--------------------------------------------------------------------------------
+   3:     import requests
+   4:     from io import StringIO
+   5:     
+   6:     
+-  7:     if (not csv_url_dict or 'URL' not in csv_url_dict):
++  7:     if (not csv_url_dict and 'URL' not in csv_url_dict):
+   8:         raise ValueError("The dictionary is empty or does not contain the key 'URL'.")
+   9:     
+  10:     
+  11:     response = requests.get(csv_url_dict['URL'])
+--------------------------------------------------------------------------------
+[0.01698 s] killed by test_case_6 (test_result_208_BigCodeBench_390.TestCases)
+   - [#   8] ROR result_208_BigCodeBench_390: 
+--------------------------------------------------------------------------------
+   8:         raise ValueError("The dictionary is empty or does not contain the key 'URL'.")
+   9:     
+  10:     
+  11:     response = requests.get(csv_url_dict['URL'])
+- 12:     if response.status_code != 200:
++ 12:     if response.status_code == 200:
+  13:         raise ValueError(f'Failed to fetch data from URL: {csv_url_dict['URL']}')
+  14:     
+  15:     
+  16:     csv_data = StringIO(response.text)
+--------------------------------------------------------------------------------
+[0.00973 s] killed by test_case_1 (test_result_208_BigCodeBench_390.TestCases)
+[*] Mutation score [0.51985 s]: 100.0%
+   - all: 8
+   - killed: 8 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

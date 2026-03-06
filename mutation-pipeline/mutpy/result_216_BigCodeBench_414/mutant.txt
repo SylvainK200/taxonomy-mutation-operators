@@ -1,0 +1,79 @@
+[*] Start mutation process:
+   - targets: mutpy/result_216_BigCodeBench_414/result_216_BigCodeBench_414.py
+   - tests: mutpy/result_216_BigCodeBench_414/test_result_216_BigCodeBench_414.py
+Figure(640x480)
+   a  b
+0  1  4
+1  2  5
+2  3  6
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[*] 7 tests passed:
+   - test_result_216_BigCodeBench_414 [0.07351 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_216_BigCodeBench_414: 
+--------------------------------------------------------------------------------
+  19:     
+  20:     df = pd.DataFrame(data)
+  21:     
+  22:     
+- 23:     if column in df.columns:
++ 23:     if not (column in df.columns):
+  24:         df = df.drop(columns=[column])
+  25:     
+  26:     
+  27:     if df.select_dtypes(include=[np.number]).empty:
+--------------------------------------------------------------------------------
+Figure(640x480)
+   a  b  c
+0  1  4  7
+1  2  5  8
+2  3  6  9
+Figure(640x480)
+[0.03591 s] killed by test_case_1 (test_result_216_BigCodeBench_414.TestCases)
+   - [#   2] COI result_216_BigCodeBench_414: 
+--------------------------------------------------------------------------------
+  19:     
+  20:     df = pd.DataFrame(data)
+  21:     
+  22:     
+- 23:     if column in df.columns:
++ 23:     if column not in df.columns:
+  24:         df = df.drop(columns=[column])
+  25:     
+  26:     
+  27:     if df.select_dtypes(include=[np.number]).empty:
+--------------------------------------------------------------------------------
+Figure(640x480)
+   a  b  c
+0  1  4  7
+1  2  5  8
+2  3  6  9
+Figure(640x480)
+[0.03075 s] killed by test_case_1 (test_result_216_BigCodeBench_414.TestCases)
+   - [#   3] COI result_216_BigCodeBench_414: 
+--------------------------------------------------------------------------------
+  23:     if column in df.columns:
+  24:         df = df.drop(columns=[column])
+  25:     
+  26:     
+- 27:     if df.select_dtypes(include=[np.number]).empty:
++ 27:     if not (df.select_dtypes(include=[np.number]).empty):
+  28:         return (df, None)
+  29:     
+  30:     
+  31:     ax = df.plot()
+--------------------------------------------------------------------------------
+   a  b
+0  1  4
+1  2  5
+2  3  6
+[0.01501 s] killed by test_case_1 (test_result_216_BigCodeBench_414.TestCases)
+[*] Mutation score [0.97379 s]: 100.0%
+   - all: 3
+   - killed: 3 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

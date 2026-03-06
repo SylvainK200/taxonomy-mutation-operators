@@ -1,0 +1,40 @@
+[*] Start mutation process:
+   - targets: mutpy/result_140_BigCodeBench_251/result_140_BigCodeBench_251.py
+   - tests: mutpy/result_140_BigCodeBench_251/test_result_140_BigCodeBench_251.py
+[*] 5 tests passed:
+   - test_result_140_BigCodeBench_251 [0.19207 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_140_BigCodeBench_251: 
+--------------------------------------------------------------------------------
+  14: 
+  15:     Raises:
+  16:     - ValueError: If the input data is not a DataFrame.
+  17:     """
+- 18:     if not (isinstance(data, pd.DataFrame)):
++ 18:     if isinstance(data, pd.DataFrame):
+  19:         raise ValueError('Input data must be a pandas DataFrame.')
+  20:     
+  21:     
+  22:     job_counts = data['Job'].value_counts()
+--------------------------------------------------------------------------------
+[0.01456 s] killed by test_empty_data (test_result_140_BigCodeBench_251.TestCases)
+   - [#   2] COI result_140_BigCodeBench_251: 
+--------------------------------------------------------------------------------
+  14: 
+  15:     Raises:
+  16:     - ValueError: If the input data is not a DataFrame.
+  17:     """
+- 18:     if not (isinstance(data, pd.DataFrame)):
++ 18:     if not ((not (isinstance(data, pd.DataFrame)))):
+  19:         raise ValueError('Input data must be a pandas DataFrame.')
+  20:     
+  21:     
+  22:     job_counts = data['Job'].value_counts()
+--------------------------------------------------------------------------------
+[0.01054 s] killed by test_empty_data (test_result_140_BigCodeBench_251.TestCases)
+[*] Mutation score [0.82954 s]: 100.0%
+   - all: 2
+   - killed: 2 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

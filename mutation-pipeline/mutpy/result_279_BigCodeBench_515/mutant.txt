@@ -1,0 +1,68 @@
+[*] Start mutation process:
+   - targets: mutpy/result_279_BigCodeBench_515/result_279_BigCodeBench_515.py
+   - tests: mutpy/result_279_BigCodeBench_515/test_result_279_BigCodeBench_515.py
+[*] 7 tests passed:
+   - test_result_279_BigCodeBench_515 [0.38720 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_279_BigCodeBench_515: 
+--------------------------------------------------------------------------------
+  19:     Raises:
+  20:     - ValueError: If the input array is empty or contains sublists of varying lengths.
+  21:     """
+  22:     
+- 23:     if (not array or any((len(sublist) != 5 for sublist in array))):
++ 23:     if (array or any((len(sublist) != 5 for sublist in array))):
+  24:         raise ValueError('Input array must be non-empty and contain sublists of length 5.')
+  25:     
+  26:     
+  27:     df = pd.DataFrame(array, columns=['A', 'B', 'C', 'D', 'E'])
+--------------------------------------------------------------------------------
+[0.01062 s] killed by test_case_1 (test_result_279_BigCodeBench_515.TestCases)
+   - [#   2] COI result_279_BigCodeBench_515: 
+--------------------------------------------------------------------------------
+  19:     Raises:
+  20:     - ValueError: If the input array is empty or contains sublists of varying lengths.
+  21:     """
+  22:     
+- 23:     if (not array or any((len(sublist) != 5 for sublist in array))):
++ 23:     if not ((not array or any((len(sublist) != 5 for sublist in array)))):
+  24:         raise ValueError('Input array must be non-empty and contain sublists of length 5.')
+  25:     
+  26:     
+  27:     df = pd.DataFrame(array, columns=['A', 'B', 'C', 'D', 'E'])
+--------------------------------------------------------------------------------
+[0.00716 s] killed by test_case_1 (test_result_279_BigCodeBench_515.TestCases)
+   - [#   3] LCR result_279_BigCodeBench_515: 
+--------------------------------------------------------------------------------
+  19:     Raises:
+  20:     - ValueError: If the input array is empty or contains sublists of varying lengths.
+  21:     """
+  22:     
+- 23:     if (not array or any((len(sublist) != 5 for sublist in array))):
++ 23:     if (not array and any((len(sublist) != 5 for sublist in array))):
+  24:         raise ValueError('Input array must be non-empty and contain sublists of length 5.')
+  25:     
+  26:     
+  27:     df = pd.DataFrame(array, columns=['A', 'B', 'C', 'D', 'E'])
+--------------------------------------------------------------------------------
+[0.19570 s] killed by test_case_5 (test_result_279_BigCodeBench_515.TestCases)
+   - [#   4] ROR result_279_BigCodeBench_515: 
+--------------------------------------------------------------------------------
+  19:     Raises:
+  20:     - ValueError: If the input array is empty or contains sublists of varying lengths.
+  21:     """
+  22:     
+- 23:     if (not array or any((len(sublist) != 5 for sublist in array))):
++ 23:     if (not array or any((len(sublist) == 5 for sublist in array))):
+  24:         raise ValueError('Input array must be non-empty and contain sublists of length 5.')
+  25:     
+  26:     
+  27:     df = pd.DataFrame(array, columns=['A', 'B', 'C', 'D', 'E'])
+--------------------------------------------------------------------------------
+[0.00771 s] killed by test_case_1 (test_result_279_BigCodeBench_515.TestCases)
+[*] Mutation score [1.46601 s]: 100.0%
+   - all: 4
+   - killed: 4 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

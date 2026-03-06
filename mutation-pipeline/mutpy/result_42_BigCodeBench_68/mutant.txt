@@ -1,0 +1,14 @@
+[*] Start mutation process:
+   - targets: mutpy/result_42_BigCodeBench_68/result_42_BigCodeBench_68.py
+   - tests: mutpy/result_42_BigCodeBench_68/test_result_42_BigCodeBench_68.py
+Figure(1000x600)
+Index(['Employee ID', 'Age'], dtype='object')
+Figure(1000x600)
+Figure(1000x600)
+Figure(1000x600)
+Figure(1000x600)
+[*] 5 tests passed:
+   - test_result_42_BigCodeBench_68 [0.58128 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [1.41409 s]: 0.0%
+   - all: 0

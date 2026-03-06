@@ -1,0 +1,94 @@
+[*] Start mutation process:
+   - targets: mutpy/result_450_BigCodeBench_783/result_450_BigCodeBench_783.py
+   - tests: mutpy/result_450_BigCodeBench_783/test_result_450_BigCodeBench_783.py
+[*] 5 tests passed:
+   - test_result_450_BigCodeBench_783 [0.00187 s]
+[*] Start mutants generation and execution:
+   - [#   1] ASR result_450_BigCodeBench_783: 
+--------------------------------------------------------------------------------
+  35:             
+  36:             shutil.move(src_file, dest_file)
+  37:             
+  38:             
+- 39:             files_moved += 1
++ 39:             files_moved -= 1
+  40:     
+  41:     return files_moved
+--------------------------------------------------------------------------------
+[0.00588 s] killed by test_case_1 (test_result_450_BigCodeBench_783.TestCases)
+   - [#   2] COD result_450_BigCodeBench_783: 
+--------------------------------------------------------------------------------
+  13:     Returns:
+  14:     - files_moved (int): The number of files moved.
+  15:     '''
+  16:     
+- 17:     if not (os.path.exists(src_dir)):
++ 17:     if os.path.exists(src_dir):
+  18:         raise FileNotFoundError(f'Source directory {src_dir} does not exist.')
+  19:     
+  20:     
+  21:     if not (os.path.exists(dest_dir)):
+--------------------------------------------------------------------------------
+[0.00600 s] killed by test_case_1 (test_result_450_BigCodeBench_783.TestCases)
+   - [#   3] COD result_450_BigCodeBench_783: 
+--------------------------------------------------------------------------------
+  17:     if not (os.path.exists(src_dir)):
+  18:         raise FileNotFoundError(f'Source directory {src_dir} does not exist.')
+  19:     
+  20:     
+- 21:     if not (os.path.exists(dest_dir)):
++ 21:     if os.path.exists(dest_dir):
+  22:         os.makedirs(dest_dir)
+  23:     
+  24:     
+  25:     files_moved = 0
+--------------------------------------------------------------------------------
+[0.00519 s] killed by test_case_1 (test_result_450_BigCodeBench_783.TestCases)
+   - [#   4] COI result_450_BigCodeBench_783: 
+--------------------------------------------------------------------------------
+  13:     Returns:
+  14:     - files_moved (int): The number of files moved.
+  15:     '''
+  16:     
+- 17:     if not (os.path.exists(src_dir)):
++ 17:     if not ((not (os.path.exists(src_dir)))):
+  18:         raise FileNotFoundError(f'Source directory {src_dir} does not exist.')
+  19:     
+  20:     
+  21:     if not (os.path.exists(dest_dir)):
+--------------------------------------------------------------------------------
+[0.00531 s] killed by test_case_1 (test_result_450_BigCodeBench_783.TestCases)
+   - [#   5] COI result_450_BigCodeBench_783: 
+--------------------------------------------------------------------------------
+  17:     if not (os.path.exists(src_dir)):
+  18:         raise FileNotFoundError(f'Source directory {src_dir} does not exist.')
+  19:     
+  20:     
+- 21:     if not (os.path.exists(dest_dir)):
++ 21:     if not ((not (os.path.exists(dest_dir)))):
+  22:         os.makedirs(dest_dir)
+  23:     
+  24:     
+  25:     files_moved = 0
+--------------------------------------------------------------------------------
+[0.00575 s] killed by test_case_1 (test_result_450_BigCodeBench_783.TestCases)
+   - [#   6] COI result_450_BigCodeBench_783: 
+--------------------------------------------------------------------------------
+  26:     
+  27:     
+  28:     for filename in os.listdir(src_dir):
+  29:         
+- 30:         if filename.endswith(extension):
++ 30:         if not (filename.endswith(extension)):
+  31:             
+  32:             src_file = os.path.join(src_dir, filename)
+  33:             dest_file = os.path.join(dest_dir, filename)
+  34:             
+--------------------------------------------------------------------------------
+[0.00695 s] killed by test_case_1 (test_result_450_BigCodeBench_783.TestCases)
+[*] Mutation score [0.14126 s]: 100.0%
+   - all: 6
+   - killed: 6 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

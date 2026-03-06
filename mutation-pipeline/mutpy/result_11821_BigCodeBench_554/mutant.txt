@@ -1,0 +1,400 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11821_BigCodeBench_554/result_11821_BigCodeBench_554.py
+   - tests: mutpy/result_11821_BigCodeBench_554/test_result_11821_BigCodeBench_554.py
+[*] 5 tests passed:
+   - test_result_11821_BigCodeBench_554 [0.00130 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOD result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   38:     
+   39:     sentence = ' '.join(random.choices(WORDS_POOL, k=num_words))
+   40:     
+   41:     
+-  42:     if sentence == ' '.join(sentence.split()[::-1]):
++  42:     if sentence == ' '.join(sentence.split()[::1]):
+   43:         return sentence
+   44:     else:
+   45:         return task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+   46: 
+--------------------------------------------------------------------------------
+[0.00678 s] killed by test_is_palindrome (test_result_11821_BigCodeBench_554.TestCases)
+   - [#   2] AOD result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   82:     
+   83:     sentence = ' '.join(random.choices(WORDS_POOL, k=num_words))
+   84:     
+   85:     
+-  86:     if sentence == ' '.join(sentence.split()[::-1]):
++  86:     if sentence == ' '.join(sentence.split()[::1]):
+   87:         return sentence
+   88:     else:
+   89:         return main(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+   90: 
+--------------------------------------------------------------------------------
+[0.00591 s] survived
+   - [#   3] AOD result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   98:     WORDS_POOL = ['apple', 'banana', 'racecar', 'world', 'level', 'madam', 'radar', 'rotor']
+   99:     
+  100:     
+  101:     sentence = main(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+- 102:     re_sentence = ' '.join(sentence.split()[::-1])
++ 102:     re_sentence = ' '.join(sentence.split()[::1])
+  103:     print(sentence == re_sentence)
+  104:     
+  105:     
+  106:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
+--------------------------------------------------------------------------------
+[0.00512 s] survived
+   - [#   4] AOD result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+  106:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
+  107:     
+  108:     
+  109:     sentence = task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+- 110:     re_sentence = ' '.join(sentence.split()[::-1])
++ 110:     re_sentence = ' '.join(sentence.split()[::1])
+  111:     print(sentence == re_sentence)
+  112:     
+  113:     
+  114:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
+--------------------------------------------------------------------------------
+[0.00637 s] survived
+   - [#   5] AOR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   38:     
+   39:     sentence = ' '.join(random.choices(WORDS_POOL, k=num_words))
+   40:     
+   41:     
+-  42:     if sentence == ' '.join(sentence.split()[::-1]):
++  42:     if sentence == ' '.join(sentence.split()[::+1]):
+   43:         return sentence
+   44:     else:
+   45:         return task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+   46: 
+--------------------------------------------------------------------------------
+[0.00596 s] killed by test_is_palindrome (test_result_11821_BigCodeBench_554.TestCases)
+   - [#   6] AOR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   82:     
+   83:     sentence = ' '.join(random.choices(WORDS_POOL, k=num_words))
+   84:     
+   85:     
+-  86:     if sentence == ' '.join(sentence.split()[::-1]):
++  86:     if sentence == ' '.join(sentence.split()[::+1]):
+   87:         return sentence
+   88:     else:
+   89:         return main(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+   90: 
+--------------------------------------------------------------------------------
+[0.00395 s] survived
+   - [#   7] AOR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   98:     WORDS_POOL = ['apple', 'banana', 'racecar', 'world', 'level', 'madam', 'radar', 'rotor']
+   99:     
+  100:     
+  101:     sentence = main(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+- 102:     re_sentence = ' '.join(sentence.split()[::-1])
++ 102:     re_sentence = ' '.join(sentence.split()[::+1])
+  103:     print(sentence == re_sentence)
+  104:     
+  105:     
+  106:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
+--------------------------------------------------------------------------------
+[0.00418 s] survived
+   - [#   8] AOR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+  106:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
+  107:     
+  108:     
+  109:     sentence = task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+- 110:     re_sentence = ' '.join(sentence.split()[::-1])
++ 110:     re_sentence = ' '.join(sentence.split()[::+1])
+  111:     print(sentence == re_sentence)
+  112:     
+  113:     
+  114:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
+--------------------------------------------------------------------------------
+[0.00561 s] survived
+   - [#   9] COI result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   38:     
+   39:     sentence = ' '.join(random.choices(WORDS_POOL, k=num_words))
+   40:     
+   41:     
+-  42:     if sentence == ' '.join(sentence.split()[::-1]):
++  42:     if not (sentence == ' '.join(sentence.split()[::-1])):
+   43:         return sentence
+   44:     else:
+   45:         return task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+   46: 
+--------------------------------------------------------------------------------
+[0.00415 s] killed by test_is_palindrome (test_result_11821_BigCodeBench_554.TestCases)
+   - [#  10] COI result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   82:     
+   83:     sentence = ' '.join(random.choices(WORDS_POOL, k=num_words))
+   84:     
+   85:     
+-  86:     if sentence == ' '.join(sentence.split()[::-1]):
++  86:     if not (sentence == ' '.join(sentence.split()[::-1])):
+   87:         return sentence
+   88:     else:
+   89:         return main(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+   90: 
+--------------------------------------------------------------------------------
+[0.00548 s] survived
+   - [#  11] COI result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   88:     else:
+   89:         return main(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+   90: 
+   91: 
+-  92: if __name__ == '__main__':
++  92: if not (__name__ == '__main__'):
+   93:     
+   94:     MIN_WORDS = 3
+   95:     MAX_WORDS = 10
+   96:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#  12] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   38:     
+   39:     sentence = ' '.join(random.choices(WORDS_POOL, k=num_words))
+   40:     
+   41:     
+-  42:     if sentence == ' '.join(sentence.split()[::-1]):
++  42:     if sentence != ' '.join(sentence.split()[::-1]):
+   43:         return sentence
+   44:     else:
+   45:         return task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+   46: 
+--------------------------------------------------------------------------------
+[0.00380 s] killed by test_is_palindrome (test_result_11821_BigCodeBench_554.TestCases)
+   - [#  13] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   82:     
+   83:     sentence = ' '.join(random.choices(WORDS_POOL, k=num_words))
+   84:     
+   85:     
+-  86:     if sentence == ' '.join(sentence.split()[::-1]):
++  86:     if sentence != ' '.join(sentence.split()[::-1]):
+   87:         return sentence
+   88:     else:
+   89:         return main(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+   90: 
+--------------------------------------------------------------------------------
+[0.00429 s] survived
+   - [#  14] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   88:     else:
+   89:         return main(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+   90: 
+   91: 
+-  92: if __name__ == '__main__':
++  92: if __name__ != '__main__':
+   93:     
+   94:     MIN_WORDS = 3
+   95:     MAX_WORDS = 10
+   96:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#  15] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   99:     
+  100:     
+  101:     sentence = main(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+  102:     re_sentence = ' '.join(sentence.split()[::-1])
+- 103:     print(sentence == re_sentence)
++ 103:     print(sentence != re_sentence)
+  104:     
+  105:     
+  106:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
+  107:     
+--------------------------------------------------------------------------------
+[0.00500 s] survived
+   - [#  16] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+  102:     re_sentence = ' '.join(sentence.split()[::-1])
+  103:     print(sentence == re_sentence)
+  104:     
+  105:     
+- 106:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
++ 106:     print(MIN_WORDS >= len(sentence.split()) <= MAX_WORDS)
+  107:     
+  108:     
+  109:     sentence = task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+  110:     re_sentence = ' '.join(sentence.split()[::-1])
+--------------------------------------------------------------------------------
+[0.00510 s] survived
+   - [#  17] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+  102:     re_sentence = ' '.join(sentence.split()[::-1])
+  103:     print(sentence == re_sentence)
+  104:     
+  105:     
+- 106:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
++ 106:     print(MIN_WORDS < len(sentence.split()) <= MAX_WORDS)
+  107:     
+  108:     
+  109:     sentence = task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+  110:     re_sentence = ' '.join(sentence.split()[::-1])
+--------------------------------------------------------------------------------
+[0.00419 s] survived
+   - [#  18] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+  102:     re_sentence = ' '.join(sentence.split()[::-1])
+  103:     print(sentence == re_sentence)
+  104:     
+  105:     
+- 106:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
++ 106:     print(MIN_WORDS <= len(sentence.split()) >= MAX_WORDS)
+  107:     
+  108:     
+  109:     sentence = task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+  110:     re_sentence = ' '.join(sentence.split()[::-1])
+--------------------------------------------------------------------------------
+[0.00569 s] survived
+   - [#  19] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+  102:     re_sentence = ' '.join(sentence.split()[::-1])
+  103:     print(sentence == re_sentence)
+  104:     
+  105:     
+- 106:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
++ 106:     print(MIN_WORDS <= len(sentence.split()) < MAX_WORDS)
+  107:     
+  108:     
+  109:     sentence = task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+  110:     re_sentence = ' '.join(sentence.split()[::-1])
+--------------------------------------------------------------------------------
+[0.00498 s] survived
+   - [#  20] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+  107:     
+  108:     
+  109:     sentence = task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+  110:     re_sentence = ' '.join(sentence.split()[::-1])
+- 111:     print(sentence == re_sentence)
++ 111:     print(sentence != re_sentence)
+  112:     
+  113:     
+  114:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
+  115:     
+--------------------------------------------------------------------------------
+[0.00579 s] survived
+   - [#  21] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+  110:     re_sentence = ' '.join(sentence.split()[::-1])
+  111:     print(sentence == re_sentence)
+  112:     
+  113:     
+- 114:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
++ 114:     print(MIN_WORDS >= len(sentence.split()) <= MAX_WORDS)
+  115:     
+  116:     
+  117:     sentence = task
+--------------------------------------------------------------------------------
+[0.00642 s] survived
+   - [#  22] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+  110:     re_sentence = ' '.join(sentence.split()[::-1])
+  111:     print(sentence == re_sentence)
+  112:     
+  113:     
+- 114:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
++ 114:     print(MIN_WORDS < len(sentence.split()) <= MAX_WORDS)
+  115:     
+  116:     
+  117:     sentence = task
+--------------------------------------------------------------------------------
+[0.00480 s] survived
+   - [#  23] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+  110:     re_sentence = ' '.join(sentence.split()[::-1])
+  111:     print(sentence == re_sentence)
+  112:     
+  113:     
+- 114:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
++ 114:     print(MIN_WORDS <= len(sentence.split()) >= MAX_WORDS)
+  115:     
+  116:     
+  117:     sentence = task
+--------------------------------------------------------------------------------
+[0.00738 s] survived
+   - [#  24] ROR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+  110:     re_sentence = ' '.join(sentence.split()[::-1])
+  111:     print(sentence == re_sentence)
+  112:     
+  113:     
+- 114:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
++ 114:     print(MIN_WORDS <= len(sentence.split()) < MAX_WORDS)
+  115:     
+  116:     
+  117:     sentence = task
+--------------------------------------------------------------------------------
+[0.00636 s] survived
+   - [#  25] SIR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   38:     
+   39:     sentence = ' '.join(random.choices(WORDS_POOL, k=num_words))
+   40:     
+   41:     
+-  42:     if sentence == ' '.join(sentence.split()[::-1]):
++  42:     if sentence == ' '.join(sentence.split()[:]):
+   43:         return sentence
+   44:     else:
+   45:         return task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+   46: 
+--------------------------------------------------------------------------------
+[0.00569 s] killed by test_is_palindrome (test_result_11821_BigCodeBench_554.TestCases)
+   - [#  26] SIR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   82:     
+   83:     sentence = ' '.join(random.choices(WORDS_POOL, k=num_words))
+   84:     
+   85:     
+-  86:     if sentence == ' '.join(sentence.split()[::-1]):
++  86:     if sentence == ' '.join(sentence.split()[:]):
+   87:         return sentence
+   88:     else:
+   89:         return main(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+   90: 
+--------------------------------------------------------------------------------
+[0.00456 s] survived
+   - [#  27] SIR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+   98:     WORDS_POOL = ['apple', 'banana', 'racecar', 'world', 'level', 'madam', 'radar', 'rotor']
+   99:     
+  100:     
+  101:     sentence = main(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+- 102:     re_sentence = ' '.join(sentence.split()[::-1])
++ 102:     re_sentence = ' '.join(sentence.split()[:])
+  103:     print(sentence == re_sentence)
+  104:     
+  105:     
+  106:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
+--------------------------------------------------------------------------------
+[0.00725 s] survived
+   - [#  28] SIR result_11821_BigCodeBench_554: 
+--------------------------------------------------------------------------------
+  106:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
+  107:     
+  108:     
+  109:     sentence = task_func(MIN_WORDS, MAX_WORDS, WORDS_POOL)
+- 110:     re_sentence = ' '.join(sentence.split()[::-1])
++ 110:     re_sentence = ' '.join(sentence.split()[:])
+  111:     print(sentence == re_sentence)
+  112:     
+  113:     
+  114:     print(MIN_WORDS <= len(sentence.split()) <= MAX_WORDS)
+--------------------------------------------------------------------------------
+[0.00432 s] survived
+[*] Mutation score [0.80819 s]: 19.2%
+   - all: 28
+   - killed: 5 (17.9%)
+   - survived: 21 (75.0%)
+   - incompetent: 2 (7.1%)
+   - timeout: 0 (0.0%)

@@ -1,0 +1,11 @@
+[*] Start mutation process:
+   - targets: mutpy/result_134_BigCodeBench_240/result_134_BigCodeBench_240.py
+   - tests: mutpy/result_134_BigCodeBench_240/test_result_134_BigCodeBench_240.py
+   Value
+0  9.436
+1  9.186
+2  5.480
+3  9.496
+4  1.680
+[*] Tests failed:
+   - fail in test_dataframe_type (test_result_134_BigCodeBench_240.TestCases) - NameError: name 'pd' is not defined

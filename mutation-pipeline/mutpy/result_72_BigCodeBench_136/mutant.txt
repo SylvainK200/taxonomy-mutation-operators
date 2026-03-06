@@ -1,0 +1,54 @@
+[*] Start mutation process:
+   - targets: mutpy/result_72_BigCodeBench_136/result_72_BigCodeBench_136.py
+   - tests: mutpy/result_72_BigCodeBench_136/test_result_72_BigCodeBench_136.py
+[*] 6 tests passed:
+   - test_result_72_BigCodeBench_136 [0.19832 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_72_BigCodeBench_136: 
+--------------------------------------------------------------------------------
+  19:     Raises:
+  20:         ValueError: If the input is not a DataFrame, or if the DataFrame is empty.
+  21:     """
+  22:     
+- 23:     if not (isinstance(df, pd.DataFrame)):
++ 23:     if isinstance(df, pd.DataFrame):
+  24:         raise ValueError('Input must be a pandas DataFrame.')
+  25:     
+  26:     
+  27:     if df.empty:
+--------------------------------------------------------------------------------
+[0.01353 s] killed by test_invalid_input_type (test_result_72_BigCodeBench_136.TestCases)
+   - [#   2] COI result_72_BigCodeBench_136: 
+--------------------------------------------------------------------------------
+  19:     Raises:
+  20:         ValueError: If the input is not a DataFrame, or if the DataFrame is empty.
+  21:     """
+  22:     
+- 23:     if not (isinstance(df, pd.DataFrame)):
++ 23:     if not ((not (isinstance(df, pd.DataFrame)))):
+  24:         raise ValueError('Input must be a pandas DataFrame.')
+  25:     
+  26:     
+  27:     if df.empty:
+--------------------------------------------------------------------------------
+[0.00886 s] killed by test_invalid_input_type (test_result_72_BigCodeBench_136.TestCases)
+   - [#   3] COI result_72_BigCodeBench_136: 
+--------------------------------------------------------------------------------
+  23:     if not (isinstance(df, pd.DataFrame)):
+  24:         raise ValueError('Input must be a pandas DataFrame.')
+  25:     
+  26:     
+- 27:     if df.empty:
++ 27:     if not (df.empty):
+  28:         raise ValueError('Input DataFrame is empty.')
+  29:     
+  30:     
+  31:     pca = PCA(n_components=2)
+--------------------------------------------------------------------------------
+[0.01647 s] killed by test_pca_columns (test_result_72_BigCodeBench_136.TestCases)
+[*] Mutation score [1.17271 s]: 100.0%
+   - all: 3
+   - killed: 3 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

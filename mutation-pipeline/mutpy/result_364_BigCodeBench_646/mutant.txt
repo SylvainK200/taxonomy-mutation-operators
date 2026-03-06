@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_364_BigCodeBench_646/result_364_BigCodeBench_646.py
+   - tests: mutpy/result_364_BigCodeBench_646/test_result_364_BigCodeBench_646.py
+[*] Tests failed:
+   - fail in test_different_date_column (test_result_364_BigCodeBench_646.TestCases) - NameError: name 'OUTPUT_DIR' is not defined

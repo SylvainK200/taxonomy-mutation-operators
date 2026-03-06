@@ -1,0 +1,9 @@
+[*] Start mutation process:
+   - targets: mutpy/result_445_BigCodeBench_769/result_445_BigCodeBench_769.py
+   - tests: mutpy/result_445_BigCodeBench_769/test_result_445_BigCodeBench_769.py
+Pizza
+[*] 5 tests passed:
+   - test_result_445_BigCodeBench_769 [0.00031 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.02118 s]: 0.0%
+   - all: 0

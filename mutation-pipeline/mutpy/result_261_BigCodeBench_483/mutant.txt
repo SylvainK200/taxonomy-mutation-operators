@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_261_BigCodeBench_483/result_261_BigCodeBench_483.py
+   - tests: mutpy/result_261_BigCodeBench_483/test_result_261_BigCodeBench_483.py
+[*] Tests failed:
+   - fail in test_case_8 (test_result_261_BigCodeBench_483.TestCases) - NameError: name 're' is not defined

@@ -1,0 +1,180 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11780_BigCodeBench_496/result_11780_BigCodeBench_496.py
+   - tests: mutpy/result_11780_BigCodeBench_496/test_result_11780_BigCodeBench_496.py
+[*] 6 tests passed:
+   - test_result_11780_BigCodeBench_496 [0.35682 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOD result_11780_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+   53:     ax.set_xlabel('Date')
+   54:     ax.set_ylabel('Temperature (°C)')
+   55:     ax.set_xticks(dates)
+   56:     ax.set_xticklabels(dates)
+-  57:     ax.set_xlim(dates[0], dates[-1])
++  57:     ax.set_xlim(dates[0], dates[1])
+   58:     ax.set_ylim(15, 35)
+   59:     return ax
+   60: 
+   61: 
+--------------------------------------------------------------------------------
+[0.03608 s] killed by test_case_2 (test_result_11780_BigCodeBench_496.TestCases)
+   - [#   2] AOR result_11780_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+   42:     np.random.seed(random_seed)
+   43:     temperatures = np.random.randint(15, 35, days_in_past)
+   44:     
+   45:     
+-  46:     start_date = datetime.now() - timedelta(days=days_in_past)
++  46:     start_date = datetime.now() + timedelta(days=days_in_past)
+   47:     dates = [start_date + timedelta(days=i) for i in range(days_in_past)]
+   48:     
+   49:     
+   50:     (fig, ax) = plt.subplots()
+--------------------------------------------------------------------------------
+[0.19288 s] survived
+   - [#   3] AOR result_11780_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+   43:     temperatures = np.random.randint(15, 35, days_in_past)
+   44:     
+   45:     
+   46:     start_date = datetime.now() - timedelta(days=days_in_past)
+-  47:     dates = [start_date + timedelta(days=i) for i in range(days_in_past)]
++  47:     dates = [start_date - timedelta(days=i) for i in range(days_in_past)]
+   48:     
+   49:     
+   50:     (fig, ax) = plt.subplots()
+   51:     ax.plot(dates, temperatures)
+--------------------------------------------------------------------------------
+[0.15610 s] survived
+   - [#   4] AOR result_11780_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+   53:     ax.set_xlabel('Date')
+   54:     ax.set_ylabel('Temperature (°C)')
+   55:     ax.set_xticks(dates)
+   56:     ax.set_xticklabels(dates)
+-  57:     ax.set_xlim(dates[0], dates[-1])
++  57:     ax.set_xlim(dates[0], dates[+1])
+   58:     ax.set_ylim(15, 35)
+   59:     return ax
+   60: 
+   61: 
+--------------------------------------------------------------------------------
+[0.02446 s] killed by test_case_2 (test_result_11780_BigCodeBench_496.TestCases)
+   - [#   5] COI result_11780_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+   34:     <class 'matplotlib.axes._axes.Axes'>
+   35:     >>> ax.get_xticklabels()
+   36:     [Text(19810.0, 0, '2024-03-28'), Text(19811.0, 0, '2024-03-29'), Text(19812.0, 0, '2024-03-30'), Text(19813.0, 0, '2024-03-31'), Text(19814.0, 0, '2024-04-01'), Text(19815.0, 0, '2024-04-02'), Text(19816.0, 0, '2024-04-03')]
+   37:     """
+-  38:     if days_in_past < 1:
++  38:     if not (days_in_past < 1):
+   39:         raise ValueError('days_in_past must be greater than 0')
+   40:     
+   41:     
+   42:     np.random.seed(random_seed)
+--------------------------------------------------------------------------------
+[0.00665 s] killed by test_case_1 (test_result_11780_BigCodeBench_496.TestCases)
+   - [#   6] COI result_11780_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+   58:     ax.set_ylim(15, 35)
+   59:     return ax
+   60: 
+   61: 
+-  62: if __name__ == '__main__':
++  62: if not (__name__ == '__main__'):
+   63:     
+   64:     import doctest
+   65:     doctest.testmod()
+   66:     
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.19115 s] survived
+   - [#   7] ROR result_11780_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+   34:     <class 'matplotlib.axes._axes.Axes'>
+   35:     >>> ax.get_xticklabels()
+   36:     [Text(19810.0, 0, '2024-03-28'), Text(19811.0, 0, '2024-03-29'), Text(19812.0, 0, '2024-03-30'), Text(19813.0, 0, '2024-03-31'), Text(19814.0, 0, '2024-04-01'), Text(19815.0, 0, '2024-04-02'), Text(19816.0, 0, '2024-04-03')]
+   37:     """
+-  38:     if days_in_past < 1:
++  38:     if days_in_past > 1:
+   39:         raise ValueError('days_in_past must be greater than 0')
+   40:     
+   41:     
+   42:     np.random.seed(random_seed)
+--------------------------------------------------------------------------------
+[0.00562 s] killed by test_case_1 (test_result_11780_BigCodeBench_496.TestCases)
+   - [#   8] ROR result_11780_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+   34:     <class 'matplotlib.axes._axes.Axes'>
+   35:     >>> ax.get_xticklabels()
+   36:     [Text(19810.0, 0, '2024-03-28'), Text(19811.0, 0, '2024-03-29'), Text(19812.0, 0, '2024-03-30'), Text(19813.0, 0, '2024-03-31'), Text(19814.0, 0, '2024-04-01'), Text(19815.0, 0, '2024-04-02'), Text(19816.0, 0, '2024-04-03')]
+   37:     """
+-  38:     if days_in_past < 1:
++  38:     if days_in_past <= 1:
+   39:         raise ValueError('days_in_past must be greater than 0')
+   40:     
+   41:     
+   42:     np.random.seed(random_seed)
+--------------------------------------------------------------------------------
+[0.01852 s] killed by test_case_2 (test_result_11780_BigCodeBench_496.TestCases)
+   - [#   9] ROR result_11780_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+   58:     ax.set_ylim(15, 35)
+   59:     return ax
+   60: 
+   61: 
+-  62: if __name__ == '__main__':
++  62: if __name__ != '__main__':
+   63:     
+   64:     import doctest
+   65:     doctest.testmod()
+   66:     
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.19437 s] survived
+[*] Mutation score [2.35359 s]: 55.6%
+   - all: 9
+   - killed: 5 (55.6%)
+   - survived: 4 (44.4%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

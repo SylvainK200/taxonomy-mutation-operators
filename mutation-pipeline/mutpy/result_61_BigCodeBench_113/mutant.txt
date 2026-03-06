@@ -1,0 +1,43 @@
+[*] Start mutation process:
+   - targets: mutpy/result_61_BigCodeBench_113/result_61_BigCodeBench_113.py
+   - tests: mutpy/result_61_BigCodeBench_113/test_result_61_BigCodeBench_113.py
+{'first_key': 1, 'second_key': 2, 'a': 87, 'b': 38, 'c': 39, 'd': 99, 'e': 53, 'f': 28, 'g': 85, 'h': 43, 'i': 53, 'j': 3}
+updated_dictionary.json
+key_frequencies.txt
+[*] 8 tests passed:
+   - test_result_61_BigCodeBench_113 [0.00171 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_61_BigCodeBench_113: 
+--------------------------------------------------------------------------------
+   2: from collections import Counter
+   3: import random
+   4: 
+   5: def task_func(my_dict, keys):
+-  6:     if len(set(keys)) != 10:
++  6:     if not (len(set(keys)) != 10):
+   7:         raise ValueError("The 'keys' list must contain exactly 10 unique elements.")
+   8:     
+   9:     
+  10:     for key in keys:
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   2] ROR result_61_BigCodeBench_113: 
+--------------------------------------------------------------------------------
+   2: from collections import Counter
+   3: import random
+   4: 
+   5: def task_func(my_dict, keys):
+-  6:     if len(set(keys)) != 10:
++  6:     if len(set(keys)) == 10:
+   7:         raise ValueError("The 'keys' list must contain exactly 10 unique elements.")
+   8:     
+   9:     
+  10:     for key in keys:
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.08112 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 2 (100.0%)
+   - timeout: 0 (0.0%)

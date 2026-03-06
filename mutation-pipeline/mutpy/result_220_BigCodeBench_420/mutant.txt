@@ -1,0 +1,24 @@
+[*] Start mutation process:
+   - targets: mutpy/result_220_BigCodeBench_420/result_220_BigCodeBench_420.py
+   - tests: mutpy/result_220_BigCodeBench_420/test_result_220_BigCodeBench_420.py
+[*] 7 tests passed:
+   - test_result_220_BigCodeBench_420 [0.39069 s]
+[*] Start mutants generation and execution:
+   - [#   1] EHD result_220_BigCodeBench_420: 
+--------------------------------------------------------------------------------
+  16:             
+  17:             df[column] = scaler.fit_transform(df[[column]])
+  18:         except ValueError:
+  19:             
+- 20:             pass
++ 20:             raise
+  21:     
+  22:     return df
+--------------------------------------------------------------------------------
+[0.02214 s] killed by test_case_3 (test_result_220_BigCodeBench_420.TestCases)
+[*] Mutation score [0.74998 s]: 100.0%
+   - all: 1
+   - killed: 1 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

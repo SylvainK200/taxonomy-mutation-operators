@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_28_BigCodeBench_47/result_28_BigCodeBench_47.py
+   - tests: mutpy/result_28_BigCodeBench_47/test_result_28_BigCodeBench_47.py
+[*] Tests failed:
+   - fail in test_case_1 (test_result_28_BigCodeBench_47.TestCases) - NameError: name 'StandardScaler' is not defined

@@ -1,0 +1,44 @@
+[*] Start mutation process:
+   - targets: mutpy/result_274_BigCodeBench_500/result_274_BigCodeBench_500.py
+   - tests: mutpy/result_274_BigCodeBench_500/test_result_274_BigCodeBench_500.py
+[*] 5 tests passed:
+   - test_result_274_BigCodeBench_500 [0.00331 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_274_BigCodeBench_500: 
+--------------------------------------------------------------------------------
+  37:     
+  38:     return os.path.abspath(filename)
+  39: 
+  40: 
+- 41: if __name__ == '__main__':
++ 41: if not (__name__ == '__main__'):
+  42:     from collections import OrderedDict
+  43:     
+  44:     data = [\
+  45:         OrderedDict([('ID', 1), ('Name', 'John Doe'), ('Age', 30)]), \
+--------------------------------------------------------------------------------
+Excel file created at: /home/kouemo-sylvain/Desktop/test/llm-mutation-project-swat/mutation-pipeline/test_data.xls
+Excel file created at: /home/kouemo-sylvain/Desktop/test/llm-mutation-project-swat/mutation-pipeline/empty_data.xls
+[0.00777 s] survived
+   - [#   2] ROR result_274_BigCodeBench_500: 
+--------------------------------------------------------------------------------
+  37:     
+  38:     return os.path.abspath(filename)
+  39: 
+  40: 
+- 41: if __name__ == '__main__':
++ 41: if __name__ != '__main__':
+  42:     from collections import OrderedDict
+  43:     
+  44:     data = [\
+  45:         OrderedDict([('ID', 1), ('Name', 'John Doe'), ('Age', 30)]), \
+--------------------------------------------------------------------------------
+Excel file created at: /home/kouemo-sylvain/Desktop/test/llm-mutation-project-swat/mutation-pipeline/test_data.xls
+Excel file created at: /home/kouemo-sylvain/Desktop/test/llm-mutation-project-swat/mutation-pipeline/empty_data.xls
+[0.00969 s] survived
+[*] Mutation score [0.10937 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

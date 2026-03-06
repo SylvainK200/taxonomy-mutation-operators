@@ -1,0 +1,85 @@
+[*] Start mutation process:
+   - targets: mutpy/result_191_BigCodeBench_358/result_191_BigCodeBench_358.py
+   - tests: mutpy/result_191_BigCodeBench_358/test_result_191_BigCodeBench_358.py
+[(1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (1, 3, 5), (1, 4, 5), (2, 3, 4), (2, 3, 5), (2, 4, 5), (3, 4, 5)]
+[*] 5 tests passed:
+   - test_result_191_BigCodeBench_358 [0.00041 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_191_BigCodeBench_358: 
+--------------------------------------------------------------------------------
+   8:     except json.JSONDecodeError:
+   9:         raise Exception('Invalid JSON')
+  10:     
+  11:     
+- 12:     if ('number_list' not in data or not (isinstance(data['number_list'], list))):
++ 12:     if ('number_list' in data or not (isinstance(data['number_list'], list))):
+  13:         raise Exception("JSON does not have 'number_list' key or it is not a list")
+  14:     
+  15:     number_list = data['number_list']
+  16:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   2] COD result_191_BigCodeBench_358: 
+--------------------------------------------------------------------------------
+   8:     except json.JSONDecodeError:
+   9:         raise Exception('Invalid JSON')
+  10:     
+  11:     
+- 12:     if ('number_list' not in data or not (isinstance(data['number_list'], list))):
++ 12:     if ('number_list' not in data or isinstance(data['number_list'], list)):
+  13:         raise Exception("JSON does not have 'number_list' key or it is not a list")
+  14:     
+  15:     number_list = data['number_list']
+  16:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   3] COI result_191_BigCodeBench_358: 
+--------------------------------------------------------------------------------
+   8:     except json.JSONDecodeError:
+   9:         raise Exception('Invalid JSON')
+  10:     
+  11:     
+- 12:     if ('number_list' not in data or not (isinstance(data['number_list'], list))):
++ 12:     if not (('number_list' not in data or not (isinstance(data['number_list'], list)))):
+  13:         raise Exception("JSON does not have 'number_list' key or it is not a list")
+  14:     
+  15:     number_list = data['number_list']
+  16:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   4] EXS result_191_BigCodeBench_358: 
+--------------------------------------------------------------------------------
+   5:     try:
+   6:         
+   7:         data = json.loads(json_list)
+   8:     except json.JSONDecodeError:
+-  9:         raise Exception('Invalid JSON')
++  9:         pass
+  10:     
+  11:     
+  12:     if ('number_list' not in data or not (isinstance(data['number_list'], list))):
+  13:         raise Exception("JSON does not have 'number_list' key or it is not a list")
+--------------------------------------------------------------------------------
+[(1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (1, 3, 5), (1, 4, 5), (2, 3, 4), (2, 3, 5), (2, 4, 5), (3, 4, 5)]
+[0.00461 s] survived
+   - [#   5] LCR result_191_BigCodeBench_358: 
+--------------------------------------------------------------------------------
+   8:     except json.JSONDecodeError:
+   9:         raise Exception('Invalid JSON')
+  10:     
+  11:     
+- 12:     if ('number_list' not in data or not (isinstance(data['number_list'], list))):
++ 12:     if ('number_list' not in data and not (isinstance(data['number_list'], list))):
+  13:         raise Exception("JSON does not have 'number_list' key or it is not a list")
+  14:     
+  15:     number_list = data['number_list']
+  16:     
+--------------------------------------------------------------------------------
+[(1, 2, 3), (1, 2, 4), (1, 2, 5), (1, 3, 4), (1, 3, 5), (1, 4, 5), (2, 3, 4), (2, 3, 5), (2, 4, 5), (3, 4, 5)]
+[0.00394 s] survived
+[*] Mutation score [0.08569 s]: 0.0%
+   - all: 5
+   - killed: 0 (0.0%)
+   - survived: 2 (40.0%)
+   - incompetent: 3 (60.0%)
+   - timeout: 0 (0.0%)

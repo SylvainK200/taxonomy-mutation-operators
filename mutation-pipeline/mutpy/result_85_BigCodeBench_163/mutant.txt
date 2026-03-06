@@ -1,0 +1,68 @@
+[*] Start mutation process:
+   - targets: mutpy/result_85_BigCodeBench_163/result_85_BigCodeBench_163.py
+   - tests: mutpy/result_85_BigCodeBench_163/test_result_85_BigCodeBench_163.py
+[*] 5 tests passed:
+   - test_result_85_BigCodeBench_163 [0.08483 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_85_BigCodeBench_163: 
+--------------------------------------------------------------------------------
+  22:     max_categories = 5
+  23:     categories = ['A', 'B', 'C', 'D', 'E']
+  24:     
+  25:     
+- 26:     if cols > max_categories:
++ 26:     if not (cols > max_categories):
+  27:         raise ValueError(f'The number of columns cannot exceed {max_categories}.')
+  28:     
+  29:     
+  30:     data = np.random.rand(rows, cols)
+--------------------------------------------------------------------------------
+[0.00778 s] killed by test_case_1 (test_result_85_BigCodeBench_163.TestCases)
+   - [#   2] ROR result_85_BigCodeBench_163: 
+--------------------------------------------------------------------------------
+  22:     max_categories = 5
+  23:     categories = ['A', 'B', 'C', 'D', 'E']
+  24:     
+  25:     
+- 26:     if cols > max_categories:
++ 26:     if cols < max_categories:
+  27:         raise ValueError(f'The number of columns cannot exceed {max_categories}.')
+  28:     
+  29:     
+  30:     data = np.random.rand(rows, cols)
+--------------------------------------------------------------------------------
+[0.04201 s] killed by test_case_2 (test_result_85_BigCodeBench_163.TestCases)
+   - [#   3] ROR result_85_BigCodeBench_163: 
+--------------------------------------------------------------------------------
+  22:     max_categories = 5
+  23:     categories = ['A', 'B', 'C', 'D', 'E']
+  24:     
+  25:     
+- 26:     if cols > max_categories:
++ 26:     if cols >= max_categories:
+  27:         raise ValueError(f'The number of columns cannot exceed {max_categories}.')
+  28:     
+  29:     
+  30:     data = np.random.rand(rows, cols)
+--------------------------------------------------------------------------------
+[0.00754 s] killed by test_case_1 (test_result_85_BigCodeBench_163.TestCases)
+   - [#   4] SIR result_85_BigCodeBench_163: 
+--------------------------------------------------------------------------------
+  29:     
+  30:     data = np.random.rand(rows, cols)
+  31:     
+  32:     
+- 33:     df = pd.DataFrame(data, columns=categories[:cols])
++ 33:     df = pd.DataFrame(data, columns=categories[:])
+  34:     
+  35:     
+  36:     ax = df.plot(kind='bar', stacked=True)
+  37:     
+--------------------------------------------------------------------------------
+[0.04425 s] killed by test_case_2 (test_result_85_BigCodeBench_163.TestCases)
+[*] Mutation score [0.75304 s]: 100.0%
+   - all: 4
+   - killed: 4 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

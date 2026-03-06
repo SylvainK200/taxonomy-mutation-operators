@@ -1,0 +1,11 @@
+[*] Start mutation process:
+   - targets: mutpy/result_300_BigCodeBench_550/result_300_BigCodeBench_550.py
+   - tests: mutpy/result_300_BigCodeBench_550/test_result_300_BigCodeBench_550.py
+          Count
+MenuItem       
+Pizza         2
+Burger        1
+Coke          2
+Pasta         1
+[*] Tests failed:
+   - fail in test_duplicate_items_across_sublists (test_result_300_BigCodeBench_550.TestCases) - NameError: name 'pd' is not defined

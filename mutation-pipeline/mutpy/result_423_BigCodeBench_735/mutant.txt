@@ -1,0 +1,9 @@
+[*] Start mutation process:
+   - targets: mutpy/result_423_BigCodeBench_735/result_423_BigCodeBench_735.py
+   - tests: mutpy/result_423_BigCodeBench_735/test_result_423_BigCodeBench_735.py
+{'mean': np.float64(3.5), 'variance': np.float64(2.9166666666666665)}
+[*] 5 tests passed:
+   - test_result_423_BigCodeBench_735 [0.00092 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.13364 s]: 0.0%
+   - all: 0

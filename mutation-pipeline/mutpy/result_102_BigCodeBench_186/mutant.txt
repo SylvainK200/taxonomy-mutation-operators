@@ -1,0 +1,160 @@
+[*] Start mutation process:
+   - targets: mutpy/result_102_BigCodeBench_186/result_102_BigCodeBench_186.py
+   - tests: mutpy/result_102_BigCodeBench_186/test_result_102_BigCodeBench_186.py
+True
+True
+[*] 9 tests passed:
+   - test_result_102_BigCodeBench_186 [0.01641 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_102_BigCodeBench_186: 
+--------------------------------------------------------------------------------
+  20:     if not dic:
+  21:         raise ValueError('The input dictionary is empty.')
+  22:     
+  23:     
+- 24:     avg_lat = sum((location['Lat'] for location in dic.values())) / len(dic)
++ 24:     avg_lat = sum((location['Lat'] for location in dic.values())) // len(dic)
+  25:     avg_lon = sum((location['Lon'] for location in dic.values())) / len(dic)
+  26:     folium_map = folium.Map(location=[avg_lat, avg_lon], zoom_start=2)
+  27:     
+  28:     
+--------------------------------------------------------------------------------
+True
+True
+[0.02642 s] survived
+   - [#   2] AOR result_102_BigCodeBench_186: 
+--------------------------------------------------------------------------------
+  20:     if not dic:
+  21:         raise ValueError('The input dictionary is empty.')
+  22:     
+  23:     
+- 24:     avg_lat = sum((location['Lat'] for location in dic.values())) / len(dic)
++ 24:     avg_lat = sum((location['Lat'] for location in dic.values())) * len(dic)
+  25:     avg_lon = sum((location['Lon'] for location in dic.values())) / len(dic)
+  26:     folium_map = folium.Map(location=[avg_lat, avg_lon], zoom_start=2)
+  27:     
+  28:     
+--------------------------------------------------------------------------------
+True
+True
+[0.02541 s] survived
+   - [#   3] AOR result_102_BigCodeBench_186: 
+--------------------------------------------------------------------------------
+  21:         raise ValueError('The input dictionary is empty.')
+  22:     
+  23:     
+  24:     avg_lat = sum((location['Lat'] for location in dic.values())) / len(dic)
+- 25:     avg_lon = sum((location['Lon'] for location in dic.values())) / len(dic)
++ 25:     avg_lon = sum((location['Lon'] for location in dic.values())) // len(dic)
+  26:     folium_map = folium.Map(location=[avg_lat, avg_lon], zoom_start=2)
+  27:     
+  28:     
+  29:     for (name, coords) in dic.items():
+--------------------------------------------------------------------------------
+True
+True
+[0.02791 s] survived
+   - [#   4] AOR result_102_BigCodeBench_186: 
+--------------------------------------------------------------------------------
+  21:         raise ValueError('The input dictionary is empty.')
+  22:     
+  23:     
+  24:     avg_lat = sum((location['Lat'] for location in dic.values())) / len(dic)
+- 25:     avg_lon = sum((location['Lon'] for location in dic.values())) / len(dic)
++ 25:     avg_lon = sum((location['Lon'] for location in dic.values())) * len(dic)
+  26:     folium_map = folium.Map(location=[avg_lat, avg_lon], zoom_start=2)
+  27:     
+  28:     
+  29:     for (name, coords) in dic.items():
+--------------------------------------------------------------------------------
+True
+True
+[0.04588 s] survived
+   - [#   5] AOR result_102_BigCodeBench_186: 
+--------------------------------------------------------------------------------
+  35:     
+  36:     distances = {}
+  37:     locations = list(dic.keys())
+  38:     for i in range(len(locations)):
+- 39:         for j in range(i + 1, len(locations)):
++ 39:         for j in range(i - 1, len(locations)):
+  40:             (loc1, loc2) = (locations[i], locations[j])
+  41:             coords1 = (dic[loc1]['Lat'], dic[loc1]['Lon'])
+  42:             coords2 = (dic[loc2]['Lat'], dic[loc2]['Lon'])
+  43:             distance = geodesic(coords1, coords2).kilometers
+--------------------------------------------------------------------------------
+True
+True
+[0.01748 s] killed by test_multiple_locations (test_result_102_BigCodeBench_186.TestCases)
+   - [#   6] COD result_102_BigCodeBench_186: 
+--------------------------------------------------------------------------------
+  16: 
+  17:     Raises:
+  18:         ValueError: If the input dictionary is empty.
+  19:     """
+- 20:     if not dic:
++ 20:     if dic:
+  21:         raise ValueError('The input dictionary is empty.')
+  22:     
+  23:     
+  24:     avg_lat = sum((location['Lat'] for location in dic.values())) / len(dic)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   7] COI result_102_BigCodeBench_186: 
+--------------------------------------------------------------------------------
+  16: 
+  17:     Raises:
+  18:         ValueError: If the input dictionary is empty.
+  19:     """
+- 20:     if not dic:
++ 20:     if not ((not dic)):
+  21:         raise ValueError('The input dictionary is empty.')
+  22:     
+  23:     
+  24:     avg_lat = sum((location['Lat'] for location in dic.values())) / len(dic)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   8] LCR result_102_BigCodeBench_186: 
+--------------------------------------------------------------------------------
+  46:     return (folium_map, distances)
+  47: 
+  48: 
+  49: result = task_func({'Place1': {'Lat': 0, 'Lon': 0}, 'Place2': {'Lat': 0, 'Lon': 1}})
+- 50: print((isinstance(result, tuple) and len(result) == 2))
++ 50: print((isinstance(result, tuple) or len(result) == 2))
+  51: print((isinstance(result[0], folium.folium.Map) and isinstance(result[1], dict)))
+--------------------------------------------------------------------------------
+True
+True
+[0.02109 s] survived
+   - [#   9] LCR result_102_BigCodeBench_186: 
+--------------------------------------------------------------------------------
+  47: 
+  48: 
+  49: result = task_func({'Place1': {'Lat': 0, 'Lon': 0}, 'Place2': {'Lat': 0, 'Lon': 1}})
+  50: print((isinstance(result, tuple) and len(result) == 2))
+- 51: print((isinstance(result[0], folium.folium.Map) and isinstance(result[1], dict)))
++ 51: print((isinstance(result[0], folium.folium.Map) or isinstance(result[1], dict)))
+--------------------------------------------------------------------------------
+True
+True
+[0.02187 s] survived
+   - [#  10] ROR result_102_BigCodeBench_186: 
+--------------------------------------------------------------------------------
+  46:     return (folium_map, distances)
+  47: 
+  48: 
+  49: result = task_func({'Place1': {'Lat': 0, 'Lon': 0}, 'Place2': {'Lat': 0, 'Lon': 1}})
+- 50: print((isinstance(result, tuple) and len(result) == 2))
++ 50: print((isinstance(result, tuple) and len(result) != 2))
+  51: print((isinstance(result[0], folium.folium.Map) and isinstance(result[1], dict)))
+--------------------------------------------------------------------------------
+False
+True
+[0.02363 s] survived
+[*] Mutation score [0.87344 s]: 12.5%
+   - all: 10
+   - killed: 1 (10.0%)
+   - survived: 7 (70.0%)
+   - incompetent: 2 (20.0%)
+   - timeout: 0 (0.0%)

@@ -1,0 +1,76 @@
+[*] Start mutation process:
+   - targets: mutpy/result_89_BigCodeBench_168/result_89_BigCodeBench_168.py
+   - tests: mutpy/result_89_BigCodeBench_168/test_result_89_BigCodeBench_168.py
+[*] 5 tests passed:
+   - test_result_89_BigCodeBench_168 [0.40190 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_89_BigCodeBench_168: 
+--------------------------------------------------------------------------------
+  10:     data = np.random.rand(data_size, num_groups)
+  11:     
+  12:     
+  13:     if labels is None:
+- 14:         labels = [f'Group{i + 1}' for i in range(num_groups)]
++ 14:         labels = [f'Group{i - 1}' for i in range(num_groups)]
+  15:     df = pd.DataFrame(data, columns=labels)
+  16:     
+  17:     
+  18:     (fig, ax) = plt.subplots()
+--------------------------------------------------------------------------------
+[0.25228 s] killed by test_default_parameters (test_result_89_BigCodeBench_168.TestCases)
+   - [#   2] COI result_89_BigCodeBench_168: 
+--------------------------------------------------------------------------------
+   9:     
+  10:     data = np.random.rand(data_size, num_groups)
+  11:     
+  12:     
+- 13:     if labels is None:
++ 13:     if not (labels is None):
+  14:         labels = [f'Group{i + 1}' for i in range(num_groups)]
+  15:     df = pd.DataFrame(data, columns=labels)
+  16:     
+  17:     
+--------------------------------------------------------------------------------
+[0.07803 s] killed by test_custom_parameters (test_result_89_BigCodeBench_168.TestCases)
+   - [#   3] COI result_89_BigCodeBench_168: 
+--------------------------------------------------------------------------------
+  30:     
+  31:     return (fig, df, plot_filename)
+  32: 
+  33: 
+- 34: if __name__ == '__main__':
++ 34: if not (__name__ == '__main__'):
+  35:     (fig, data, plot_filename) = task_func(3, 3, ['A', 'B', 'C'])
+  36:     print(data)
+  37:     print(plot_filename)
+--------------------------------------------------------------------------------
+          A         B         C
+0  0.548814  0.715189  0.602763
+1  0.544883  0.423655  0.645894
+2  0.437587  0.891773  0.963663
+test_plot.png
+[0.45141 s] survived
+   - [#   4] ROR result_89_BigCodeBench_168: 
+--------------------------------------------------------------------------------
+  30:     
+  31:     return (fig, df, plot_filename)
+  32: 
+  33: 
+- 34: if __name__ == '__main__':
++ 34: if __name__ != '__main__':
+  35:     (fig, data, plot_filename) = task_func(3, 3, ['A', 'B', 'C'])
+  36:     print(data)
+  37:     print(plot_filename)
+--------------------------------------------------------------------------------
+          A         B         C
+0  0.548814  0.715189  0.602763
+1  0.544883  0.423655  0.645894
+2  0.437587  0.891773  0.963663
+test_plot.png
+[0.45749 s] survived
+[*] Mutation score [2.32534 s]: 50.0%
+   - all: 4
+   - killed: 2 (50.0%)
+   - survived: 2 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

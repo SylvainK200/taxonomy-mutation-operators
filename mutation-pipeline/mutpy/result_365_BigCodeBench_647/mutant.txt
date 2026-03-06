@@ -1,0 +1,27 @@
+[*] Start mutation process:
+   - targets: mutpy/result_365_BigCodeBench_647/result_365_BigCodeBench_647.py
+   - tests: mutpy/result_365_BigCodeBench_647/test_result_365_BigCodeBench_647.py
+105092676
+[*] 5 tests passed:
+   - test_result_365_BigCodeBench_647 [0.00142 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_365_BigCodeBench_647: 
+--------------------------------------------------------------------------------
+  17:     
+  18:     current_time_in_to_tz = datetime.now(to_timezone)
+  19:     
+  20:     
+- 21:     time_difference = (current_time_in_to_tz - converted_datetime).total_seconds()
++ 21:     time_difference = (current_time_in_to_tz + converted_datetime).total_seconds()
+  22:     
+  23:     
+  24:     return int(time_difference)
+  25: 
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.04578 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 1 (100.0%)
+   - timeout: 0 (0.0%)

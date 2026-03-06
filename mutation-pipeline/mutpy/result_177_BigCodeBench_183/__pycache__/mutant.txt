@@ -1,0 +1,3 @@
+[*] Start mutation process:
+   - targets: mutpy/result_177_BigCodeBench_183/__pycache__/result_177_BigCodeBench_183.cpython-310.pyc
+   - tests: mutpy/result_177_BigCodeBench_183/__pycache__/test_result_177_BigCodeBench_183.cpython-310.pyc

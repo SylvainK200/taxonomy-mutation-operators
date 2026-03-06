@@ -1,0 +1,34 @@
+[*] Start mutation process:
+   - targets: mutpy/result_286_BigCodeBench_529/result_286_BigCodeBench_529.py
+   - tests: mutpy/result_286_BigCodeBench_529/test_result_286_BigCodeBench_529.py
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[*] 7 tests passed:
+   - test_result_286_BigCodeBench_529 [0.32424 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_286_BigCodeBench_529: 
+--------------------------------------------------------------------------------
+  37:     ax.set_xlabel('Sum of Dice Roll')
+  38:     ax.set_ylabel('Count')
+  39:     
+  40:     
+- 41:     if plot_path:
++ 41:     if not plot_path:
+  42:         plt.savefig(plot_path)
+  43:     
+  44:     
+  45:     plt.show()
+--------------------------------------------------------------------------------
+[0.05041 s] killed by test_case_1 (test_result_286_BigCodeBench_529.TestCases)
+[*] Mutation score [0.77559 s]: 100.0%
+   - all: 1
+   - killed: 1 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

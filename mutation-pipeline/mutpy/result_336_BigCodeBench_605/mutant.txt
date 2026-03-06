@@ -1,0 +1,53 @@
+[*] Start mutation process:
+   - targets: mutpy/result_336_BigCodeBench_605/result_336_BigCodeBench_605.py
+   - tests: mutpy/result_336_BigCodeBench_605/test_result_336_BigCodeBench_605.py
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[*] 5 tests passed:
+   - test_result_336_BigCodeBench_605 [0.22190 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_336_BigCodeBench_605: 
+--------------------------------------------------------------------------------
+  27:     
+  28:     return ax
+  29: 
+  30: 
+- 31: if __name__ == '__main__':
++ 31: if not (__name__ == '__main__'):
+  32:     matrix = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+  33:     ax = task_func(matrix)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.07814 s] survived
+   - [#   2] ROR result_336_BigCodeBench_605: 
+--------------------------------------------------------------------------------
+  27:     
+  28:     return ax
+  29: 
+  30: 
+- 31: if __name__ == '__main__':
++ 31: if __name__ != '__main__':
+  32:     matrix = np.array([[1, 2, 3], [4, 5, 6], [7, 8, 9]])
+  33:     ax = task_func(matrix)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.07853 s] survived
+[*] Mutation score [0.79543 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

@@ -1,0 +1,129 @@
+[*] Start mutation process:
+   - targets: mutpy/result_270_BigCodeBench_496/result_270_BigCodeBench_496.py
+   - tests: mutpy/result_270_BigCodeBench_496/test_result_270_BigCodeBench_496.py
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[*] 6 tests passed:
+   - test_result_270_BigCodeBench_496 [0.51366 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_270_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+  31:     temperatures = np.random.randint(15, 36, size=days_in_past)
+  32:     
+  33:     
+  34:     today = datetime.now()
+- 35:     dates = [today - timedelta(days=i) for i in range(days_in_past)]
++ 35:     dates = [today + timedelta(days=i) for i in range(days_in_past)]
+  36:     dates.reverse()
+  37:     
+  38:     
+  39:     (fig, ax) = plt.subplots()
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.43579 s] survived
+   - [#   2] COI result_270_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+  20: 
+  21:     Raises:
+  22:     ValueError: If days_in_past is less than 1.
+  23:     """
+- 24:     if days_in_past < 1:
++ 24:     if not (days_in_past < 1):
+  25:         raise ValueError('days_in_past must be at least 1')
+  26:     
+  27:     
+  28:     np.random.seed(random_seed)
+--------------------------------------------------------------------------------
+[0.00734 s] killed by test_case_1 (test_result_270_BigCodeBench_496.TestCases)
+   - [#   3] COI result_270_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+  54:     
+  55:     return ax
+  56: 
+  57: 
+- 58: if __name__ == '__main__':
++ 58: if not (__name__ == '__main__'):
+  59:     ax = task_func(random_seed=42)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.38912 s] survived
+   - [#   4] ROR result_270_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+  20: 
+  21:     Raises:
+  22:     ValueError: If days_in_past is less than 1.
+  23:     """
+- 24:     if days_in_past < 1:
++ 24:     if days_in_past > 1:
+  25:         raise ValueError('days_in_past must be at least 1')
+  26:     
+  27:     
+  28:     np.random.seed(random_seed)
+--------------------------------------------------------------------------------
+[0.00659 s] killed by test_case_1 (test_result_270_BigCodeBench_496.TestCases)
+   - [#   5] ROR result_270_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+  20: 
+  21:     Raises:
+  22:     ValueError: If days_in_past is less than 1.
+  23:     """
+- 24:     if days_in_past < 1:
++ 24:     if days_in_past <= 1:
+  25:         raise ValueError('days_in_past must be at least 1')
+  26:     
+  27:     
+  28:     np.random.seed(random_seed)
+--------------------------------------------------------------------------------
+Figure(640x480)
+[0.05430 s] killed by test_case_2 (test_result_270_BigCodeBench_496.TestCases)
+   - [#   6] ROR result_270_BigCodeBench_496: 
+--------------------------------------------------------------------------------
+  54:     
+  55:     return ax
+  56: 
+  57: 
+- 58: if __name__ == '__main__':
++ 58: if __name__ != '__main__':
+  59:     ax = task_func(random_seed=42)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.35992 s] survived
+[*] Mutation score [2.34842 s]: 50.0%
+   - all: 6
+   - killed: 3 (50.0%)
+   - survived: 3 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

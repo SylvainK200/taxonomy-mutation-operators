@@ -1,0 +1,86 @@
+[*] Start mutation process:
+   - targets: mutpy/result_54_BigCodeBench_97/result_54_BigCodeBench_97.py
+   - tests: mutpy/result_54_BigCodeBench_97/test_result_54_BigCodeBench_97.py
+11566.281999419229
+[*] 6 tests passed:
+   - test_result_54_BigCodeBench_97 [0.00025 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_54_BigCodeBench_97: 
+--------------------------------------------------------------------------------
+  17:     '''
+  18:     log_sum = 0.0
+  19:     
+  20:     
+- 21:     for r in range(1, len(numbers) + 1):
++ 21:     for r in range(1, len(numbers) - 1):
+  22:         
+  23:         for combination in itertools.combinations(numbers, r):
+  24:             
+  25:             product = reduce((lambda x, y: (x * y)), combination)
+--------------------------------------------------------------------------------
+11340.37805411807
+[0.00367 s] killed by test_single_number_list (test_result_54_BigCodeBench_97.TestCases)
+   - [#   2] AOR result_54_BigCodeBench_97: 
+--------------------------------------------------------------------------------
+  21:     for r in range(1, len(numbers) + 1):
+  22:         
+  23:         for combination in itertools.combinations(numbers, r):
+  24:             
+- 25:             product = reduce((lambda x, y: (x * y)), combination)
++ 25:             product = reduce((lambda x, y: (x / y)), combination)
+  26:             
+  27:             log_sum += math.log(product)
+  28:     
+  29:     return log_sum
+--------------------------------------------------------------------------------
+-9309.210019305767
+[0.00514 s] killed by test_large_list (test_result_54_BigCodeBench_97.TestCases)
+   - [#   3] AOR result_54_BigCodeBench_97: 
+--------------------------------------------------------------------------------
+  21:     for r in range(1, len(numbers) + 1):
+  22:         
+  23:         for combination in itertools.combinations(numbers, r):
+  24:             
+- 25:             product = reduce((lambda x, y: (x * y)), combination)
++ 25:             product = reduce((lambda x, y: (x // y)), combination)
+  26:             
+  27:             log_sum += math.log(product)
+  28:     
+  29:     return log_sum
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   4] AOR result_54_BigCodeBench_97: 
+--------------------------------------------------------------------------------
+  21:     for r in range(1, len(numbers) + 1):
+  22:         
+  23:         for combination in itertools.combinations(numbers, r):
+  24:             
+- 25:             product = reduce((lambda x, y: (x * y)), combination)
++ 25:             product = reduce((lambda x, y: (x ** y)), combination)
+  26:             
+  27:             log_sum += math.log(product)
+  28:     
+  29:     return log_sum
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   5] ASR result_54_BigCodeBench_97: 
+--------------------------------------------------------------------------------
+  23:         for combination in itertools.combinations(numbers, r):
+  24:             
+  25:             product = reduce((lambda x, y: (x * y)), combination)
+  26:             
+- 27:             log_sum += math.log(product)
++ 27:             log_sum -= math.log(product)
+  28:     
+  29:     return log_sum
+  30: 
+  31: 
+--------------------------------------------------------------------------------
+-11566.281999419229
+[0.00498 s] killed by test_large_list (test_result_54_BigCodeBench_97.TestCases)
+[*] Mutation score [3.47792 s]: 100.0%
+   - all: 5
+   - killed: 3 (60.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 2 (40.0%)
+   - timeout: 0 (0.0%)

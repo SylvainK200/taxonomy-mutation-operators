@@ -1,0 +1,6 @@
+[*] Start mutation process:
+   - targets: mutpy/result_23_BigCodeBench_40/result_23_BigCodeBench_40.py
+   - tests: mutpy/result_23_BigCodeBench_40/test_result_23_BigCodeBench_40.py
+Figure(1000x800)
+[*] Tests failed:
+   - fail in test_case_1 (test_result_23_BigCodeBench_40.TestCases) - NameError: name 'pd' is not defined

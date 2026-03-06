@@ -1,0 +1,56 @@
+[*] Start mutation process:
+   - targets: mutpy/result_98_BigCodeBench_182/result_98_BigCodeBench_182.py
+   - tests: mutpy/result_98_BigCodeBench_182/test_result_98_BigCodeBench_182.py
+[*] 5 tests passed:
+   - test_result_98_BigCodeBench_182 [0.02408 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_98_BigCodeBench_182: 
+--------------------------------------------------------------------------------
+   8:     keyword_pattern = re.compile('\\b(how|what)\\b', re.IGNORECASE)
+   9:     filtered_df = df[df['Title'].apply((lambda title: (bool(keyword_pattern.search(title)))))]
+  10:     
+  11:     
+- 12:     if filtered_df.empty:
++ 12:     if not (filtered_df.empty):
+  13:         return []
+  14:     
+  15:     
+  16:     vectorizer = CountVectorizer()
+--------------------------------------------------------------------------------
+[0.01547 s] killed by test_empty_dataframe (test_result_98_BigCodeBench_182.TestCases)
+   - [#   2] COI result_98_BigCodeBench_182: 
+--------------------------------------------------------------------------------
+  26:     
+  27:     return kmeans.labels_.tolist()
+  28: 
+  29: 
+- 30: if __name__ == '__main__':
++ 30: if not (__name__ == '__main__'):
+  31:     df_sample = pd.DataFrame({\
+  32:         'Title': ['How to code?', 'What is Python?', 'The art of programming', 'How to cook?', 'What is life?'], \
+  33:         'Content': ['This is a tutorial about coding...', 'Python is a programming language...', \
+  34:         'Programming is an art...', 'This is a cooking tutorial...', 'Life is complicated...']})
+--------------------------------------------------------------------------------
+[1, 0, 1, 1]
+[5.02158 s] timeout
+   - [#   3] ROR result_98_BigCodeBench_182: 
+--------------------------------------------------------------------------------
+  26:     
+  27:     return kmeans.labels_.tolist()
+  28: 
+  29: 
+- 30: if __name__ == '__main__':
++ 30: if __name__ != '__main__':
+  31:     df_sample = pd.DataFrame({\
+  32:         'Title': ['How to code?', 'What is Python?', 'The art of programming', 'How to cook?', 'What is life?'], \
+  33:         'Content': ['This is a tutorial about coding...', 'Python is a programming language...', \
+  34:         'Programming is an art...', 'This is a cooking tutorial...', 'Life is complicated...']})
+--------------------------------------------------------------------------------
+[1, 0, 1, 1]
+[5.02049 s] timeout
+[*] Mutation score [10.93394 s]: 100.0%
+   - all: 3
+   - killed: 1 (33.3%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 2 (66.7%)

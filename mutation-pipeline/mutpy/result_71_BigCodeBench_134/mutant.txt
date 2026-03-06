@@ -1,0 +1,82 @@
+[*] Start mutation process:
+   - targets: mutpy/result_71_BigCodeBench_134/result_71_BigCodeBench_134.py
+   - tests: mutpy/result_71_BigCodeBench_134/test_result_71_BigCodeBench_134.py
+[*] 6 tests passed:
+   - test_result_71_BigCodeBench_134 [0.21985 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOD result_71_BigCodeBench_134: 
+--------------------------------------------------------------------------------
+  26:     if df.empty:
+  27:         raise ValueError('DataFrame is empty.')
+  28:     
+  29:     
+- 30:     last_column_name = df.columns[-1]
++ 30:     last_column_name = df.columns[1]
+  31:     last_column_data = df[last_column_name]
+  32:     
+  33:     
+  34:     (fig, ax) = plt.subplots()
+--------------------------------------------------------------------------------
+[0.03566 s] killed by test_histogram_values (test_result_71_BigCodeBench_134.TestCases)
+   - [#   2] AOR result_71_BigCodeBench_134: 
+--------------------------------------------------------------------------------
+  26:     if df.empty:
+  27:         raise ValueError('DataFrame is empty.')
+  28:     
+  29:     
+- 30:     last_column_name = df.columns[-1]
++ 30:     last_column_name = df.columns[+1]
+  31:     last_column_data = df[last_column_name]
+  32:     
+  33:     
+  34:     (fig, ax) = plt.subplots()
+--------------------------------------------------------------------------------
+[0.03044 s] killed by test_histogram_values (test_result_71_BigCodeBench_134.TestCases)
+   - [#   3] COD result_71_BigCodeBench_134: 
+--------------------------------------------------------------------------------
+  18:     Raises:
+  19:     - ValueError: If the input is not a DataFrame, or if the DataFrame is empty.
+  20:     """
+  21:     
+- 22:     if not (isinstance(df, pd.DataFrame)):
++ 22:     if isinstance(df, pd.DataFrame):
+  23:         raise ValueError('Input must be a pandas DataFrame.')
+  24:     
+  25:     
+  26:     if df.empty:
+--------------------------------------------------------------------------------
+[0.00907 s] killed by test_histogram_bins (test_result_71_BigCodeBench_134.TestCases)
+   - [#   4] COI result_71_BigCodeBench_134: 
+--------------------------------------------------------------------------------
+  18:     Raises:
+  19:     - ValueError: If the input is not a DataFrame, or if the DataFrame is empty.
+  20:     """
+  21:     
+- 22:     if not (isinstance(df, pd.DataFrame)):
++ 22:     if not ((not (isinstance(df, pd.DataFrame)))):
+  23:         raise ValueError('Input must be a pandas DataFrame.')
+  24:     
+  25:     
+  26:     if df.empty:
+--------------------------------------------------------------------------------
+[0.01019 s] killed by test_histogram_bins (test_result_71_BigCodeBench_134.TestCases)
+   - [#   5] COI result_71_BigCodeBench_134: 
+--------------------------------------------------------------------------------
+  22:     if not (isinstance(df, pd.DataFrame)):
+  23:         raise ValueError('Input must be a pandas DataFrame.')
+  24:     
+  25:     
+- 26:     if df.empty:
++ 26:     if not (df.empty):
+  27:         raise ValueError('DataFrame is empty.')
+  28:     
+  29:     
+  30:     last_column_name = df.columns[-1]
+--------------------------------------------------------------------------------
+[0.00900 s] killed by test_histogram_bins (test_result_71_BigCodeBench_134.TestCases)
+[*] Mutation score [0.84719 s]: 100.0%
+   - all: 5
+   - killed: 5 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

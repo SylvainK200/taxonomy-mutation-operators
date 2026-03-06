@@ -1,0 +1,118 @@
+[*] Start mutation process:
+   - targets: mutpy/result_20_BigCodeBench_33/result_20_BigCodeBench_33.py
+   - tests: mutpy/result_20_BigCodeBench_33/test_result_20_BigCodeBench_33.py
+[360]
+[360] [360]
+[*] 5 tests passed:
+   - test_result_20_BigCodeBench_33 [0.00029 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOD result_20_BigCodeBench_33: 
+--------------------------------------------------------------------------------
+  21:     
+  22:     return np.array([product])
+  23: 
+  24: 
+- 25: list_of_pairs = [('Fruits', 5), ('Vegetables', 9), ('Dairy', -1), ('Bakery', -2), ('Meat', 4)]
++ 25: list_of_pairs = [('Fruits', 5), ('Vegetables', 9), ('Dairy', 1), ('Bakery', -2), ('Meat', 4)]
+  26: product_array = task_func(list_of_pairs)
+  27: print(product_array)
+--------------------------------------------------------------------------------
+[-360]
+[360] [360]
+[0.00820 s] survived
+   - [#   2] AOD result_20_BigCodeBench_33: 
+--------------------------------------------------------------------------------
+  21:     
+  22:     return np.array([product])
+  23: 
+  24: 
+- 25: list_of_pairs = [('Fruits', 5), ('Vegetables', 9), ('Dairy', -1), ('Bakery', -2), ('Meat', 4)]
++ 25: list_of_pairs = [('Fruits', 5), ('Vegetables', 9), ('Dairy', -1), ('Bakery', 2), ('Meat', 4)]
+  26: product_array = task_func(list_of_pairs)
+  27: print(product_array)
+--------------------------------------------------------------------------------
+[-360]
+[360] [360]
+[0.00473 s] survived
+   - [#   3] AOR result_20_BigCodeBench_33: 
+--------------------------------------------------------------------------------
+  15:     
+  16:     second_values = [pair[1] for pair in list_of_pairs]
+  17:     
+  18:     
+- 19:     product = reduce((lambda x, y: (x * y)), second_values)
++ 19:     product = reduce((lambda x, y: (x / y)), second_values)
+  20:     
+  21:     
+  22:     return np.array([product])
+  23: 
+--------------------------------------------------------------------------------
+[0.06944444]
+[0.06944444] [360]
+[0.00573 s] killed by test_case_1 (test_result_20_BigCodeBench_33.TestCases)
+   - [#   4] AOR result_20_BigCodeBench_33: 
+--------------------------------------------------------------------------------
+  15:     
+  16:     second_values = [pair[1] for pair in list_of_pairs]
+  17:     
+  18:     
+- 19:     product = reduce((lambda x, y: (x * y)), second_values)
++ 19:     product = reduce((lambda x, y: (x // y)), second_values)
+  20:     
+  21:     
+  22:     return np.array([product])
+  23: 
+--------------------------------------------------------------------------------
+[0]
+[0] [360]
+[0.00761 s] killed by test_case_1 (test_result_20_BigCodeBench_33.TestCases)
+   - [#   5] AOR result_20_BigCodeBench_33: 
+--------------------------------------------------------------------------------
+  15:     
+  16:     second_values = [pair[1] for pair in list_of_pairs]
+  17:     
+  18:     
+- 19:     product = reduce((lambda x, y: (x * y)), second_values)
++ 19:     product = reduce((lambda x, y: (x ** y)), second_values)
+  20:     
+  21:     
+  22:     return np.array([product])
+  23: 
+--------------------------------------------------------------------------------
+[2.11758237e+50]
+[2.11758237e+50] [360]
+[0.00715 s] killed by test_case_1 (test_result_20_BigCodeBench_33.TestCases)
+   - [#   6] AOR result_20_BigCodeBench_33: 
+--------------------------------------------------------------------------------
+  21:     
+  22:     return np.array([product])
+  23: 
+  24: 
+- 25: list_of_pairs = [('Fruits', 5), ('Vegetables', 9), ('Dairy', -1), ('Bakery', -2), ('Meat', 4)]
++ 25: list_of_pairs = [('Fruits', 5), ('Vegetables', 9), ('Dairy', +1), ('Bakery', -2), ('Meat', 4)]
+  26: product_array = task_func(list_of_pairs)
+  27: print(product_array)
+--------------------------------------------------------------------------------
+[-360]
+[360] [360]
+[0.00574 s] survived
+   - [#   7] AOR result_20_BigCodeBench_33: 
+--------------------------------------------------------------------------------
+  21:     
+  22:     return np.array([product])
+  23: 
+  24: 
+- 25: list_of_pairs = [('Fruits', 5), ('Vegetables', 9), ('Dairy', -1), ('Bakery', -2), ('Meat', 4)]
++ 25: list_of_pairs = [('Fruits', 5), ('Vegetables', 9), ('Dairy', -1), ('Bakery', +2), ('Meat', 4)]
+  26: product_array = task_func(list_of_pairs)
+  27: print(product_array)
+--------------------------------------------------------------------------------
+[-360]
+[360] [360]
+[0.00408 s] survived
+[*] Mutation score [0.26224 s]: 42.9%
+   - all: 7
+   - killed: 3 (42.9%)
+   - survived: 4 (57.1%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

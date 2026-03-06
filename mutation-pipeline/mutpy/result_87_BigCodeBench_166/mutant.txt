@@ -1,0 +1,192 @@
+[*] Start mutation process:
+   - targets: mutpy/result_87_BigCodeBench_166/result_87_BigCodeBench_166.py
+   - tests: mutpy/result_87_BigCodeBench_166/test_result_87_BigCodeBench_166.py
+[*] 10 tests passed:
+   - test_result_87_BigCodeBench_166 [0.07832 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+   3: import holidays
+   4: 
+   5: def task_func(start_date=datetime(2023, 1, 1), end_date=datetime(2023, 12, 31), country='US'):
+   6:     
+-  7:     if not (isinstance(start_date, datetime)):
++  7:     if isinstance(start_date, datetime):
+   8:         raise ValueError('start_date must be a datetime object.')
+   9:     if not (isinstance(end_date, datetime)):
+  10:         raise ValueError('end_date must be a datetime object.')
+  11:     if start_date > end_date:
+--------------------------------------------------------------------------------
+[0.00745 s] killed by test_custom_dates (test_result_87_BigCodeBench_166.TestCases)
+   - [#   2] COD result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+   5: def task_func(start_date=datetime(2023, 1, 1), end_date=datetime(2023, 12, 31), country='US'):
+   6:     
+   7:     if not (isinstance(start_date, datetime)):
+   8:         raise ValueError('start_date must be a datetime object.')
+-  9:     if not (isinstance(end_date, datetime)):
++  9:     if isinstance(end_date, datetime):
+  10:         raise ValueError('end_date must be a datetime object.')
+  11:     if start_date > end_date:
+  12:         raise ValueError('start_date must be before or equal to end_date.')
+  13:     
+--------------------------------------------------------------------------------
+[0.00536 s] killed by test_custom_dates (test_result_87_BigCodeBench_166.TestCases)
+   - [#   3] COD result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+  19:     
+  20:     
+  21:     business_days = [\
+  22:         date for date in date_range if \
+- 23:         (date.weekday() < 5 and date not in country_holidays)]
++ 23:         (date.weekday() < 5 and date in country_holidays)]
+  24:     
+  25:     
+  26:     return business_days
+  27: 
+--------------------------------------------------------------------------------
+[0.01043 s] killed by test_custom_dates (test_result_87_BigCodeBench_166.TestCases)
+   - [#   4] COI result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+   3: import holidays
+   4: 
+   5: def task_func(start_date=datetime(2023, 1, 1), end_date=datetime(2023, 12, 31), country='US'):
+   6:     
+-  7:     if not (isinstance(start_date, datetime)):
++  7:     if not ((not (isinstance(start_date, datetime)))):
+   8:         raise ValueError('start_date must be a datetime object.')
+   9:     if not (isinstance(end_date, datetime)):
+  10:         raise ValueError('end_date must be a datetime object.')
+  11:     if start_date > end_date:
+--------------------------------------------------------------------------------
+[0.00650 s] killed by test_custom_dates (test_result_87_BigCodeBench_166.TestCases)
+   - [#   5] COI result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+   5: def task_func(start_date=datetime(2023, 1, 1), end_date=datetime(2023, 12, 31), country='US'):
+   6:     
+   7:     if not (isinstance(start_date, datetime)):
+   8:         raise ValueError('start_date must be a datetime object.')
+-  9:     if not (isinstance(end_date, datetime)):
++  9:     if not ((not (isinstance(end_date, datetime)))):
+  10:         raise ValueError('end_date must be a datetime object.')
+  11:     if start_date > end_date:
+  12:         raise ValueError('start_date must be before or equal to end_date.')
+  13:     
+--------------------------------------------------------------------------------
+[0.00522 s] killed by test_custom_dates (test_result_87_BigCodeBench_166.TestCases)
+   - [#   6] COI result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+   7:     if not (isinstance(start_date, datetime)):
+   8:         raise ValueError('start_date must be a datetime object.')
+   9:     if not (isinstance(end_date, datetime)):
+  10:         raise ValueError('end_date must be a datetime object.')
+- 11:     if start_date > end_date:
++ 11:     if not (start_date > end_date):
+  12:         raise ValueError('start_date must be before or equal to end_date.')
+  13:     
+  14:     
+  15:     date_range = pd.date_range(start=start_date, end=end_date, freq='D')
+--------------------------------------------------------------------------------
+[0.00514 s] killed by test_custom_dates (test_result_87_BigCodeBench_166.TestCases)
+   - [#   7] COI result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+  25:     
+  26:     return business_days
+  27: 
+  28: 
+- 29: if __name__ == '__main__':
++ 29: if not (__name__ == '__main__'):
+  30:     business_days = task_func()
+  31:     print(business_days[0])
+--------------------------------------------------------------------------------
+2023-01-03 00:00:00
+[0.01764 s] survived
+   - [#   8] LCR result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+  19:     
+  20:     
+  21:     business_days = [\
+  22:         date for date in date_range if \
+- 23:         (date.weekday() < 5 and date not in country_holidays)]
++ 23:         (date.weekday() < 5 or date not in country_holidays)]
+  24:     
+  25:     
+  26:     return business_days
+  27: 
+--------------------------------------------------------------------------------
+[0.00705 s] killed by test_custom_dates (test_result_87_BigCodeBench_166.TestCases)
+   - [#   9] ROR result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+   7:     if not (isinstance(start_date, datetime)):
+   8:         raise ValueError('start_date must be a datetime object.')
+   9:     if not (isinstance(end_date, datetime)):
+  10:         raise ValueError('end_date must be a datetime object.')
+- 11:     if start_date > end_date:
++ 11:     if start_date < end_date:
+  12:         raise ValueError('start_date must be before or equal to end_date.')
+  13:     
+  14:     
+  15:     date_range = pd.date_range(start=start_date, end=end_date, freq='D')
+--------------------------------------------------------------------------------
+[0.00546 s] killed by test_custom_dates (test_result_87_BigCodeBench_166.TestCases)
+   - [#  10] ROR result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+   7:     if not (isinstance(start_date, datetime)):
+   8:         raise ValueError('start_date must be a datetime object.')
+   9:     if not (isinstance(end_date, datetime)):
+  10:         raise ValueError('end_date must be a datetime object.')
+- 11:     if start_date > end_date:
++ 11:     if start_date >= end_date:
+  12:         raise ValueError('start_date must be before or equal to end_date.')
+  13:     
+  14:     
+  15:     date_range = pd.date_range(start=start_date, end=end_date, freq='D')
+--------------------------------------------------------------------------------
+[0.01499 s] killed by test_single_day_range_business_day (test_result_87_BigCodeBench_166.TestCases)
+   - [#  11] ROR result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+  19:     
+  20:     
+  21:     business_days = [\
+  22:         date for date in date_range if \
+- 23:         (date.weekday() < 5 and date not in country_holidays)]
++ 23:         (date.weekday() > 5 and date not in country_holidays)]
+  24:     
+  25:     
+  26:     return business_days
+  27: 
+--------------------------------------------------------------------------------
+[0.01062 s] killed by test_custom_dates (test_result_87_BigCodeBench_166.TestCases)
+   - [#  12] ROR result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+  19:     
+  20:     
+  21:     business_days = [\
+  22:         date for date in date_range if \
+- 23:         (date.weekday() < 5 and date not in country_holidays)]
++ 23:         (date.weekday() <= 5 and date not in country_holidays)]
+  24:     
+  25:     
+  26:     return business_days
+  27: 
+--------------------------------------------------------------------------------
+[0.01250 s] killed by test_range_including_weekend (test_result_87_BigCodeBench_166.TestCases)
+   - [#  13] ROR result_87_BigCodeBench_166: 
+--------------------------------------------------------------------------------
+  25:     
+  26:     return business_days
+  27: 
+  28: 
+- 29: if __name__ == '__main__':
++ 29: if __name__ != '__main__':
+  30:     business_days = task_func()
+  31:     print(business_days[0])
+--------------------------------------------------------------------------------
+2023-01-03 00:00:00
+[0.04156 s] survived
+[*] Mutation score [0.71131 s]: 84.6%
+   - all: 13
+   - killed: 11 (84.6%)
+   - survived: 2 (15.4%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

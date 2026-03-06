@@ -1,0 +1,82 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11494_BigCodeBench_118/result_11494_BigCodeBench_118.py
+   - tests: mutpy/result_11494_BigCodeBench_118/test_result_11494_BigCodeBench_118.py
+[*] 5 tests passed:
+   - test_result_11494_BigCodeBench_118 [0.00152 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_11494_BigCodeBench_118: 
+--------------------------------------------------------------------------------
+  28:     >>> all(file.endswith('.json') for file in task_func(directory, backup_directory))
+  29:     True
+  30:     """
+  31:     
+- 32:     if not (os.path.exists(backup_directory)):
++ 32:     if os.path.exists(backup_directory):
+  33:         
+  34:         os.mkdir(backup_directory)
+  35:     
+  36:     
+--------------------------------------------------------------------------------
+[0.00567 s] killed by test_backup_directory_creation (test_result_11494_BigCodeBench_118.TestCases)
+   - [#   2] COI result_11494_BigCodeBench_118: 
+--------------------------------------------------------------------------------
+  28:     >>> all(file.endswith('.json') for file in task_func(directory, backup_directory))
+  29:     True
+  30:     """
+  31:     
+- 32:     if not (os.path.exists(backup_directory)):
++ 32:     if not ((not (os.path.exists(backup_directory)))):
+  33:         
+  34:         os.mkdir(backup_directory)
+  35:     
+  36:     
+--------------------------------------------------------------------------------
+[0.00532 s] killed by test_backup_directory_creation (test_result_11494_BigCodeBench_118.TestCases)
+   - [#   3] COI result_11494_BigCodeBench_118: 
+--------------------------------------------------------------------------------
+  38:     
+  39:     
+  40:     for file in os.listdir(directory):
+  41:         
+- 42:         if file.endswith('.json'):
++ 42:         if not (file.endswith('.json')):
+  43:             shutil.copy(os.path.join(directory, file), backup_directory)
+  44:             
+  45:             copied_files.append(os.path.join(backup_directory, file))
+  46:     
+--------------------------------------------------------------------------------
+[0.00482 s] killed by test_file_copying (test_result_11494_BigCodeBench_118.TestCases)
+   - [#   4] COI result_11494_BigCodeBench_118: 
+--------------------------------------------------------------------------------
+  47:     
+  48:     return copied_files
+  49: 
+  50: 
+- 51: if __name__ == '__main__':
++ 51: if not (__name__ == '__main__'):
+  52:     
+  53:     directory = 'path/to/source'
+  54:     backup_directory = 'path/to/backup'
+  55:     print(task_func(directory, backup_directory))
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   5] ROR result_11494_BigCodeBench_118: 
+--------------------------------------------------------------------------------
+  47:     
+  48:     return copied_files
+  49: 
+  50: 
+- 51: if __name__ == '__main__':
++ 51: if __name__ != '__main__':
+  52:     
+  53:     directory = 'path/to/source'
+  54:     backup_directory = 'path/to/backup'
+  55:     print(task_func(directory, backup_directory))
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.08412 s]: 100.0%
+   - all: 5
+   - killed: 3 (60.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 2 (40.0%)
+   - timeout: 0 (0.0%)

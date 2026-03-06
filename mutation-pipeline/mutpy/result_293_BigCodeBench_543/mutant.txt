@@ -1,0 +1,9 @@
+[*] Start mutation process:
+   - targets: mutpy/result_293_BigCodeBench_543/result_293_BigCodeBench_543.py
+   - tests: mutpy/result_293_BigCodeBench_543/test_result_293_BigCodeBench_543.py
+PsRguA==
+[*] 5 tests passed:
+   - test_result_293_BigCodeBench_543 [0.00038 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.02400 s]: 0.0%
+   - all: 0

@@ -1,0 +1,15 @@
+[*] Start mutation process:
+   - targets: mutpy/result_47_BigCodeBench_86/result_47_BigCodeBench_86.py
+   - tests: mutpy/result_47_BigCodeBench_86/test_result_47_BigCodeBench_86.py
+   Student  Score
+0  Charlie     14
+1    Alice     51
+2      Eve     60
+3    David     71
+4      Bob     92
+Figure(640x480)
+[*] 6 tests passed:
+   - test_result_47_BigCodeBench_86 [0.24505 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.95960 s]: 0.0%
+   - all: 0

@@ -1,0 +1,68 @@
+[*] Start mutation process:
+   - targets: mutpy/result_291_BigCodeBench_539/result_291_BigCodeBench_539.py
+   - tests: mutpy/result_291_BigCodeBench_539/test_result_291_BigCodeBench_539.py
+[*] 6 tests passed:
+   - test_result_291_BigCodeBench_539 [0.01001 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_291_BigCodeBench_539: 
+--------------------------------------------------------------------------------
+  30:     AGES = range(18, 66)
+  31:     HEIGHTS = range(150, 201)
+  32:     
+  33:     
+- 34:     if num_entries < 0:
++ 34:     if not (num_entries < 0):
+  35:         raise ValueError('num_entries must not be negative')
+  36:     
+  37:     
+  38:     if random_seed is not None:
+--------------------------------------------------------------------------------
+[0.00389 s] killed by test_case_1 (test_result_291_BigCodeBench_539.TestCases)
+   - [#   2] COI result_291_BigCodeBench_539: 
+--------------------------------------------------------------------------------
+  34:     if num_entries < 0:
+  35:         raise ValueError('num_entries must not be negative')
+  36:     
+  37:     
+- 38:     if random_seed is not None:
++ 38:     if not (random_seed is not None):
+  39:         seed(random_seed)
+  40:     
+  41:     
+  42:     conn = sqlite3.connect(db_name)
+--------------------------------------------------------------------------------
+[0.01641 s] survived
+   - [#   3] ROR result_291_BigCodeBench_539: 
+--------------------------------------------------------------------------------
+  30:     AGES = range(18, 66)
+  31:     HEIGHTS = range(150, 201)
+  32:     
+  33:     
+- 34:     if num_entries < 0:
++ 34:     if num_entries > 0:
+  35:         raise ValueError('num_entries must not be negative')
+  36:     
+  37:     
+  38:     if random_seed is not None:
+--------------------------------------------------------------------------------
+[0.00450 s] killed by test_case_1 (test_result_291_BigCodeBench_539.TestCases)
+   - [#   4] ROR result_291_BigCodeBench_539: 
+--------------------------------------------------------------------------------
+  30:     AGES = range(18, 66)
+  31:     HEIGHTS = range(150, 201)
+  32:     
+  33:     
+- 34:     if num_entries < 0:
++ 34:     if num_entries <= 0:
+  35:         raise ValueError('num_entries must not be negative')
+  36:     
+  37:     
+  38:     if random_seed is not None:
+--------------------------------------------------------------------------------
+[0.01001 s] killed by test_case_2 (test_result_291_BigCodeBench_539.TestCases)
+[*] Mutation score [0.13760 s]: 75.0%
+   - all: 4
+   - killed: 3 (75.0%)
+   - survived: 1 (25.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

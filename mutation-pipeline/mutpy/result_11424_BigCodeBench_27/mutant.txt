@@ -1,0 +1,42 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11424_BigCodeBench_27/result_11424_BigCodeBench_27.py
+   - tests: mutpy/result_11424_BigCodeBench_27/test_result_11424_BigCodeBench_27.py
+[*] 5 tests passed:
+   - test_result_11424_BigCodeBench_27 [0.00173 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_11424_BigCodeBench_27: 
+--------------------------------------------------------------------------------
+  33:     encoded_data = base64.b64encode(json_data.encode('ascii'))
+  34:     return encoded_data.decode('ascii')
+  35: 
+  36: 
+- 37: if __name__ == '__main__':
++ 37: if not (__name__ == '__main__'):
+  38:     import doctest
+  39:     doctest.testmod()
+  40:     
+  41:     
+--------------------------------------------------------------------------------
+eyJuYW1lIjogIkpvaG4iLCAiYWdlIjogMzAsICJjaXR5IjogIk5ldyBZb3JrIiwgInRpbWVzdGFtcCI6ICIyMDI2LTAyLTE5IDE1OjI1OjI3In0=
+[0.00402 s] survived
+   - [#   2] ROR result_11424_BigCodeBench_27: 
+--------------------------------------------------------------------------------
+  33:     encoded_data = base64.b64encode(json_data.encode('ascii'))
+  34:     return encoded_data.decode('ascii')
+  35: 
+  36: 
+- 37: if __name__ == '__main__':
++ 37: if __name__ != '__main__':
+  38:     import doctest
+  39:     doctest.testmod()
+  40:     
+  41:     
+--------------------------------------------------------------------------------
+eyJuYW1lIjogIkpvaG4iLCAiYWdlIjogMzAsICJjaXR5IjogIk5ldyBZb3JrIiwgInRpbWVzdGFtcCI6ICIyMDI2LTAyLTE5IDE1OjI1OjI3In0=
+[0.00440 s] survived
+[*] Mutation score [0.05425 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

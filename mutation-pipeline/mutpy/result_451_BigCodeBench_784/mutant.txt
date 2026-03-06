@@ -1,0 +1,11 @@
+[*] Start mutation process:
+   - targets: mutpy/result_451_BigCodeBench_784/result_451_BigCodeBench_784.py
+   - tests: mutpy/result_451_BigCodeBench_784/test_result_451_BigCodeBench_784.py
+             Site       Category           Response  Value
+0       USA Today  Entertainment  Strongly Disagree      1
+1      Apple News         Sports              Agree      4
+2             CNN       Politics              Agree      4
+3       USA Today         Sports              Agree      4
+4  New York Times       Politics              Agree      4
+[*] Tests failed:
+   - fail in test_case_1 (test_result_451_BigCodeBench_784.TestCases) - NameError: name 'pd' is not defined

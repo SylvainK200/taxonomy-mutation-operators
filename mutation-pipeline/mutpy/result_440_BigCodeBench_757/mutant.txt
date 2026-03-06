@@ -1,0 +1,58 @@
+[*] Start mutation process:
+   - targets: mutpy/result_440_BigCodeBench_757/result_440_BigCodeBench_757.py
+   - tests: mutpy/result_440_BigCodeBench_757/test_result_440_BigCodeBench_757.py
+['orange.apple' 'yellow.green.red']
+[*] 5 tests passed:
+   - test_result_440_BigCodeBench_757 [0.01148 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOD result_440_BigCodeBench_757: 
+--------------------------------------------------------------------------------
+  10:     Returns:
+  11:     - numpy.ndarray: The numpy array with the strings reversed.
+  12:     """
+  13:     
+- 14:     reversed_arr = np.array(['.'.join(s.split('.')[::-1]) for s in arr])
++ 14:     reversed_arr = np.array(['.'.join(s.split('.')[::1]) for s in arr])
+  15:     return reversed_arr
+  16: 
+  17: 
+  18: arr = np.array(['apple.orange', 'red.green.yellow'])
+--------------------------------------------------------------------------------
+['apple.orange' 'red.green.yellow']
+[0.01484 s] killed by test_case_1 (test_result_440_BigCodeBench_757.TestCases)
+   - [#   2] AOR result_440_BigCodeBench_757: 
+--------------------------------------------------------------------------------
+  10:     Returns:
+  11:     - numpy.ndarray: The numpy array with the strings reversed.
+  12:     """
+  13:     
+- 14:     reversed_arr = np.array(['.'.join(s.split('.')[::-1]) for s in arr])
++ 14:     reversed_arr = np.array(['.'.join(s.split('.')[::+1]) for s in arr])
+  15:     return reversed_arr
+  16: 
+  17: 
+  18: arr = np.array(['apple.orange', 'red.green.yellow'])
+--------------------------------------------------------------------------------
+['apple.orange' 'red.green.yellow']
+[0.00679 s] killed by test_case_1 (test_result_440_BigCodeBench_757.TestCases)
+   - [#   3] SIR result_440_BigCodeBench_757: 
+--------------------------------------------------------------------------------
+  10:     Returns:
+  11:     - numpy.ndarray: The numpy array with the strings reversed.
+  12:     """
+  13:     
+- 14:     reversed_arr = np.array(['.'.join(s.split('.')[::-1]) for s in arr])
++ 14:     reversed_arr = np.array(['.'.join(s.split('.')[:]) for s in arr])
+  15:     return reversed_arr
+  16: 
+  17: 
+  18: arr = np.array(['apple.orange', 'red.green.yellow'])
+--------------------------------------------------------------------------------
+['apple.orange' 'red.green.yellow']
+[0.00515 s] killed by test_case_1 (test_result_440_BigCodeBench_757.TestCases)
+[*] Mutation score [0.22020 s]: 100.0%
+   - all: 3
+   - killed: 3 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

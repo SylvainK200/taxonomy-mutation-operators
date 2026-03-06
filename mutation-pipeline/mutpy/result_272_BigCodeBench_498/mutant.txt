@@ -1,0 +1,82 @@
+[*] Start mutation process:
+   - targets: mutpy/result_272_BigCodeBench_498/result_272_BigCodeBench_498.py
+   - tests: mutpy/result_272_BigCodeBench_498/test_result_272_BigCodeBench_498.py
+[*] 7 tests passed:
+   - test_result_272_BigCodeBench_498 [0.00064 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_272_BigCodeBench_498: 
+--------------------------------------------------------------------------------
+  37:     Save the parsed XML as a JSON file.
+  38:     >>> task_func('<data><item>1</item><item>2</item></data>', save_json=True, json_file_path='data.json')
+  39:     # A JSON file 'data.json' will be created with the parsed XML data.
+  40:     """
+- 41:     if not (s.strip()):
++ 41:     if s.strip():
+  42:         raise ValueError('The input XML string is empty or contains only whitespace.')
+  43:     
+  44:     
+  45:     xml_dict = xmltodict.parse(s)
+--------------------------------------------------------------------------------
+[0.00399 s] killed by test_attribute_xml_to_dict (test_result_272_BigCodeBench_498.TestCases)
+   - [#   2] COD result_272_BigCodeBench_498: 
+--------------------------------------------------------------------------------
+  45:     xml_dict = xmltodict.parse(s)
+  46:     
+  47:     
+  48:     if save_json:
+- 49:         if not json_file_path:
++ 49:         if json_file_path:
+  50:             raise FileNotFoundError('json_file_path must be provided if save_json is True.')
+  51:         with open(json_file_path, 'w') as json_file:
+  52:             json.dump(xml_dict, json_file, indent=4)
+  53:     
+--------------------------------------------------------------------------------
+[0.00442 s] killed by test_save_xml_to_json (test_result_272_BigCodeBench_498.TestCases)
+   - [#   3] COI result_272_BigCodeBench_498: 
+--------------------------------------------------------------------------------
+  37:     Save the parsed XML as a JSON file.
+  38:     >>> task_func('<data><item>1</item><item>2</item></data>', save_json=True, json_file_path='data.json')
+  39:     # A JSON file 'data.json' will be created with the parsed XML data.
+  40:     """
+- 41:     if not (s.strip()):
++ 41:     if not ((not (s.strip()))):
+  42:         raise ValueError('The input XML string is empty or contains only whitespace.')
+  43:     
+  44:     
+  45:     xml_dict = xmltodict.parse(s)
+--------------------------------------------------------------------------------
+[0.00392 s] killed by test_attribute_xml_to_dict (test_result_272_BigCodeBench_498.TestCases)
+   - [#   4] COI result_272_BigCodeBench_498: 
+--------------------------------------------------------------------------------
+  44:     
+  45:     xml_dict = xmltodict.parse(s)
+  46:     
+  47:     
+- 48:     if save_json:
++ 48:     if not save_json:
+  49:         if not json_file_path:
+  50:             raise FileNotFoundError('json_file_path must be provided if save_json is True.')
+  51:         with open(json_file_path, 'w') as json_file:
+  52:             json.dump(xml_dict, json_file, indent=4)
+--------------------------------------------------------------------------------
+[0.00563 s] killed by test_attribute_xml_to_dict (test_result_272_BigCodeBench_498.TestCases)
+   - [#   5] COI result_272_BigCodeBench_498: 
+--------------------------------------------------------------------------------
+  45:     xml_dict = xmltodict.parse(s)
+  46:     
+  47:     
+  48:     if save_json:
+- 49:         if not json_file_path:
++ 49:         if not ((not json_file_path)):
+  50:             raise FileNotFoundError('json_file_path must be provided if save_json is True.')
+  51:         with open(json_file_path, 'w') as json_file:
+  52:             json.dump(xml_dict, json_file, indent=4)
+  53:     
+--------------------------------------------------------------------------------
+[0.00606 s] killed by test_save_xml_to_json (test_result_272_BigCodeBench_498.TestCases)
+[*] Mutation score [0.10253 s]: 100.0%
+   - all: 5
+   - killed: 5 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

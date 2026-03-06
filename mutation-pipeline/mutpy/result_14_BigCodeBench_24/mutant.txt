@@ -1,0 +1,70 @@
+[*] Start mutation process:
+   - targets: mutpy/result_14_BigCodeBench_24/result_14_BigCodeBench_24.py
+   - tests: mutpy/result_14_BigCodeBench_24/test_result_14_BigCodeBench_24.py
+[*] 6 tests passed:
+   - test_result_14_BigCodeBench_24 [0.23394 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_14_BigCodeBench_24: 
+--------------------------------------------------------------------------------
+   3: import os
+   4: 
+   5: 
+   6: def task_func(password, SALT_LENGTH=32):
+-  7:     if not password:
++  7:     if password:
+   8:         raise ValueError('Password cannot be None or empty')
+   9:     
+  10:     
+  11:     salt = os.urandom(SALT_LENGTH)
+--------------------------------------------------------------------------------
+[0.00356 s] killed by test_case_1 (test_result_14_BigCodeBench_24.TestCases)
+   - [#   2] COI result_14_BigCodeBench_24: 
+--------------------------------------------------------------------------------
+   3: import os
+   4: 
+   5: 
+   6: def task_func(password, SALT_LENGTH=32):
+-  7:     if not password:
++  7:     if not ((not password)):
+   8:         raise ValueError('Password cannot be None or empty')
+   9:     
+  10:     
+  11:     salt = os.urandom(SALT_LENGTH)
+--------------------------------------------------------------------------------
+[0.00393 s] killed by test_case_1 (test_result_14_BigCodeBench_24.TestCases)
+   - [#   3] COI result_14_BigCodeBench_24: 
+--------------------------------------------------------------------------------
+  24:     
+  25:     return (encoded_salt, encoded_hashed_password)
+  26: 
+  27: 
+- 28: if __name__ == '__main__':
++ 28: if not (__name__ == '__main__'):
+  29:     (salt, hashed_password) = task_func('my_password')
+  30:     print(f'Salt: {salt}')
+  31:     print(f'Hashed Password: {hashed_password}')
+--------------------------------------------------------------------------------
+Salt: b'yPyLyiDrjOBfrTHvmw06inYJIf3Se/ptRjO4rkSuxdA='
+Hashed Password: b'i6NFUks3YUqJ+Rm6bK+tV3As267bjHplUYYJAul1+nk='
+[0.26635 s] survived
+   - [#   4] ROR result_14_BigCodeBench_24: 
+--------------------------------------------------------------------------------
+  24:     
+  25:     return (encoded_salt, encoded_hashed_password)
+  26: 
+  27: 
+- 28: if __name__ == '__main__':
++ 28: if __name__ != '__main__':
+  29:     (salt, hashed_password) = task_func('my_password')
+  30:     print(f'Salt: {salt}')
+  31:     print(f'Hashed Password: {hashed_password}')
+--------------------------------------------------------------------------------
+Salt: b'w7FZW5k3ukN/eAKYpoaGGiLul/ARkJlrC9dqzQGqtg0='
+Hashed Password: b'hL01S2cs1fAwCCfzOKLxOJB+Zp1ozB6ytFgmJ+bfe/c='
+[0.24547 s] survived
+[*] Mutation score [0.86186 s]: 50.0%
+   - all: 4
+   - killed: 2 (50.0%)
+   - survived: 2 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

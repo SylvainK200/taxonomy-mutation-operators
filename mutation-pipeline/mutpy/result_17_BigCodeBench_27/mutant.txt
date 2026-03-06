@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_17_BigCodeBench_27/result_17_BigCodeBench_27.py
+   - tests: mutpy/result_17_BigCodeBench_27/test_result_17_BigCodeBench_27.py
+[*] Tests failed:
+   - fail in test_task_func_basic (test_result_17_BigCodeBench_27.TestCases) - AttributeError: module 'datetime' has no attribute 'now'

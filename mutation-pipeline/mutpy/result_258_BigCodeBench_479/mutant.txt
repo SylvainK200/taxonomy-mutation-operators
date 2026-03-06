@@ -1,0 +1,68 @@
+[*] Start mutation process:
+   - targets: mutpy/result_258_BigCodeBench_479/result_258_BigCodeBench_479.py
+   - tests: mutpy/result_258_BigCodeBench_479/test_result_258_BigCodeBench_479.py
+[*] 11 tests passed:
+   - test_result_258_BigCodeBench_479 [0.23258 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_258_BigCodeBench_479: 
+--------------------------------------------------------------------------------
+  19:         if not substrings:
+  20:             continue
+  21:         
+  22:         
+- 23:         random_index = random.randint(0, len(substrings) - 1)
++ 23:         random_index = random.randint(0, len(substrings) + 1)
+  24:         
+  25:         
+  26:         selected_substring = substrings[random_index]
+  27:         
+--------------------------------------------------------------------------------
+[0.00588 s] killed by test_case_1 (test_result_258_BigCodeBench_479.TestCases)
+   - [#   2] BCR result_258_BigCodeBench_479: 
+--------------------------------------------------------------------------------
+  16:         substrings = [s.strip() for s in original_string.split(',')]
+  17:         
+  18:         
+  19:         if not substrings:
+- 20:             continue
++ 20:             break
+  21:         
+  22:         
+  23:         random_index = random.randint(0, len(substrings) - 1)
+  24:         
+--------------------------------------------------------------------------------
+[0.01187 s] survived
+   - [#   3] COD result_258_BigCodeBench_479: 
+--------------------------------------------------------------------------------
+  15:         
+  16:         substrings = [s.strip() for s in original_string.split(',')]
+  17:         
+  18:         
+- 19:         if not substrings:
++ 19:         if substrings:
+  20:             continue
+  21:         
+  22:         
+  23:         random_index = random.randint(0, len(substrings) - 1)
+--------------------------------------------------------------------------------
+[0.00543 s] killed by test_case_1 (test_result_258_BigCodeBench_479.TestCases)
+   - [#   4] COI result_258_BigCodeBench_479: 
+--------------------------------------------------------------------------------
+  15:         
+  16:         substrings = [s.strip() for s in original_string.split(',')]
+  17:         
+  18:         
+- 19:         if not substrings:
++ 19:         if not ((not substrings)):
+  20:             continue
+  21:         
+  22:         
+  23:         random_index = random.randint(0, len(substrings) - 1)
+--------------------------------------------------------------------------------
+[0.00691 s] killed by test_case_1 (test_result_258_BigCodeBench_479.TestCases)
+[*] Mutation score [0.35216 s]: 75.0%
+   - all: 4
+   - killed: 3 (75.0%)
+   - survived: 1 (25.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

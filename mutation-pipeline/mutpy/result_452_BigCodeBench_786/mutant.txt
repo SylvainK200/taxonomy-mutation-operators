@@ -1,0 +1,39 @@
+[*] Start mutation process:
+   - targets: mutpy/result_452_BigCodeBench_786/result_452_BigCodeBench_786.py
+   - tests: mutpy/result_452_BigCodeBench_786/test_result_452_BigCodeBench_786.py
+[*] 6 tests passed:
+   - test_result_452_BigCodeBench_786 [0.00746 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_452_BigCodeBench_786: 
+--------------------------------------------------------------------------------
+   7:     products=['Product A', 'Product B', 'Product C', 'Product D', 'Product E'], \
+   8:     output_path=None, \
+   9:     random_seed=None):
+  10:     
+- 11:     if random_seed is not None:
++ 11:     if not (random_seed is not None):
+  12:         random.seed(random_seed)
+  13:     
+  14:     data = {\
+  15:         'Country': [random.choice(countries) for _ in range(n)], \
+--------------------------------------------------------------------------------
+[0.02531 s] killed by test_rng (test_result_452_BigCodeBench_786.TestCases)
+   - [#   2] COI result_452_BigCodeBench_786: 
+--------------------------------------------------------------------------------
+  18:     
+  19:     
+  20:     df = pd.DataFrame(data)
+  21:     
+- 22:     if output_path:
++ 22:     if not output_path:
+  23:         df.to_csv(output_path, index=False)
+  24:     
+  25:     return df
+--------------------------------------------------------------------------------
+[0.01655 s] killed by test_case_5 (test_result_452_BigCodeBench_786.TestCases)
+[*] Mutation score [0.40126 s]: 100.0%
+   - all: 2
+   - killed: 2 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

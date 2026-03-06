@@ -1,0 +1,40 @@
+[*] Start mutation process:
+   - targets: mutpy/result_285_BigCodeBench_523/result_285_BigCodeBench_523.py
+   - tests: mutpy/result_285_BigCodeBench_523/test_result_285_BigCodeBench_523.py
+[*] 6 tests passed:
+   - test_result_285_BigCodeBench_523 [0.22628 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_285_BigCodeBench_523: 
+--------------------------------------------------------------------------------
+  11:     matplotlib.axes._axes.Axes or None: Axes object of the plot showing 'Data over Time',
+  12:                                                    with 'Time' on the x-axis and 'Data Points' on the y-axis.
+  13:                                                    If data is empty, return None.
+  14:     """
+- 15:     if not data:
++ 15:     if data:
+  16:         return None
+  17:     
+  18:     
+  19:     df = pd.DataFrame(data)
+--------------------------------------------------------------------------------
+[0.00739 s] killed by test_case_1 (test_result_285_BigCodeBench_523.TestCases)
+   - [#   2] COI result_285_BigCodeBench_523: 
+--------------------------------------------------------------------------------
+  11:     matplotlib.axes._axes.Axes or None: Axes object of the plot showing 'Data over Time',
+  12:                                                    with 'Time' on the x-axis and 'Data Points' on the y-axis.
+  13:                                                    If data is empty, return None.
+  14:     """
+- 15:     if not data:
++ 15:     if not ((not data)):
+  16:         return None
+  17:     
+  18:     
+  19:     df = pd.DataFrame(data)
+--------------------------------------------------------------------------------
+[0.00676 s] killed by test_case_1 (test_result_285_BigCodeBench_523.TestCases)
+[*] Mutation score [0.73925 s]: 100.0%
+   - all: 2
+   - killed: 2 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

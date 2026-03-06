@@ -1,0 +1,21 @@
+[*] Start mutation process:
+   - targets: mutpy/result_233_BigCodeBench_438/result_233_BigCodeBench_438.py
+   - tests: mutpy/result_233_BigCodeBench_438/test_result_233_BigCodeBench_438.py
+[*] 6 tests passed:
+   - test_result_233_BigCodeBench_438 [0.21818 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_233_BigCodeBench_438: 
+--------------------------------------------------------------------------------
+   3:     import os
+   4:     import matplotlib.pyplot as plt
+   5:     
+   6:     
+-  7:     if (not (isinstance(numbers, list)) or not (all((isinstance(n, (int, float)) for n in numbers)))):
++  7:     if (isinstance(numbers, list) or not (all((isinstance(n, (int, float)) for n in numbers)))):
+   8:         raise TypeError('Input must be a list of numbers.')
+   9:     
+  10:     
+  11:     (fig, ax) = plt.subplots()
+--------------------------------------------------------------------------------
+[*] Mutation score [1.08134 s]: 0.0%
+   - all: 0

@@ -1,0 +1,28 @@
+[*] Start mutation process:
+   - targets: mutpy/result_200_BigCodeBench_376/result_200_BigCodeBench_376.py
+   - tests: mutpy/result_200_BigCodeBench_376/test_result_200_BigCodeBench_376.py
+{'sample': 1, 'text': 2, 'testing': 1}
+[*] 5 tests passed:
+   - test_result_200_BigCodeBench_376 [0.00028 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_200_BigCodeBench_376: 
+--------------------------------------------------------------------------------
+  23:     
+  24:     words = re.findall('\\b\\w+\\b', text.lower())
+  25:     
+  26:     
+- 27:     filtered_words = [word for word in words if word not in STOPWORDS]
++ 27:     filtered_words = [word for word in words if word in STOPWORDS]
+  28:     
+  29:     
+  30:     word_counts = Counter(filtered_words)
+  31:     
+--------------------------------------------------------------------------------
+{'this': 2, 'is': 2, 'a': 1, 'for': 1}
+[0.01226 s] killed by test_case_1 (test_result_200_BigCodeBench_376.TestCases)
+[*] Mutation score [1.16049 s]: 100.0%
+   - all: 1
+   - killed: 1 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

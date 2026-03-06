@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_289_BigCodeBench_536/result_289_BigCodeBench_536.py
+   - tests: mutpy/result_289_BigCodeBench_536/test_result_289_BigCodeBench_536.py
+[*] Tests failed:
+   - fail in test_case_1 (test_result_289_BigCodeBench_536.TestCases) - NameError: name 'sqlite3' is not defined

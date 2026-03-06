@@ -1,0 +1,42 @@
+[*] Start mutation process:
+   - targets: mutpy/result_12_BigCodeBench_11/result_12_BigCodeBench_11.py
+   - tests: mutpy/result_12_BigCodeBench_11/test_result_12_BigCodeBench_11.py
+[*] 5 tests passed:
+   - test_result_12_BigCodeBench_11 [0.00313 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_12_BigCodeBench_11: 
+--------------------------------------------------------------------------------
+  47:     return (p25, p50, p75)
+  48: 
+  49: 
+  50: 
+- 51: if __name__ == '__main__':
++ 51: if not (__name__ == '__main__'):
+  52:     import random
+  53:     random.seed(42)
+  54:     T1 = (('13', '17', '18', '21', '32'), ('07', '11', '13', '14', '28'), ('01', '05', '06', '08', '15', '16'))
+  55:     percentiles = task_func(T1)
+--------------------------------------------------------------------------------
+(np.float64(17.0), np.float64(35.0), np.float64(81.0))
+[0.00829 s] survived
+   - [#   2] ROR result_12_BigCodeBench_11: 
+--------------------------------------------------------------------------------
+  47:     return (p25, p50, p75)
+  48: 
+  49: 
+  50: 
+- 51: if __name__ == '__main__':
++ 51: if __name__ != '__main__':
+  52:     import random
+  53:     random.seed(42)
+  54:     T1 = (('13', '17', '18', '21', '32'), ('07', '11', '13', '14', '28'), ('01', '05', '06', '08', '15', '16'))
+  55:     percentiles = task_func(T1)
+--------------------------------------------------------------------------------
+(np.float64(17.0), np.float64(35.0), np.float64(81.0))
+[0.00895 s] survived
+[*] Mutation score [0.23954 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

@@ -1,0 +1,40 @@
+[*] Start mutation process:
+   - targets: mutpy/result_16_BigCodeBench_26/result_16_BigCodeBench_26.py
+   - tests: mutpy/result_16_BigCodeBench_26/test_result_16_BigCodeBench_26.py
+[*] 6 tests passed:
+   - test_result_16_BigCodeBench_26 [0.00145 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_16_BigCodeBench_26: 
+--------------------------------------------------------------------------------
+  16:     str: The base64 encoded encrypted message. The message is first encrypted using Fernet encryption, 
+  17:          then the result is base64 encoded.
+  18:     '''
+  19:     
+- 20:     if len(encryption_key) != 32:
++ 20:     if not (len(encryption_key) != 32):
+  21:         raise ValueError('Encryption key must be 32 characters long.')
+  22:     
+  23:     
+  24:     key_bytes = encryption_key.encode('utf-8')
+--------------------------------------------------------------------------------
+[0.00352 s] killed by test_case_1 (test_result_16_BigCodeBench_26.TestCases)
+   - [#   2] ROR result_16_BigCodeBench_26: 
+--------------------------------------------------------------------------------
+  16:     str: The base64 encoded encrypted message. The message is first encrypted using Fernet encryption, 
+  17:          then the result is base64 encoded.
+  18:     '''
+  19:     
+- 20:     if len(encryption_key) != 32:
++ 20:     if len(encryption_key) == 32:
+  21:         raise ValueError('Encryption key must be 32 characters long.')
+  22:     
+  23:     
+  24:     key_bytes = encryption_key.encode('utf-8')
+--------------------------------------------------------------------------------
+[0.00440 s] killed by test_case_1 (test_result_16_BigCodeBench_26.TestCases)
+[*] Mutation score [0.04790 s]: 100.0%
+   - all: 2
+   - killed: 2 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

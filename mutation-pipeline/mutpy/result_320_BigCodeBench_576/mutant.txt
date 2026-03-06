@@ -1,0 +1,234 @@
+[*] Start mutation process:
+   - targets: mutpy/result_320_BigCodeBench_576/result_320_BigCodeBench_576.py
+   - tests: mutpy/result_320_BigCodeBench_576/test_result_320_BigCodeBench_576.py
+0     CAB
+1     EFD
+2     IGH
+3     CAB
+4     EFD
+5     HIG
+6     ABC
+7     EFD
+8     IGH
+9     CAB
+10    EFD
+11    HIG
+12    BCA
+13    FDE
+14    GHI
+dtype: object
+[*] 5 tests passed:
+   - test_result_320_BigCodeBench_576 [0.00050 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_320_BigCodeBench_576: 
+--------------------------------------------------------------------------------
+   5:     
+   6:     shuffle(l)
+   7:     
+   8:     
+-  9:     extended_list = l * n_groups
++  9:     extended_list = l / n_groups
+  10:     
+  11:     
+  12:     modified_list = []
+  13:     for item in extended_list:
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   2] AOR result_320_BigCodeBench_576: 
+--------------------------------------------------------------------------------
+   5:     
+   6:     shuffle(l)
+   7:     
+   8:     
+-  9:     extended_list = l * n_groups
++  9:     extended_list = l // n_groups
+  10:     
+  11:     
+  12:     modified_list = []
+  13:     for item in extended_list:
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   3] AOR result_320_BigCodeBench_576: 
+--------------------------------------------------------------------------------
+   5:     
+   6:     shuffle(l)
+   7:     
+   8:     
+-  9:     extended_list = l * n_groups
++  9:     extended_list = l ** n_groups
+  10:     
+  11:     
+  12:     modified_list = []
+  13:     for item in extended_list:
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   4] AOR result_320_BigCodeBench_576: 
+--------------------------------------------------------------------------------
+  14:         if len(item) > 0:
+  15:             
+  16:             n = randint(1, len(item))
+  17:             
+- 18:             modified_item = item[n:] + item[:n]
++ 18:             modified_item = item[n:] - item[:n]
+  19:             modified_list.append(modified_item)
+  20:         else:
+  21:             modified_list.append(item)
+  22:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   5] COI result_320_BigCodeBench_576: 
+--------------------------------------------------------------------------------
+  10:     
+  11:     
+  12:     modified_list = []
+  13:     for item in extended_list:
+- 14:         if len(item) > 0:
++ 14:         if not (len(item) > 0):
+  15:             
+  16:             n = randint(1, len(item))
+  17:             
+  18:             modified_item = item[n:] + item[:n]
+--------------------------------------------------------------------------------
+0     GHI
+1     DEF
+2     ABC
+3     GHI
+4     DEF
+5     ABC
+6     GHI
+7     DEF
+8     ABC
+9     GHI
+10    DEF
+11    ABC
+12    GHI
+13    DEF
+14    ABC
+dtype: object
+[0.00720 s] survived
+   - [#   6] ROR result_320_BigCodeBench_576: 
+--------------------------------------------------------------------------------
+  10:     
+  11:     
+  12:     modified_list = []
+  13:     for item in extended_list:
+- 14:         if len(item) > 0:
++ 14:         if len(item) < 0:
+  15:             
+  16:             n = randint(1, len(item))
+  17:             
+  18:             modified_item = item[n:] + item[:n]
+--------------------------------------------------------------------------------
+0     DEF
+1     GHI
+2     ABC
+3     DEF
+4     GHI
+5     ABC
+6     DEF
+7     GHI
+8     ABC
+9     DEF
+10    GHI
+11    ABC
+12    DEF
+13    GHI
+14    ABC
+dtype: object
+[0.00505 s] survived
+   - [#   7] ROR result_320_BigCodeBench_576: 
+--------------------------------------------------------------------------------
+  10:     
+  11:     
+  12:     modified_list = []
+  13:     for item in extended_list:
+- 14:         if len(item) > 0:
++ 14:         if len(item) >= 0:
+  15:             
+  16:             n = randint(1, len(item))
+  17:             
+  18:             modified_item = item[n:] + item[:n]
+--------------------------------------------------------------------------------
+0     DEF
+1     BCA
+2     HIG
+3     DEF
+4     ABC
+5     GHI
+6     DEF
+7     CAB
+8     GHI
+9     FDE
+10    BCA
+11    HIG
+12    DEF
+13    BCA
+14    HIG
+dtype: object
+[0.00600 s] survived
+   - [#   8] SIR result_320_BigCodeBench_576: 
+--------------------------------------------------------------------------------
+  14:         if len(item) > 0:
+  15:             
+  16:             n = randint(1, len(item))
+  17:             
+- 18:             modified_item = item[n:] + item[:n]
++ 18:             modified_item = item[:] + item[:n]
+  19:             modified_list.append(modified_item)
+  20:         else:
+  21:             modified_list.append(item)
+  22:     
+--------------------------------------------------------------------------------
+0       GHIG
+1      ABCAB
+2       DEFD
+3      GHIGH
+4       ABCA
+5       DEFD
+6      GHIGH
+7     ABCABC
+8      DEFDE
+9     GHIGHI
+10      ABCA
+11     DEFDE
+12    GHIGHI
+13     ABCAB
+14    DEFDEF
+dtype: object
+[0.00593 s] killed by test_single_element_list (test_result_320_BigCodeBench_576.TestCases)
+   - [#   9] SIR result_320_BigCodeBench_576: 
+--------------------------------------------------------------------------------
+  14:         if len(item) > 0:
+  15:             
+  16:             n = randint(1, len(item))
+  17:             
+- 18:             modified_item = item[n:] + item[:n]
++ 18:             modified_item = item[n:] + item[:]
+  19:             modified_list.append(modified_item)
+  20:         else:
+  21:             modified_list.append(item)
+  22:     
+--------------------------------------------------------------------------------
+0      IGHI
+1       DEF
+2      CABC
+3     HIGHI
+4     EFDEF
+5     BCABC
+6     HIGHI
+7      FDEF
+8       ABC
+9       GHI
+10      DEF
+11    BCABC
+12    HIGHI
+13    EFDEF
+14     CABC
+dtype: object
+[0.00874 s] survived
+[*] Mutation score [0.42189 s]: 20.0%
+   - all: 9
+   - killed: 1 (11.1%)
+   - survived: 4 (44.4%)
+   - incompetent: 4 (44.4%)
+   - timeout: 0 (0.0%)

@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_276_BigCodeBench_510/result_276_BigCodeBench_510.py
+   - tests: mutpy/result_276_BigCodeBench_510/test_result_276_BigCodeBench_510.py
+[*] Tests failed:
+   - fail in test_both_files_not_exist (test_result_276_BigCodeBench_510.TestCases) - NameError: name 'gzip' is not defined

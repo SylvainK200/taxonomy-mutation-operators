@@ -1,0 +1,40 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11408_BigCodeBench_11/result_11408_BigCodeBench_11.py
+   - tests: mutpy/result_11408_BigCodeBench_11/test_result_11408_BigCodeBench_11.py
+[*] 5 tests passed:
+   - test_result_11408_BigCodeBench_11 [0.01081 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_11408_BigCodeBench_11: 
+--------------------------------------------------------------------------------
+   35:     T3 = [random.randint(0, max_value) for _ in range(sum(T2))]
+   36:     return np.percentile(T3, [25, 50, 75])
+   37: 
+   38: 
+-  39: if __name__ == '__main__':
++  39: if not (__name__ == '__main__'):
+   40:     import doctest
+   41:     doctest.testmod()
+   42:     
+   43:     
+--------------------------------------------------------------------------------
+[0.01071 s] survived
+   - [#   2] ROR result_11408_BigCodeBench_11: 
+--------------------------------------------------------------------------------
+   35:     T3 = [random.randint(0, max_value) for _ in range(sum(T2))]
+   36:     return np.percentile(T3, [25, 50, 75])
+   37: 
+   38: 
+-  39: if __name__ == '__main__':
++  39: if __name__ != '__main__':
+   40:     import doctest
+   41:     doctest.testmod()
+   42:     
+   43:     
+--------------------------------------------------------------------------------
+[0.00878 s] survived
+[*] Mutation score [0.34508 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

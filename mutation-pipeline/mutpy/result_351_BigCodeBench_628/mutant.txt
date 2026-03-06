@@ -1,0 +1,278 @@
+[*] Start mutation process:
+   - targets: mutpy/result_351_BigCodeBench_628/result_351_BigCodeBench_628.py
+   - tests: mutpy/result_351_BigCodeBench_628/test_result_351_BigCodeBench_628.py
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[*] 5 tests passed:
+   - test_result_351_BigCodeBench_628 [0.02546 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+   6: def task_func():
+   7:     
+   8:     frequency = uniform(0.5, 2.0)
+   9:     amplitude = uniform(0.5, 2.0)
+- 10:     phase_shift = uniform(0, 2 * math.pi)
++ 10:     phase_shift = uniform(0, 2 / math.pi)
+  11:     
+  12:     
+  13:     time = np.linspace(0, 2 * math.pi, 1000)
+  14:     
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.03904 s] survived
+   - [#   2] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+   6: def task_func():
+   7:     
+   8:     frequency = uniform(0.5, 2.0)
+   9:     amplitude = uniform(0.5, 2.0)
+- 10:     phase_shift = uniform(0, 2 * math.pi)
++ 10:     phase_shift = uniform(0, 2 // math.pi)
+  11:     
+  12:     
+  13:     time = np.linspace(0, 2 * math.pi, 1000)
+  14:     
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.03758 s] survived
+   - [#   3] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+   6: def task_func():
+   7:     
+   8:     frequency = uniform(0.5, 2.0)
+   9:     amplitude = uniform(0.5, 2.0)
+- 10:     phase_shift = uniform(0, 2 * math.pi)
++ 10:     phase_shift = uniform(0, 2 ** math.pi)
+  11:     
+  12:     
+  13:     time = np.linspace(0, 2 * math.pi, 1000)
+  14:     
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.04354 s] survived
+   - [#   4] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+   9:     amplitude = uniform(0.5, 2.0)
+  10:     phase_shift = uniform(0, 2 * math.pi)
+  11:     
+  12:     
+- 13:     time = np.linspace(0, 2 * math.pi, 1000)
++ 13:     time = np.linspace(0, 2 / math.pi, 1000)
+  14:     
+  15:     
+  16:     sine_wave = amplitude * np.sin((frequency * time) + phase_shift)
+  17:     
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.03493 s] survived
+   - [#   5] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+   9:     amplitude = uniform(0.5, 2.0)
+  10:     phase_shift = uniform(0, 2 * math.pi)
+  11:     
+  12:     
+- 13:     time = np.linspace(0, 2 * math.pi, 1000)
++ 13:     time = np.linspace(0, 2 // math.pi, 1000)
+  14:     
+  15:     
+  16:     sine_wave = amplitude * np.sin((frequency * time) + phase_shift)
+  17:     
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.03466 s] survived
+   - [#   6] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+   9:     amplitude = uniform(0.5, 2.0)
+  10:     phase_shift = uniform(0, 2 * math.pi)
+  11:     
+  12:     
+- 13:     time = np.linspace(0, 2 * math.pi, 1000)
++ 13:     time = np.linspace(0, 2 ** math.pi, 1000)
+  14:     
+  15:     
+  16:     sine_wave = amplitude * np.sin((frequency * time) + phase_shift)
+  17:     
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.03527 s] survived
+   - [#   7] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     time = np.linspace(0, 2 * math.pi, 1000)
+  14:     
+  15:     
+- 16:     sine_wave = amplitude * np.sin((frequency * time) + phase_shift)
++ 16:     sine_wave = amplitude / np.sin((frequency * time) + phase_shift)
+  17:     
+  18:     
+  19:     (fig, ax) = plt.subplots()
+  20:     ax.plot(time, sine_wave)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.04675 s] survived
+   - [#   8] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     time = np.linspace(0, 2 * math.pi, 1000)
+  14:     
+  15:     
+- 16:     sine_wave = amplitude * np.sin((frequency * time) + phase_shift)
++ 16:     sine_wave = amplitude // np.sin((frequency * time) + phase_shift)
+  17:     
+  18:     
+  19:     (fig, ax) = plt.subplots()
+  20:     ax.plot(time, sine_wave)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.03677 s] survived
+   - [#   9] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     time = np.linspace(0, 2 * math.pi, 1000)
+  14:     
+  15:     
+- 16:     sine_wave = amplitude * np.sin((frequency * time) + phase_shift)
++ 16:     sine_wave = amplitude ** np.sin((frequency * time) + phase_shift)
+  17:     
+  18:     
+  19:     (fig, ax) = plt.subplots()
+  20:     ax.plot(time, sine_wave)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.03555 s] survived
+   - [#  10] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     time = np.linspace(0, 2 * math.pi, 1000)
+  14:     
+  15:     
+- 16:     sine_wave = amplitude * np.sin((frequency * time) + phase_shift)
++ 16:     sine_wave = amplitude * np.sin((frequency / time) + phase_shift)
+  17:     
+  18:     
+  19:     (fig, ax) = plt.subplots()
+  20:     ax.plot(time, sine_wave)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.04891 s] survived
+   - [#  11] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     time = np.linspace(0, 2 * math.pi, 1000)
+  14:     
+  15:     
+- 16:     sine_wave = amplitude * np.sin((frequency * time) + phase_shift)
++ 16:     sine_wave = amplitude * np.sin((frequency // time) + phase_shift)
+  17:     
+  18:     
+  19:     (fig, ax) = plt.subplots()
+  20:     ax.plot(time, sine_wave)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.04133 s] survived
+   - [#  12] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     time = np.linspace(0, 2 * math.pi, 1000)
+  14:     
+  15:     
+- 16:     sine_wave = amplitude * np.sin((frequency * time) + phase_shift)
++ 16:     sine_wave = amplitude * np.sin((frequency ** time) + phase_shift)
+  17:     
+  18:     
+  19:     (fig, ax) = plt.subplots()
+  20:     ax.plot(time, sine_wave)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.03636 s] survived
+   - [#  13] AOR result_351_BigCodeBench_628: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     time = np.linspace(0, 2 * math.pi, 1000)
+  14:     
+  15:     
+- 16:     sine_wave = amplitude * np.sin((frequency * time) + phase_shift)
++ 16:     sine_wave = amplitude * np.sin((frequency * time) - phase_shift)
+  17:     
+  18:     
+  19:     (fig, ax) = plt.subplots()
+  20:     ax.plot(time, sine_wave)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.07575 s] survived
+[*] Mutation score [1.32041 s]: 0.0%
+   - all: 13
+   - killed: 0 (0.0%)
+   - survived: 13 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

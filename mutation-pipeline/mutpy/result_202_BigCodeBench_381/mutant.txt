@@ -1,0 +1,71 @@
+[*] Start mutation process:
+   - targets: mutpy/result_202_BigCodeBench_381/result_202_BigCodeBench_381.py
+   - tests: mutpy/result_202_BigCodeBench_381/test_result_202_BigCodeBench_381.py
+Figure(1000x600)
+Figure(1000x600)
+[0.16335979 0.22973545 0.15900794 0.18597884 0.19796296 0.06395503]
+[*] 4 tests passed:
+   - test_result_202_BigCodeBench_381 [1.06351 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_202_BigCodeBench_381: 
+--------------------------------------------------------------------------------
+   5:     import matplotlib.pyplot as plt
+   6:     import os
+   7:     
+   8:     
+-  9:     if not (os.path.isfile(file_path)):
++  9:     if os.path.isfile(file_path):
+  10:         raise FileNotFoundError(f'The file {file_path} does not exist.')
+  11:     
+  12:     
+  13:     data = pd.read_csv(file_path)
+--------------------------------------------------------------------------------
+[0.01758 s] killed by test_feature_importances (test_result_202_BigCodeBench_381.TestCases)
+   - [#   2] COD result_202_BigCodeBench_381: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     data = pd.read_csv(file_path)
+  14:     
+  15:     
+- 16:     if target_column not in data.columns:
++ 16:     if target_column in data.columns:
+  17:         raise ValueError(f'The target column {target_column} is not in the data.')
+  18:     
+  19:     
+  20:     data = data.dropna()
+--------------------------------------------------------------------------------
+[0.01520 s] killed by test_feature_importances (test_result_202_BigCodeBench_381.TestCases)
+   - [#   3] COI result_202_BigCodeBench_381: 
+--------------------------------------------------------------------------------
+   5:     import matplotlib.pyplot as plt
+   6:     import os
+   7:     
+   8:     
+-  9:     if not (os.path.isfile(file_path)):
++  9:     if not ((not (os.path.isfile(file_path)))):
+  10:         raise FileNotFoundError(f'The file {file_path} does not exist.')
+  11:     
+  12:     
+  13:     data = pd.read_csv(file_path)
+--------------------------------------------------------------------------------
+[0.01276 s] killed by test_feature_importances (test_result_202_BigCodeBench_381.TestCases)
+   - [#   4] COI result_202_BigCodeBench_381: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     data = pd.read_csv(file_path)
+  14:     
+  15:     
+- 16:     if target_column not in data.columns:
++ 16:     if not (target_column not in data.columns):
+  17:         raise ValueError(f'The target column {target_column} is not in the data.')
+  18:     
+  19:     
+  20:     data = data.dropna()
+--------------------------------------------------------------------------------
+[0.01471 s] killed by test_feature_importances (test_result_202_BigCodeBench_381.TestCases)
+[*] Mutation score [1.49572 s]: 100.0%
+   - all: 4
+   - killed: 4 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

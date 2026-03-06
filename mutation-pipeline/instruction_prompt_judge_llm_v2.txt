@@ -1,0 +1,24 @@
+You are an automated judge that classifies if a code can be mutated by one of the available mutant operators. The description of these operators as well as similar examples are given below:
+
+{
+  "Conditional Expression Removal (CER)" : "Removes a conditional expression or it simplifies its logic. Examples: `if (a and b)` → `if (a)`; `if x > 5 or x < 10` → `if x > 5`",
+  "Conditional Expression Insertion (CEI)" : "Inserts an additional conditional term, increasing logical complexity. Examples: `if (a)` → `if (a and b)` or `if (a or b)`; `if x \n else y` → `if x \n elif y \n else z`",
+  "Variable Swap (VSW)" : "Swaps variables within an expression or condition. Examples: `a = b + c` → `b = c + a`; `if(len(l1) > len(l2))` → `if(len(l3) > len(l1))`",
+  "List Index Modification (LIM)": "Alters how list elements are accessed. Examples: `l[i]` → `l[i-1]`; `l[i] = l[i:]`",
+  "Logical Operand Reordering (LOR)": "Changes the order of operands in a logical expression. Examples: `if (a and b)` → `if (b and a)`; `if x * y = z` → `if z * y = x`",
+  "Type Casting Modification (TCM)": "Changes the type conversion applied to a variable. Examples: `int(a)` → `float(a)` or vice versa; `str(a) + 'b'` → `a + 'b'` ",
+  "Loop Initialization Modification (LIM2)": "Alters the initialization or bounds of a loop. Examples: `for i in range(10)` → `for i in range(1, 10)`, `i = 0 \n while i >= 0` → `i = 0 \n while i >= 1`",
+  "Variable Initialization Modification (VIM)": "Changes the initial value assigned to a variable. Examples: `sum = 0` → `sum = 1`; `count = 1` → `count = 0`",
+  "Comparison Value Replacement (CVR)": "Replaces a value used in a comparison. Examples: `if (a == 1)` → `if (a == 2)`; `if a > 3` → `if a > 5`"
+}
+
+Your task is to return a probability that the code you are given can be mutated by any one of the above mutant operators.
+
+You should remember that Mutants must be:
+
+- syntactically valid Python code,
+- semantically close to the original program except for the mutation,
+- produced by applying exactly one mutation operator at a time.
+
+So, if the code cannot be mutated by any of the operators to form these kind of mutants, then I expect you to return a very low probability. If the code can be mutated by any of the operators to form acceptable mutants, then I expect a higher probability.
+I need you to provide a probability to represent how certain you are that an effective mutant can be generated from the operators.

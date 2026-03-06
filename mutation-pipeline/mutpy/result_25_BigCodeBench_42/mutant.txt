@@ -1,0 +1,40 @@
+[*] Start mutation process:
+   - targets: mutpy/result_25_BigCodeBench_42/result_25_BigCodeBench_42.py
+   - tests: mutpy/result_25_BigCodeBench_42/test_result_25_BigCodeBench_42.py
+[*] 5 tests passed:
+   - test_result_25_BigCodeBench_42 [0.20862 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_25_BigCodeBench_42: 
+--------------------------------------------------------------------------------
+   8:     pca = PCA(n_components=n_components)
+   9:     pca_transformed = pca.fit_transform(data_matrix)
+  10:     
+  11:     
+- 12:     component_columns = [f'Component {i + 1}' for i in range(n_components)]
++ 12:     component_columns = [f'Component {i - 1}' for i in range(n_components)]
+  13:     df = pd.DataFrame(pca_transformed, columns=component_columns)
+  14:     
+  15:     
+  16:     df['Mean'] = df.mean(axis=1)
+--------------------------------------------------------------------------------
+[0.04822 s] killed by test_case_5 (test_result_25_BigCodeBench_42.TestCases)
+   - [#   2] AOR result_25_BigCodeBench_42: 
+--------------------------------------------------------------------------------
+  17:     
+  18:     
+  19:     cumulative_explained_variance = np.cumsum(pca.explained_variance_ratio_)
+  20:     (fig, ax) = plt.subplots()
+- 21:     ax.plot(range(1, n_components + 1), cumulative_explained_variance, marker='o')
++ 21:     ax.plot(range(1, n_components - 1), cumulative_explained_variance, marker='o')
+  22:     ax.set_xlabel('Number of Components')
+  23:     ax.set_ylabel('Cumulative Explained Variance')
+  24:     ax.set_title('Cumulative Explained Variance by PCA Components')
+  25:     plt.grid(True)
+--------------------------------------------------------------------------------
+[0.03152 s] killed by test_case_1 (test_result_25_BigCodeBench_42.TestCases)
+[*] Mutation score [1.34075 s]: 100.0%
+   - all: 2
+   - killed: 2 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

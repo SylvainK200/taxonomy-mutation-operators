@@ -1,0 +1,95 @@
+[*] Start mutation process:
+   - targets: mutpy/result_81_BigCodeBench_151/result_81_BigCodeBench_151.py
+   - tests: mutpy/result_81_BigCodeBench_151/test_result_81_BigCodeBench_151.py
+[*] 5 tests passed:
+   - test_result_81_BigCodeBench_151 [0.21041 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_81_BigCodeBench_151: 
+--------------------------------------------------------------------------------
+   3: import matplotlib.pyplot as plt
+   4: 
+   5: def task_func(data_dict, data_keys):
+   6:     
+-  7:     if not (all((key in data_dict for key in data_keys))):
++  7:     if all((key in data_dict for key in data_keys)):
+   8:         raise ValueError('Some keys in `data_keys` are not found in `data_dict`.')
+   9:     
+  10:     
+  11:     data_to_normalize = {key: data_dict[key] for key in data_keys}
+--------------------------------------------------------------------------------
+[0.01166 s] killed by test_key_not_in_dict (test_result_81_BigCodeBench_151.TestCases)
+   - [#   2] COI result_81_BigCodeBench_151: 
+--------------------------------------------------------------------------------
+   3: import matplotlib.pyplot as plt
+   4: 
+   5: def task_func(data_dict, data_keys):
+   6:     
+-  7:     if not (all((key in data_dict for key in data_keys))):
++  7:     if not ((not (all((key in data_dict for key in data_keys))))):
+   8:         raise ValueError('Some keys in `data_keys` are not found in `data_dict`.')
+   9:     
+  10:     
+  11:     data_to_normalize = {key: data_dict[key] for key in data_keys}
+--------------------------------------------------------------------------------
+[0.00717 s] killed by test_key_not_in_dict (test_result_81_BigCodeBench_151.TestCases)
+   - [#   3] COI result_81_BigCodeBench_151: 
+--------------------------------------------------------------------------------
+   3: import matplotlib.pyplot as plt
+   4: 
+   5: def task_func(data_dict, data_keys):
+   6:     
+-  7:     if not (all((key in data_dict for key in data_keys))):
++  7:     if not (all((key not in data_dict for key in data_keys))):
+   8:         raise ValueError('Some keys in `data_keys` are not found in `data_dict`.')
+   9:     
+  10:     
+  11:     data_to_normalize = {key: data_dict[key] for key in data_keys}
+--------------------------------------------------------------------------------
+[0.01366 s] killed by test_key_not_in_dict (test_result_81_BigCodeBench_151.TestCases)
+   - [#   4] COI result_81_BigCodeBench_151: 
+--------------------------------------------------------------------------------
+  29:     
+  30:     return (normalized_df, ax)
+  31: 
+  32: 
+- 33: if __name__ == '__main__':
++ 33: if not (__name__ == '__main__'):
+  34:     data_dict = {'A': [1, 2, 3], 'B': [4, 5, 6]}
+  35:     data_keys = ['A', 'B']
+  36:     (normalized_df, ax) = task_func(data_dict, data_keys)
+  37:     print(normalized_df.to_string(index=False))
+--------------------------------------------------------------------------------
+  A   B
+0.0 0.0
+0.5 0.5
+1.0 1.0
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.06060 s] survived
+   - [#   5] ROR result_81_BigCodeBench_151: 
+--------------------------------------------------------------------------------
+  29:     
+  30:     return (normalized_df, ax)
+  31: 
+  32: 
+- 33: if __name__ == '__main__':
++ 33: if __name__ != '__main__':
+  34:     data_dict = {'A': [1, 2, 3], 'B': [4, 5, 6]}
+  35:     data_keys = ['A', 'B']
+  36:     (normalized_df, ax) = task_func(data_dict, data_keys)
+  37:     print(normalized_df.to_string(index=False))
+--------------------------------------------------------------------------------
+  A   B
+0.0 0.0
+0.5 0.5
+1.0 1.0
+Figure(640x480)
+[0.06338 s] survived
+[*] Mutation score [1.46437 s]: 60.0%
+   - all: 5
+   - killed: 3 (60.0%)
+   - survived: 2 (40.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

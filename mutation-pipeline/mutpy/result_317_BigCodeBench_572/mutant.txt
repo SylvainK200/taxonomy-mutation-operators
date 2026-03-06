@@ -1,0 +1,15 @@
+[*] Start mutation process:
+   - targets: mutpy/result_317_BigCodeBench_572/result_317_BigCodeBench_572.py
+   - tests: mutpy/result_317_BigCodeBench_572/test_result_317_BigCodeBench_572.py
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[*] 5 tests passed:
+   - test_result_317_BigCodeBench_572 [0.03690 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.60398 s]: 0.0%
+   - all: 0

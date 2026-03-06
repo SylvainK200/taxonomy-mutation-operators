@@ -1,0 +1,93 @@
+[*] Start mutation process:
+   - targets: mutpy/result_10_BigCodeBench_18/result_10_BigCodeBench_18.py
+   - tests: mutpy/result_10_BigCodeBench_18/test_result_10_BigCodeBench_18.py
+[*] 5 tests passed:
+   - test_result_10_BigCodeBench_18 [0.01179 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_10_BigCodeBench_18: 
+--------------------------------------------------------------------------------
+   5:     import random
+   6:     import os
+   7:     
+   8:     
+-  9:     if (not (os.path.isfile(file)) or not (file.endswith('.csv'))):
++  9:     if (os.path.isfile(file) or not (file.endswith('.csv'))):
+  10:         return []
+  11:     
+  12:     
+  13:     split_prefix = os.path.join(os.path.dirname(file), 'split_')
+--------------------------------------------------------------------------------
+An error occurred: Command '['split', '-l', '1000', '/path/that/does/not/exist.csv', '/path/that/does/not/split_']' returned non-zero exit status 1.
+[0.00862 s] killed by test_large_csv (test_result_10_BigCodeBench_18.TestCases)
+   - [#   2] COD result_10_BigCodeBench_18: 
+--------------------------------------------------------------------------------
+   5:     import random
+   6:     import os
+   7:     
+   8:     
+-  9:     if (not (os.path.isfile(file)) or not (file.endswith('.csv'))):
++  9:     if (not (os.path.isfile(file)) or file.endswith('.csv')):
+  10:         return []
+  11:     
+  12:     
+  13:     split_prefix = os.path.join(os.path.dirname(file), 'split_')
+--------------------------------------------------------------------------------
+[0.00772 s] killed by test_large_csv (test_result_10_BigCodeBench_18.TestCases)
+   - [#   3] COI result_10_BigCodeBench_18: 
+--------------------------------------------------------------------------------
+   5:     import random
+   6:     import os
+   7:     
+   8:     
+-  9:     if (not (os.path.isfile(file)) or not (file.endswith('.csv'))):
++  9:     if not ((not (os.path.isfile(file)) or not (file.endswith('.csv')))):
+  10:         return []
+  11:     
+  12:     
+  13:     split_prefix = os.path.join(os.path.dirname(file), 'split_')
+--------------------------------------------------------------------------------
+An error occurred: Command '['split', '-l', '1000', '/path/that/does/not/exist.csv', '/path/that/does/not/split_']' returned non-zero exit status 1.
+[0.01189 s] killed by test_large_csv (test_result_10_BigCodeBench_18.TestCases)
+   - [#   4] EHD result_10_BigCodeBench_18: 
+--------------------------------------------------------------------------------
+  34:         
+  35:         return split_files
+  36:     
+  37:     except Exception as e:
+- 38:         print(f'An error occurred: {e}')
+- 39:         return []
++ 38:         raise
+--------------------------------------------------------------------------------
+[0.02166 s] survived
+   - [#   5] EXS result_10_BigCodeBench_18: 
+--------------------------------------------------------------------------------
+  34:         
+  35:         return split_files
+  36:     
+  37:     except Exception as e:
+- 38:         print(f'An error occurred: {e}')
+- 39:         return []
++ 38:         pass
+--------------------------------------------------------------------------------
+[0.01729 s] survived
+   - [#   6] LCR result_10_BigCodeBench_18: 
+--------------------------------------------------------------------------------
+   5:     import random
+   6:     import os
+   7:     
+   8:     
+-  9:     if (not (os.path.isfile(file)) or not (file.endswith('.csv'))):
++  9:     if (not (os.path.isfile(file)) and not (file.endswith('.csv'))):
+  10:         return []
+  11:     
+  12:     
+  13:     split_prefix = os.path.join(os.path.dirname(file), 'split_')
+--------------------------------------------------------------------------------
+An error occurred: Command '['split', '-l', '1000', '/path/that/does/not/exist.csv', '/path/that/does/not/split_']' returned non-zero exit status 1.
+[0.02699 s] killed by test_non_csv_file (test_result_10_BigCodeBench_18.TestCases)
+[*] Mutation score [0.23637 s]: 66.7%
+   - all: 6
+   - killed: 4 (66.7%)
+   - survived: 2 (33.3%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

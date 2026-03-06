@@ -1,0 +1,44 @@
+[*] Start mutation process:
+   - targets: mutpy/result_212_BigCodeBench_406/result_212_BigCodeBench_406.py
+   - tests: mutpy/result_212_BigCodeBench_406/test_result_212_BigCodeBench_406.py
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+[*] 5 tests passed:
+   - test_result_212_BigCodeBench_406 [0.28362 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_212_BigCodeBench_406: 
+--------------------------------------------------------------------------------
+  19:     Raises:
+  20:     FileNotFoundError: If the image file does not exist at the specified path.
+  21:     '''
+  22:     
+- 23:     if not (os.path.exists(img_path)):
++ 23:     if os.path.exists(img_path):
+  24:         raise FileNotFoundError(f'The image file does not exist at the specified path: {img_path}')
+  25:     
+  26:     
+  27:     original_img = Image.open(img_path)
+--------------------------------------------------------------------------------
+[0.00905 s] killed by test_full_rotation (test_result_212_BigCodeBench_406.TestCases)
+   - [#   2] COI result_212_BigCodeBench_406: 
+--------------------------------------------------------------------------------
+  19:     Raises:
+  20:     FileNotFoundError: If the image file does not exist at the specified path.
+  21:     '''
+  22:     
+- 23:     if not (os.path.exists(img_path)):
++ 23:     if not ((not (os.path.exists(img_path)))):
+  24:         raise FileNotFoundError(f'The image file does not exist at the specified path: {img_path}')
+  25:     
+  26:     
+  27:     original_img = Image.open(img_path)
+--------------------------------------------------------------------------------
+[0.00696 s] killed by test_full_rotation (test_result_212_BigCodeBench_406.TestCases)
+[*] Mutation score [0.69830 s]: 100.0%
+   - all: 2
+   - killed: 2 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

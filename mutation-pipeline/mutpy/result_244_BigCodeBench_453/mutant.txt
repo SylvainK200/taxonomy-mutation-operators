@@ -1,0 +1,37 @@
+[*] Start mutation process:
+   - targets: mutpy/result_244_BigCodeBench_453/result_244_BigCodeBench_453.py
+   - tests: mutpy/result_244_BigCodeBench_453/test_result_244_BigCodeBench_453.py
+[*] 6 tests passed:
+   - test_result_244_BigCodeBench_453 [0.00172 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_244_BigCodeBench_453: 
+--------------------------------------------------------------------------------
+  17:     '''
+  18:     
+  19:     characters = string.ascii_letters
+  20:     
+- 21:     while True:
++ 21:     while not True:
+  22:         
+  23:         random_string = ''.join((choice(characters) for _ in range(n)))
+  24:         
+  25:         
+--------------------------------------------------------------------------------
+[5.00612 s] timeout
+   - [#   2] COI result_244_BigCodeBench_453: 
+--------------------------------------------------------------------------------
+  22:         
+  23:         random_string = ''.join((choice(characters) for _ in range(n)))
+  24:         
+  25:         
+- 26:         if re.fullmatch(pattern, random_string):
++ 26:         if not (re.fullmatch(pattern, random_string)):
+  27:             return random_string
+--------------------------------------------------------------------------------
+[0.00631 s] killed by test_lowercase_letters (test_result_244_BigCodeBench_453.TestCases)
+[*] Mutation score [5.05238 s]: 100.0%
+   - all: 2
+   - killed: 1 (50.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 1 (50.0%)

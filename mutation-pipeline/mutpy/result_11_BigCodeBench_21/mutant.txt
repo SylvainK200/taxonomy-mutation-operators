@@ -1,0 +1,108 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11_BigCodeBench_21/result_11_BigCodeBench_21.py
+   - tests: mutpy/result_11_BigCodeBench_21/test_result_11_BigCodeBench_21.py
+[*] 6 tests passed:
+   - test_result_11_BigCodeBench_21 [0.06258 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_11_BigCodeBench_21: 
+--------------------------------------------------------------------------------
+  39:     architecture = platform.architecture()[0]
+  40:     
+  41:     
+  42:     memory_info = psutil.virtual_memory()
+- 43:     memory_usage_percentage = (memory_info.used / memory_info.total) * 100
++ 43:     memory_usage_percentage = (memory_info.used // memory_info.total) * 100
+  44:     
+  45:     
+  46:     system_info = {\
+  47:         'OS': os_name, \
+--------------------------------------------------------------------------------
+[0.06527 s] survived
+   - [#   2] AOR result_11_BigCodeBench_21: 
+--------------------------------------------------------------------------------
+  39:     architecture = platform.architecture()[0]
+  40:     
+  41:     
+  42:     memory_info = psutil.virtual_memory()
+- 43:     memory_usage_percentage = (memory_info.used / memory_info.total) * 100
++ 43:     memory_usage_percentage = (memory_info.used * memory_info.total) * 100
+  44:     
+  45:     
+  46:     system_info = {\
+  47:         'OS': os_name, \
+--------------------------------------------------------------------------------
+[0.07408 s] survived
+   - [#   3] AOR result_11_BigCodeBench_21: 
+--------------------------------------------------------------------------------
+  39:     architecture = platform.architecture()[0]
+  40:     
+  41:     
+  42:     memory_info = psutil.virtual_memory()
+- 43:     memory_usage_percentage = (memory_info.used / memory_info.total) * 100
++ 43:     memory_usage_percentage = (memory_info.used / memory_info.total) / 100
+  44:     
+  45:     
+  46:     system_info = {\
+  47:         'OS': os_name, \
+--------------------------------------------------------------------------------
+[0.06939 s] survived
+   - [#   4] AOR result_11_BigCodeBench_21: 
+--------------------------------------------------------------------------------
+  39:     architecture = platform.architecture()[0]
+  40:     
+  41:     
+  42:     memory_info = psutil.virtual_memory()
+- 43:     memory_usage_percentage = (memory_info.used / memory_info.total) * 100
++ 43:     memory_usage_percentage = (memory_info.used / memory_info.total) // 100
+  44:     
+  45:     
+  46:     system_info = {\
+  47:         'OS': os_name, \
+--------------------------------------------------------------------------------
+[0.06761 s] survived
+   - [#   5] AOR result_11_BigCodeBench_21: 
+--------------------------------------------------------------------------------
+  39:     architecture = platform.architecture()[0]
+  40:     
+  41:     
+  42:     memory_info = psutil.virtual_memory()
+- 43:     memory_usage_percentage = (memory_info.used / memory_info.total) * 100
++ 43:     memory_usage_percentage = (memory_info.used / memory_info.total) ** 100
+  44:     
+  45:     
+  46:     system_info = {\
+  47:         'OS': os_name, \
+--------------------------------------------------------------------------------
+[0.06645 s] survived
+   - [#   6] COI result_11_BigCodeBench_21: 
+--------------------------------------------------------------------------------
+  51:     
+  52:     return system_info
+  53: 
+  54: 
+- 55: if __name__ == '__main__':
++ 55: if not (__name__ == '__main__'):
+  56:     system_info = task_func()
+  57:     print(system_info)
+--------------------------------------------------------------------------------
+{'OS': 'Linux', 'Architecture': '64bit', 'Memory Usage': '45.79%'}
+[0.06023 s] survived
+   - [#   7] ROR result_11_BigCodeBench_21: 
+--------------------------------------------------------------------------------
+  51:     
+  52:     return system_info
+  53: 
+  54: 
+- 55: if __name__ == '__main__':
++ 55: if __name__ != '__main__':
+  56:     system_info = task_func()
+  57:     print(system_info)
+--------------------------------------------------------------------------------
+{'OS': 'Linux', 'Architecture': '64bit', 'Memory Usage': '45.87%'}
+[0.06904 s] survived
+[*] Mutation score [0.64779 s]: 0.0%
+   - all: 7
+   - killed: 0 (0.0%)
+   - survived: 7 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

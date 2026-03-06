@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11659_BigCodeBench_336/result_11659_BigCodeBench_336.py
+   - tests: mutpy/result_11659_BigCodeBench_336/test_result_11659_BigCodeBench_336.py
+[*] Tests failed:
+   - fail in test_case_1 (test_result_11659_BigCodeBench_336.TestCases) - NameError: name 'Path' is not defined

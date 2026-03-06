@@ -1,0 +1,104 @@
+[*] Start mutation process:
+   - targets: mutpy/result_34_BigCodeBench_59/result_34_BigCodeBench_59.py
+   - tests: mutpy/result_34_BigCodeBench_59/test_result_34_BigCodeBench_59.py
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Disambiguation page found. Options are: ['Patient', 'disability', 'Invalid (film)', '.invalid', 'Validity (logic)', 'Validity (statistics)', 'All pages with titles beginning with Invalid ', 'All pages with titles containing Invalid', 'Void (disambiguation)']
+[*] 6 tests passed:
+   - test_result_34_BigCodeBench_59 [2.73873 s]
+[*] Start mutants generation and execution:
+   - [#   1] EHD result_34_BigCodeBench_59: 
+--------------------------------------------------------------------------------
+  16:         
+  17:         page_content = wikipedia.page(page_title).content
+  18:     except wikipedia.exceptions.PageError:
+  19:         
+- 20:         print(f'No Wikipedia page found for title: {page_title}')
+- 21:         return None
++ 20:         raise
++ 21:     
+  22:     except wikipedia.exceptions.DisambiguationError as e:
+  23:         
+  24:         print(f'Disambiguation page found. Options are: {e.options}')
+  25:         return None
+--------------------------------------------------------------------------------
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Disambiguation page found. Options are: ['Patient', 'disability', 'Invalid (film)', '.invalid', 'Validity (logic)', 'Validity (statistics)', 'All pages with titles beginning with Invalid ', 'All pages with titles containing Invalid', 'Void (disambiguation)']
+[1.61257 s] survived
+   - [#   2] EHD result_34_BigCodeBench_59: 
+--------------------------------------------------------------------------------
+  20:         print(f'No Wikipedia page found for title: {page_title}')
+  21:         return None
+  22:     except wikipedia.exceptions.DisambiguationError as e:
+  23:         
+- 24:         print(f'Disambiguation page found. Options are: {e.options}')
+- 25:         return None
++ 24:         raise
++ 25:     
+  26:     
+  27:     
+  28:     wordcloud = WordCloud(width=800, height=400, background_color='white').generate(page_content)
+  29:     
+--------------------------------------------------------------------------------
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+[1.63987 s] killed by test_case_6 (test_result_34_BigCodeBench_59.TestCases)
+   - [#   3] EXS result_34_BigCodeBench_59: 
+--------------------------------------------------------------------------------
+  16:         
+  17:         page_content = wikipedia.page(page_title).content
+  18:     except wikipedia.exceptions.PageError:
+  19:         
+- 20:         print(f'No Wikipedia page found for title: {page_title}')
+- 21:         return None
++ 20:         pass
++ 21:     
+  22:     except wikipedia.exceptions.DisambiguationError as e:
+  23:         
+  24:         print(f'Disambiguation page found. Options are: {e.options}')
+  25:         return None
+--------------------------------------------------------------------------------
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Disambiguation page found. Options are: ['Patient', 'disability', 'Invalid (film)', '.invalid', 'Validity (logic)', 'Validity (statistics)', 'All pages with titles beginning with Invalid ', 'All pages with titles containing Invalid', 'Void (disambiguation)']
+[1.82879 s] survived
+   - [#   4] EXS result_34_BigCodeBench_59: 
+--------------------------------------------------------------------------------
+  20:         print(f'No Wikipedia page found for title: {page_title}')
+  21:         return None
+  22:     except wikipedia.exceptions.DisambiguationError as e:
+  23:         
+- 24:         print(f'Disambiguation page found. Options are: {e.options}')
+- 25:         return None
++ 24:         pass
++ 25:     
+  26:     
+  27:     
+  28:     wordcloud = WordCloud(width=800, height=400, background_color='white').generate(page_content)
+  29:     
+--------------------------------------------------------------------------------
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+[1.65741 s] killed by test_case_6 (test_result_34_BigCodeBench_59.TestCases)
+[*] Mutation score [9.96773 s]: 50.0%
+   - all: 4
+   - killed: 2 (50.0%)
+   - survived: 2 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

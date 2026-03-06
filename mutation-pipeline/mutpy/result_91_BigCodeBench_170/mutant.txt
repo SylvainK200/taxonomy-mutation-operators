@@ -1,0 +1,40 @@
+[*] Start mutation process:
+   - targets: mutpy/result_91_BigCodeBench_170/result_91_BigCodeBench_170.py
+   - tests: mutpy/result_91_BigCodeBench_170/test_result_91_BigCodeBench_170.py
+[*] 6 tests passed:
+   - test_result_91_BigCodeBench_170 [0.00674 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_91_BigCodeBench_170: 
+--------------------------------------------------------------------------------
+   6:     
+   7:     response = requests.get(csv_url)
+   8:     
+   9:     
+- 10:     if response.status_code != 200:
++ 10:     if not (response.status_code != 200):
+  11:         raise Exception(f'Failed to fetch data. Status code: {response.status_code}')
+  12:     
+  13:     
+  14:     csv_data = StringIO(response.text)
+--------------------------------------------------------------------------------
+[0.00727 s] killed by test_case_1 (test_result_91_BigCodeBench_170.TestCases)
+   - [#   2] ROR result_91_BigCodeBench_170: 
+--------------------------------------------------------------------------------
+   6:     
+   7:     response = requests.get(csv_url)
+   8:     
+   9:     
+- 10:     if response.status_code != 200:
++ 10:     if response.status_code == 200:
+  11:         raise Exception(f'Failed to fetch data. Status code: {response.status_code}')
+  12:     
+  13:     
+  14:     csv_data = StringIO(response.text)
+--------------------------------------------------------------------------------
+[0.00614 s] killed by test_case_1 (test_result_91_BigCodeBench_170.TestCases)
+[*] Mutation score [0.35036 s]: 100.0%
+   - all: 2
+   - killed: 2 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

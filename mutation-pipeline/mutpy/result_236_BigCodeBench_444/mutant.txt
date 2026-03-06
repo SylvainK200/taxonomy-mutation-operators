@@ -1,0 +1,42 @@
+[*] Start mutation process:
+   - targets: mutpy/result_236_BigCodeBench_444/result_236_BigCodeBench_444.py
+   - tests: mutpy/result_236_BigCodeBench_444/test_result_236_BigCodeBench_444.py
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[*] 5 tests passed:
+   - test_result_236_BigCodeBench_444 [0.06246 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_236_BigCodeBench_444: 
+--------------------------------------------------------------------------------
+  16:         - points (ndarray): A numpy ndarray of shape (n_points, 3) with the coordinates of the points.
+  17:         - plot (Axes3D): A 3D scatter plot of the generated points.
+  18:     '''
+  19:     
+- 20:     if random_seed is not None:
++ 20:     if not (random_seed is not None):
+  21:         np.random.seed(random_seed)
+  22:     
+  23:     
+  24:     points = np.random.rand(n_points, 3)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.07801 s] killed by test_case_4 (test_result_236_BigCodeBench_444.TestCases)
+[*] Mutation score [0.71104 s]: 100.0%
+   - all: 1
+   - killed: 1 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

@@ -1,0 +1,152 @@
+[*] Start mutation process:
+   - targets: mutpy/result_255_BigCodeBench_475/result_255_BigCodeBench_475.py
+   - tests: mutpy/result_255_BigCodeBench_475/test_result_255_BigCodeBench_475.py
+[*] 6 tests passed:
+   - test_result_255_BigCodeBench_475 [0.20416 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_255_BigCodeBench_475: 
+--------------------------------------------------------------------------------
+  16:     if country_codes is None:
+  17:         country_codes = default_country_codes
+  18:     
+  19:     
+- 20:     if not (isinstance(data, pd.DataFrame)):
++ 20:     if isinstance(data, pd.DataFrame):
+  21:         raise ValueError("The 'data' parameter must be a pandas DataFrame.")
+  22:     if not (isinstance(date_format, str)):
+  23:         raise ValueError("The 'date_format' parameter must be a string.")
+  24:     if not (isinstance(country_codes, dict)):
+--------------------------------------------------------------------------------
+[0.00975 s] killed by test_custom_country_codes (test_result_255_BigCodeBench_475.TestCases)
+   - [#   2] COD result_255_BigCodeBench_475: 
+--------------------------------------------------------------------------------
+  18:     
+  19:     
+  20:     if not (isinstance(data, pd.DataFrame)):
+  21:         raise ValueError("The 'data' parameter must be a pandas DataFrame.")
+- 22:     if not (isinstance(date_format, str)):
++ 22:     if isinstance(date_format, str):
+  23:         raise ValueError("The 'date_format' parameter must be a string.")
+  24:     if not (isinstance(country_codes, dict)):
+  25:         raise ValueError("The 'country_codes' parameter must be a dictionary.")
+  26:     if country not in country_codes:
+--------------------------------------------------------------------------------
+[0.00591 s] killed by test_custom_country_codes (test_result_255_BigCodeBench_475.TestCases)
+   - [#   3] COD result_255_BigCodeBench_475: 
+--------------------------------------------------------------------------------
+  20:     if not (isinstance(data, pd.DataFrame)):
+  21:         raise ValueError("The 'data' parameter must be a pandas DataFrame.")
+  22:     if not (isinstance(date_format, str)):
+  23:         raise ValueError("The 'date_format' parameter must be a string.")
+- 24:     if not (isinstance(country_codes, dict)):
++ 24:     if isinstance(country_codes, dict):
+  25:         raise ValueError("The 'country_codes' parameter must be a dictionary.")
+  26:     if country not in country_codes:
+  27:         raise ValueError(f'The country {country} is not in the provided country_codes.')
+  28:     
+--------------------------------------------------------------------------------
+[0.00735 s] killed by test_custom_country_codes (test_result_255_BigCodeBench_475.TestCases)
+   - [#   4] COD result_255_BigCodeBench_475: 
+--------------------------------------------------------------------------------
+  22:     if not (isinstance(date_format, str)):
+  23:         raise ValueError("The 'date_format' parameter must be a string.")
+  24:     if not (isinstance(country_codes, dict)):
+  25:         raise ValueError("The 'country_codes' parameter must be a dictionary.")
+- 26:     if country not in country_codes:
++ 26:     if country in country_codes:
+  27:         raise ValueError(f'The country {country} is not in the provided country_codes.')
+  28:     
+  29:     
+  30:     try:
+--------------------------------------------------------------------------------
+[0.00833 s] killed by test_custom_country_codes (test_result_255_BigCodeBench_475.TestCases)
+   - [#   5] COI result_255_BigCodeBench_475: 
+--------------------------------------------------------------------------------
+  12:         'Italy': 'it_IT'}
+  13:     
+  14:     
+  15:     
+- 16:     if country_codes is None:
++ 16:     if not (country_codes is None):
+  17:         country_codes = default_country_codes
+  18:     
+  19:     
+  20:     if not (isinstance(data, pd.DataFrame)):
+--------------------------------------------------------------------------------
+[0.00616 s] killed by test_custom_country_codes (test_result_255_BigCodeBench_475.TestCases)
+   - [#   6] COI result_255_BigCodeBench_475: 
+--------------------------------------------------------------------------------
+  16:     if country_codes is None:
+  17:         country_codes = default_country_codes
+  18:     
+  19:     
+- 20:     if not (isinstance(data, pd.DataFrame)):
++ 20:     if not ((not (isinstance(data, pd.DataFrame)))):
+  21:         raise ValueError("The 'data' parameter must be a pandas DataFrame.")
+  22:     if not (isinstance(date_format, str)):
+  23:         raise ValueError("The 'date_format' parameter must be a string.")
+  24:     if not (isinstance(country_codes, dict)):
+--------------------------------------------------------------------------------
+[0.00933 s] killed by test_custom_country_codes (test_result_255_BigCodeBench_475.TestCases)
+   - [#   7] COI result_255_BigCodeBench_475: 
+--------------------------------------------------------------------------------
+  18:     
+  19:     
+  20:     if not (isinstance(data, pd.DataFrame)):
+  21:         raise ValueError("The 'data' parameter must be a pandas DataFrame.")
+- 22:     if not (isinstance(date_format, str)):
++ 22:     if not ((not (isinstance(date_format, str)))):
+  23:         raise ValueError("The 'date_format' parameter must be a string.")
+  24:     if not (isinstance(country_codes, dict)):
+  25:         raise ValueError("The 'country_codes' parameter must be a dictionary.")
+  26:     if country not in country_codes:
+--------------------------------------------------------------------------------
+[0.00866 s] killed by test_custom_country_codes (test_result_255_BigCodeBench_475.TestCases)
+   - [#   8] COI result_255_BigCodeBench_475: 
+--------------------------------------------------------------------------------
+  20:     if not (isinstance(data, pd.DataFrame)):
+  21:         raise ValueError("The 'data' parameter must be a pandas DataFrame.")
+  22:     if not (isinstance(date_format, str)):
+  23:         raise ValueError("The 'date_format' parameter must be a string.")
+- 24:     if not (isinstance(country_codes, dict)):
++ 24:     if not ((not (isinstance(country_codes, dict)))):
+  25:         raise ValueError("The 'country_codes' parameter must be a dictionary.")
+  26:     if country not in country_codes:
+  27:         raise ValueError(f'The country {country} is not in the provided country_codes.')
+  28:     
+--------------------------------------------------------------------------------
+[0.01065 s] killed by test_custom_country_codes (test_result_255_BigCodeBench_475.TestCases)
+   - [#   9] COI result_255_BigCodeBench_475: 
+--------------------------------------------------------------------------------
+  22:     if not (isinstance(date_format, str)):
+  23:         raise ValueError("The 'date_format' parameter must be a string.")
+  24:     if not (isinstance(country_codes, dict)):
+  25:         raise ValueError("The 'country_codes' parameter must be a dictionary.")
+- 26:     if country not in country_codes:
++ 26:     if not (country not in country_codes):
+  27:         raise ValueError(f'The country {country} is not in the provided country_codes.')
+  28:     
+  29:     
+  30:     try:
+--------------------------------------------------------------------------------
+[0.00986 s] killed by test_custom_country_codes (test_result_255_BigCodeBench_475.TestCases)
+   - [#  10] EXS result_255_BigCodeBench_475: 
+--------------------------------------------------------------------------------
+  29:     
+  30:     try:
+  31:         data['dates'] = pd.to_datetime(data['dates'], format=date_format)
+  32:     except Exception as e:
+- 33:         raise ValueError(f'Error converting dates: {e}')
++ 33:         pass
+  34:     
+  35:     
+  36:     (fig, ax) = plt.subplots()
+  37:     data['dates'].hist(ax=ax, bins=10)
+--------------------------------------------------------------------------------
+[0.04294 s] survived
+[*] Mutation score [0.96260 s]: 90.0%
+   - all: 10
+   - killed: 9 (90.0%)
+   - survived: 1 (10.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

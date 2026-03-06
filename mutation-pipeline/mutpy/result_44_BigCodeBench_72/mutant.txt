@@ -1,0 +1,56 @@
+[*] Start mutation process:
+   - targets: mutpy/result_44_BigCodeBench_72/result_44_BigCodeBench_72.py
+   - tests: mutpy/result_44_BigCodeBench_72/test_result_44_BigCodeBench_72.py
+               email  list  sum  mean  median
+0  first@example.com  [12]   12  12.0    12.0
+[*] 5 tests passed:
+   - test_result_44_BigCodeBench_72 [0.27224 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_44_BigCodeBench_72: 
+--------------------------------------------------------------------------------
+   8:     
+   9:     csv_files = [f for f in os.listdir(directory) if f.endswith('.csv')]
+  10:     
+  11:     
+- 12:     if not csv_files:
++ 12:     if csv_files:
+  13:         
+  14:         return (pd.DataFrame(columns=['email', 'list', 'sum', 'mean', 'median']), None)
+  15:     
+  16:     longest_filename = max(csv_files, key=len)
+--------------------------------------------------------------------------------
+[0.02502 s] killed by test_case_1 (test_result_44_BigCodeBench_72.TestCases)
+   - [#   2] COI result_44_BigCodeBench_72: 
+--------------------------------------------------------------------------------
+   8:     
+   9:     csv_files = [f for f in os.listdir(directory) if f.endswith('.csv')]
+  10:     
+  11:     
+- 12:     if not csv_files:
++ 12:     if not ((not csv_files)):
+  13:         
+  14:         return (pd.DataFrame(columns=['email', 'list', 'sum', 'mean', 'median']), None)
+  15:     
+  16:     longest_filename = max(csv_files, key=len)
+--------------------------------------------------------------------------------
+[0.01770 s] killed by test_case_1 (test_result_44_BigCodeBench_72.TestCases)
+   - [#   3] COI result_44_BigCodeBench_72: 
+--------------------------------------------------------------------------------
+  27:     df['mean'] = df['list'].apply(np.mean)
+  28:     df['median'] = df['list'].apply(np.median)
+  29:     
+  30:     
+- 31:     if df.empty:
++ 31:     if not (df.empty):
+  32:         return (df, None)
+  33:     
+  34:     ax = df['median'].plot(kind='hist', title='Histogram of Medians')
+  35:     plt.xlabel('Median')
+--------------------------------------------------------------------------------
+[0.01489 s] killed by test_case_1 (test_result_44_BigCodeBench_72.TestCases)
+[*] Mutation score [0.91224 s]: 100.0%
+   - all: 3
+   - killed: 3 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

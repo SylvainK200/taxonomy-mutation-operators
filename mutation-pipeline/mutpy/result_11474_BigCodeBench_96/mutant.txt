@@ -1,0 +1,50 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11474_BigCodeBench_96/result_11474_BigCodeBench_96.py
+   - tests: mutpy/result_11474_BigCodeBench_96/test_result_11474_BigCodeBench_96.py
+[*] 6 tests passed:
+   - test_result_11474_BigCodeBench_96 [0.01168 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_11474_BigCodeBench_96: 
+--------------------------------------------------------------------------------
+  47:         f.write('word1,word2,word3')
+  48:     assert task_func(temp_data.csv, ',') == [('word1', 1), ('word2', 1), ('word3', 1)]
+  49: 
+  50: 
+- 51: if __name__ == '__main__':
++ 51: if not (__name__ == '__main__'):
+  52:     test_task_func()
+  53:     print('All tests passed!')
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   2] ROR result_11474_BigCodeBench_96: 
+--------------------------------------------------------------------------------
+  44:     Tests the task_func function.
+  45:     '''
+  46:     with open(temp_data.csv, 'w') as f:
+  47:         f.write('word1,word2,word3')
+- 48:     assert task_func(temp_data.csv, ',') == [('word1', 1), ('word2', 1), ('word3', 1)]
++ 48:     assert task_func(temp_data.csv, ',') != [('word1', 1), ('word2', 1), ('word3', 1)]
+  49: 
+  50: 
+  51: if __name__ == '__main__':
+  52:     test_task_func()
+--------------------------------------------------------------------------------
+[0.01776 s] survived
+   - [#   3] ROR result_11474_BigCodeBench_96: 
+--------------------------------------------------------------------------------
+  47:         f.write('word1,word2,word3')
+  48:     assert task_func(temp_data.csv, ',') == [('word1', 1), ('word2', 1), ('word3', 1)]
+  49: 
+  50: 
+- 51: if __name__ == '__main__':
++ 51: if __name__ != '__main__':
+  52:     test_task_func()
+  53:     print('All tests passed!')
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.09624 s]: 0.0%
+   - all: 3
+   - killed: 0 (0.0%)
+   - survived: 1 (33.3%)
+   - incompetent: 2 (66.7%)
+   - timeout: 0 (0.0%)

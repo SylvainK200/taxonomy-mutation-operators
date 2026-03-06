@@ -1,0 +1,56 @@
+[*] Start mutation process:
+   - targets: mutpy/result_241_BigCodeBench_450/result_241_BigCodeBench_450.py
+   - tests: mutpy/result_241_BigCodeBench_450/test_result_241_BigCodeBench_450.py
+[*] 6 tests passed:
+   - test_result_241_BigCodeBench_450 [0.33558 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_241_BigCodeBench_450: 
+--------------------------------------------------------------------------------
+  17:     ax.set_title('2D Synthetic Dataset')
+  18:     plt.colorbar(scatter, ax=ax, label='Cluster Label')
+  19:     
+  20:     
+- 21:     if plot_path:
++ 21:     if not plot_path:
+  22:         plt.savefig(plot_path)
+  23:         plt.close(fig)
+  24:         return (distances, None)
+  25:     else:
+--------------------------------------------------------------------------------
+[0.09126 s] killed by test_case_1 (test_result_241_BigCodeBench_450.TestCases)
+   - [#   2] COI result_241_BigCodeBench_450: 
+--------------------------------------------------------------------------------
+  25:     else:
+  26:         return (distances, ax)
+  27: 
+  28: 
+- 29: if __name__ == '__main__':
++ 29: if not (__name__ == '__main__'):
+  30:     (distances, plot) = task_func(random_seed=42)
+  31:     print(distances.shape)
+  32:     plt.show()
+--------------------------------------------------------------------------------
+(200, 200)
+Figure(640x480)
+[0.19095 s] survived
+   - [#   3] ROR result_241_BigCodeBench_450: 
+--------------------------------------------------------------------------------
+  25:     else:
+  26:         return (distances, ax)
+  27: 
+  28: 
+- 29: if __name__ == '__main__':
++ 29: if __name__ != '__main__':
+  30:     (distances, plot) = task_func(random_seed=42)
+  31:     print(distances.shape)
+  32:     plt.show()
+--------------------------------------------------------------------------------
+(200, 200)
+Figure(640x480)
+[0.17590 s] survived
+[*] Mutation score [1.81714 s]: 33.3%
+   - all: 3
+   - killed: 1 (33.3%)
+   - survived: 2 (66.7%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

@@ -1,0 +1,102 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11862_BigCodeBench_603/result_11862_BigCodeBench_603.py
+   - tests: mutpy/result_11862_BigCodeBench_603/test_result_11862_BigCodeBench_603.py
+[*] 5 tests passed:
+   - test_result_11862_BigCodeBench_603 [0.00207 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_11862_BigCodeBench_603: 
+--------------------------------------------------------------------------------
+   37:     matrix2 = np.array([[7, 8, 9], [10, 11, 12]])
+   38:     assert task_func(matrix1, matrix2) == '123789\n456101112'
+   39: 
+   40: 
+-  41: if __name__ == '__main__':
++  41: if not (__name__ == '__main__'):
+   42:     matrix1 = np.array([[1, 2, 3], [4, 5, 6]])
+   43:     matrix2 = np.array([[7, 8, 9], [10, 11, 12]])
+   44:     print(task_func(matrix1, matrix2))
+   45: 
+--------------------------------------------------------------------------------
+1 2 3  7  8  9
+4 5 6 10 11 12
+[0.01091 s] survived
+   - [#   2] COI result_11862_BigCodeBench_603: 
+--------------------------------------------------------------------------------
+  100:     matrix2 = np.array([[7, 8, 9], [10, 11, 12]])
+  101:     assert task_func(matrix1, matrix2) == '123789\n456101112'
+  102: 
+  103: 
+- 104: if __name__ == '__main__':
++ 104: if not (__name__ == '__main__'):
+  105:     matrix1 = np.array([[1, 2, 3], [4, 5, 6]])
+  106:     matrix2 = np.array([[7, 8, 9], [10, 11, 12]])
+  107:     print(task_func(matrix1, matrix2))
+--------------------------------------------------------------------------------
+1 2 3  7  8  9
+4 5 6 10 11 12
+[0.00759 s] survived
+   - [#   3] ROR result_11862_BigCodeBench_603: 
+--------------------------------------------------------------------------------
+   34:     Tests the task_func function.
+   35:     '''
+   36:     matrix1 = np.array([[1, 2, 3], [4, 5, 6]])
+   37:     matrix2 = np.array([[7, 8, 9], [10, 11, 12]])
+-  38:     assert task_func(matrix1, matrix2) == '123789\n456101112'
++  38:     assert task_func(matrix1, matrix2) != '123789\n456101112'
+   39: 
+   40: 
+   41: if __name__ == '__main__':
+   42:     matrix1 = np.array([[1, 2, 3], [4, 5, 6]])
+--------------------------------------------------------------------------------
+[0.00676 s] survived
+   - [#   4] ROR result_11862_BigCodeBench_603: 
+--------------------------------------------------------------------------------
+   37:     matrix2 = np.array([[7, 8, 9], [10, 11, 12]])
+   38:     assert task_func(matrix1, matrix2) == '123789\n456101112'
+   39: 
+   40: 
+-  41: if __name__ == '__main__':
++  41: if __name__ != '__main__':
+   42:     matrix1 = np.array([[1, 2, 3], [4, 5, 6]])
+   43:     matrix2 = np.array([[7, 8, 9], [10, 11, 12]])
+   44:     print(task_func(matrix1, matrix2))
+   45: 
+--------------------------------------------------------------------------------
+1 2 3  7  8  9
+4 5 6 10 11 12
+[0.00980 s] survived
+   - [#   5] ROR result_11862_BigCodeBench_603: 
+--------------------------------------------------------------------------------
+   97:     Tests the task_func function.
+   98:     '''
+   99:     matrix1 = np.array([[1, 2, 3], [4, 5, 6]])
+  100:     matrix2 = np.array([[7, 8, 9], [10, 11, 12]])
+- 101:     assert task_func(matrix1, matrix2) == '123789\n456101112'
++ 101:     assert task_func(matrix1, matrix2) != '123789\n456101112'
+  102: 
+  103: 
+  104: if __name__ == '__main__':
+  105:     matrix1 = np.array([[1, 2, 3], [4, 5, 6]])
+--------------------------------------------------------------------------------
+[0.00962 s] survived
+   - [#   6] ROR result_11862_BigCodeBench_603: 
+--------------------------------------------------------------------------------
+  100:     matrix2 = np.array([[7, 8, 9], [10, 11, 12]])
+  101:     assert task_func(matrix1, matrix2) == '123789\n456101112'
+  102: 
+  103: 
+- 104: if __name__ == '__main__':
++ 104: if __name__ != '__main__':
+  105:     matrix1 = np.array([[1, 2, 3], [4, 5, 6]])
+  106:     matrix2 = np.array([[7, 8, 9], [10, 11, 12]])
+  107:     print(task_func(matrix1, matrix2))
+--------------------------------------------------------------------------------
+1 2 3  7  8  9
+4 5 6 10 11 12
+[0.01209 s] survived
+[*] Mutation score [0.51117 s]: 0.0%
+   - all: 6
+   - killed: 0 (0.0%)
+   - survived: 6 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

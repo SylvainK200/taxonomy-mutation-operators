@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_74_BigCodeBench_139/result_74_BigCodeBench_139.py
+   - tests: mutpy/result_74_BigCodeBench_139/test_result_74_BigCodeBench_139.py
+[*] Tests failed:
+   - fail in test_correctness_of_histogram_lines (test_result_74_BigCodeBench_139.TestCases) - NameError: name 'pd' is not defined

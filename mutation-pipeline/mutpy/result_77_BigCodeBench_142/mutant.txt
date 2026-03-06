@@ -1,0 +1,85 @@
+[*] Start mutation process:
+   - targets: mutpy/result_77_BigCodeBench_142/result_77_BigCodeBench_142.py
+   - tests: mutpy/result_77_BigCodeBench_142/test_result_77_BigCodeBench_142.py
+[*] 5 tests passed:
+   - test_result_77_BigCodeBench_142 [0.39546 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_77_BigCodeBench_142: 
+--------------------------------------------------------------------------------
+   2: import matplotlib.pyplot as plt
+   3: 
+   4: def task_func():
+   5:     
+-  6:     x = np.linspace(0, 2 * np.pi, 1000)
++  6:     x = np.linspace(0, 2 / np.pi, 1000)
+   7:     
+   8:     
+   9:     y_sin = np.sin(x)
+  10:     y_cos = np.cos(x)
+--------------------------------------------------------------------------------
+[0.29913 s] survived
+   - [#   2] AOR result_77_BigCodeBench_142: 
+--------------------------------------------------------------------------------
+   2: import matplotlib.pyplot as plt
+   3: 
+   4: def task_func():
+   5:     
+-  6:     x = np.linspace(0, 2 * np.pi, 1000)
++  6:     x = np.linspace(0, 2 // np.pi, 1000)
+   7:     
+   8:     
+   9:     y_sin = np.sin(x)
+  10:     y_cos = np.cos(x)
+--------------------------------------------------------------------------------
+[0.27625 s] survived
+   - [#   3] AOR result_77_BigCodeBench_142: 
+--------------------------------------------------------------------------------
+   2: import matplotlib.pyplot as plt
+   3: 
+   4: def task_func():
+   5:     
+-  6:     x = np.linspace(0, 2 * np.pi, 1000)
++  6:     x = np.linspace(0, 2 ** np.pi, 1000)
+   7:     
+   8:     
+   9:     y_sin = np.sin(x)
+  10:     y_cos = np.cos(x)
+--------------------------------------------------------------------------------
+[0.27175 s] killed by test_x_values_range (test_result_77_BigCodeBench_142.TestCases)
+   - [#   4] COI result_77_BigCodeBench_142: 
+--------------------------------------------------------------------------------
+  32:     
+  33:     return (fig, axs)
+  34: 
+  35: 
+- 36: if __name__ == '__main__':
++ 36: if not (__name__ == '__main__'):
+  37:     (fig, axs) = task_func()
+  38:     plt.show()
+--------------------------------------------------------------------------------
+Figure(800x600)
+Figure(800x600)
+Figure(800x600)
+Figure(800x600)
+Figure(800x600)
+Figure(800x600)
+[0.28973 s] survived
+   - [#   5] ROR result_77_BigCodeBench_142: 
+--------------------------------------------------------------------------------
+  32:     
+  33:     return (fig, axs)
+  34: 
+  35: 
+- 36: if __name__ == '__main__':
++ 36: if __name__ != '__main__':
+  37:     (fig, axs) = task_func()
+  38:     plt.show()
+--------------------------------------------------------------------------------
+Figure(800x600)
+[0.24336 s] survived
+[*] Mutation score [2.35628 s]: 20.0%
+   - all: 5
+   - killed: 1 (20.0%)
+   - survived: 4 (80.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

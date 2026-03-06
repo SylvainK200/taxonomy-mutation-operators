@@ -1,0 +1,190 @@
+[*] Start mutation process:
+   - targets: mutpy/result_316_BigCodeBench_571/result_316_BigCodeBench_571.py
+   - tests: mutpy/result_316_BigCodeBench_571/test_result_316_BigCodeBench_571.py
+[*] 7 tests passed:
+   - test_result_316_BigCodeBench_571 [0.00865 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+   1: import inspect
+   2: import pandas as pd
+   3: 
+   4: def task_func(f_list, file_path):
+-  5:     if (not (isinstance(f_list, list)) or not (all((callable(f) for f in f_list)))):
++  5:     if (isinstance(f_list, list) or not (all((callable(f) for f in f_list)))):
+   6:         raise ValueError('f_list must be a list of callable objects.')
+   7:     if not f_list:
+   8:         raise ValueError('f_list cannot be empty.')
+   9:     if (not (isinstance(file_path, str)) or not file_path):
+--------------------------------------------------------------------------------
+[0.00896 s] killed by test_io_error (test_result_316_BigCodeBench_571.TestCases)
+   - [#   2] COD result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+   1: import inspect
+   2: import pandas as pd
+   3: 
+   4: def task_func(f_list, file_path):
+-  5:     if (not (isinstance(f_list, list)) or not (all((callable(f) for f in f_list)))):
++  5:     if (not (isinstance(f_list, list)) or all((callable(f) for f in f_list))):
+   6:         raise ValueError('f_list must be a list of callable objects.')
+   7:     if not f_list:
+   8:         raise ValueError('f_list cannot be empty.')
+   9:     if (not (isinstance(file_path, str)) or not file_path):
+--------------------------------------------------------------------------------
+[0.00511 s] killed by test_invalid_function_list (test_result_316_BigCodeBench_571.TestCases)
+   - [#   3] COD result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+   3: 
+   4: def task_func(f_list, file_path):
+   5:     if (not (isinstance(f_list, list)) or not (all((callable(f) for f in f_list)))):
+   6:         raise ValueError('f_list must be a list of callable objects.')
+-  7:     if not f_list:
++  7:     if f_list:
+   8:         raise ValueError('f_list cannot be empty.')
+   9:     if (not (isinstance(file_path, str)) or not file_path):
+  10:         raise ValueError('file_path must be a valid string path.')
+  11:     
+--------------------------------------------------------------------------------
+[0.00723 s] killed by test_empty_function_list (test_result_316_BigCodeBench_571.TestCases)
+   - [#   4] COD result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+   5:     if (not (isinstance(f_list, list)) or not (all((callable(f) for f in f_list)))):
+   6:         raise ValueError('f_list must be a list of callable objects.')
+   7:     if not f_list:
+   8:         raise ValueError('f_list cannot be empty.')
+-  9:     if (not (isinstance(file_path, str)) or not file_path):
++  9:     if (isinstance(file_path, str) or not file_path):
+  10:         raise ValueError('file_path must be a valid string path.')
+  11:     
+  12:     function_data = []
+  13:     
+--------------------------------------------------------------------------------
+[0.01048 s] killed by test_io_error (test_result_316_BigCodeBench_571.TestCases)
+   - [#   5] COD result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+   5:     if (not (isinstance(f_list, list)) or not (all((callable(f) for f in f_list)))):
+   6:         raise ValueError('f_list must be a list of callable objects.')
+   7:     if not f_list:
+   8:         raise ValueError('f_list cannot be empty.')
+-  9:     if (not (isinstance(file_path, str)) or not file_path):
++  9:     if (not (isinstance(file_path, str)) or file_path):
+  10:         raise ValueError('file_path must be a valid string path.')
+  11:     
+  12:     function_data = []
+  13:     
+--------------------------------------------------------------------------------
+[0.00601 s] killed by test_io_error (test_result_316_BigCodeBench_571.TestCases)
+   - [#   6] COI result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+   1: import inspect
+   2: import pandas as pd
+   3: 
+   4: def task_func(f_list, file_path):
+-  5:     if (not (isinstance(f_list, list)) or not (all((callable(f) for f in f_list)))):
++  5:     if not ((not (isinstance(f_list, list)) or not (all((callable(f) for f in f_list))))):
+   6:         raise ValueError('f_list must be a list of callable objects.')
+   7:     if not f_list:
+   8:         raise ValueError('f_list cannot be empty.')
+   9:     if (not (isinstance(file_path, str)) or not file_path):
+--------------------------------------------------------------------------------
+[0.00514 s] killed by test_invalid_function_list (test_result_316_BigCodeBench_571.TestCases)
+   - [#   7] COI result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+   3: 
+   4: def task_func(f_list, file_path):
+   5:     if (not (isinstance(f_list, list)) or not (all((callable(f) for f in f_list)))):
+   6:         raise ValueError('f_list must be a list of callable objects.')
+-  7:     if not f_list:
++  7:     if not ((not f_list)):
+   8:         raise ValueError('f_list cannot be empty.')
+   9:     if (not (isinstance(file_path, str)) or not file_path):
+  10:         raise ValueError('file_path must be a valid string path.')
+  11:     
+--------------------------------------------------------------------------------
+[0.00814 s] killed by test_empty_function_list (test_result_316_BigCodeBench_571.TestCases)
+   - [#   8] COI result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+   5:     if (not (isinstance(f_list, list)) or not (all((callable(f) for f in f_list)))):
+   6:         raise ValueError('f_list must be a list of callable objects.')
+   7:     if not f_list:
+   8:         raise ValueError('f_list cannot be empty.')
+-  9:     if (not (isinstance(file_path, str)) or not file_path):
++  9:     if not ((not (isinstance(file_path, str)) or not file_path)):
+  10:         raise ValueError('file_path must be a valid string path.')
+  11:     
+  12:     function_data = []
+  13:     
+--------------------------------------------------------------------------------
+[0.00588 s] killed by test_io_error (test_result_316_BigCodeBench_571.TestCases)
+   - [#   9] COI result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+  18:         
+  19:         num_args = len(parameters)
+  20:         defaults = [param.default for param in parameters.values() if param.default is not param.empty]
+  21:         annotations = {param: param.annotation for (param, param) in parameters.items() if param.annotation is not param.empty}
+- 22:         if signature.return_annotation is not inspect.Signature.empty:
++ 22:         if not (signature.return_annotation is not inspect.Signature.empty):
+  23:             annotations['return'] = signature.return_annotation
+  24:         
+  25:         is_lambda = func_name == lambda: (None).__name__
+  26:         
+--------------------------------------------------------------------------------
+[0.01993 s] survived
+   - [#  10] EXS result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+  36:     
+  37:     try:
+  38:         df.to_csv(file_path, index=False)
+  39:     except IOError as e:
+- 40:         raise IOError(f'Error writing to file {file_path}: {e}')
++ 40:         pass
+--------------------------------------------------------------------------------
+[0.00902 s] killed by test_io_error (test_result_316_BigCodeBench_571.TestCases)
+   - [#  11] LCR result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+   1: import inspect
+   2: import pandas as pd
+   3: 
+   4: def task_func(f_list, file_path):
+-  5:     if (not (isinstance(f_list, list)) or not (all((callable(f) for f in f_list)))):
++  5:     if (not (isinstance(f_list, list)) and not (all((callable(f) for f in f_list)))):
+   6:         raise ValueError('f_list must be a list of callable objects.')
+   7:     if not f_list:
+   8:         raise ValueError('f_list cannot be empty.')
+   9:     if (not (isinstance(file_path, str)) or not file_path):
+--------------------------------------------------------------------------------
+[0.00609 s] killed by test_invalid_function_list (test_result_316_BigCodeBench_571.TestCases)
+   - [#  12] LCR result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+   5:     if (not (isinstance(f_list, list)) or not (all((callable(f) for f in f_list)))):
+   6:         raise ValueError('f_list must be a list of callable objects.')
+   7:     if not f_list:
+   8:         raise ValueError('f_list cannot be empty.')
+-  9:     if (not (isinstance(file_path, str)) or not file_path):
++  9:     if (not (isinstance(file_path, str)) and not file_path):
+  10:         raise ValueError('file_path must be a valid string path.')
+  11:     
+  12:     function_data = []
+  13:     
+--------------------------------------------------------------------------------
+[0.02105 s] survived
+   - [#  13] ROR result_316_BigCodeBench_571: 
+--------------------------------------------------------------------------------
+  21:         annotations = {param: param.annotation for (param, param) in parameters.items() if param.annotation is not param.empty}
+  22:         if signature.return_annotation is not inspect.Signature.empty:
+  23:             annotations['return'] = signature.return_annotation
+  24:         
+- 25:         is_lambda = func_name == lambda: (None).__name__
++ 25:         is_lambda = func_name != lambda: (None).__name__
+  26:         
+  27:         function_data.append({\
+  28:             'Function Name': func_name, \
+  29:             'Number of Arguments': num_args, \
+--------------------------------------------------------------------------------
+[0.00989 s] killed by test_lambda_function (test_result_316_BigCodeBench_571.TestCases)
+[*] Mutation score [0.65009 s]: 84.6%
+   - all: 13
+   - killed: 11 (84.6%)
+   - survived: 2 (15.4%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

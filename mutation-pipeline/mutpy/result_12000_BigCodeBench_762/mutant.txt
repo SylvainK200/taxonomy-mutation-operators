@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_12000_BigCodeBench_762/result_12000_BigCodeBench_762.py
+   - tests: mutpy/result_12000_BigCodeBench_762/test_result_12000_BigCodeBench_762.py
+[*] Tests failed:
+   - fail in test_case_1 (test_result_12000_BigCodeBench_762.TestCases) - FileExistsError: [Errno 17] File exists: 'latin_files'

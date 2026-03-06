@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_194_BigCodeBench_362/result_194_BigCodeBench_362.py
+   - tests: mutpy/result_194_BigCodeBench_362/test_result_194_BigCodeBench_362.py
+[*] Tests failed:
+   - fail in test_column_names_preserved (test_result_194_BigCodeBench_362.TestCases) - ModuleNotFoundError: No module named 'openpyxl'

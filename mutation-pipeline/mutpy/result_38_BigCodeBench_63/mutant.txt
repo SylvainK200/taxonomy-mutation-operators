@@ -1,0 +1,20 @@
+[*] Start mutation process:
+   - targets: mutpy/result_38_BigCodeBench_63/result_38_BigCodeBench_63.py
+   - tests: mutpy/result_38_BigCodeBench_63/test_result_38_BigCodeBench_63.py
+Figure(640x480)
+        Car   Color
+0      Ford     Red
+1    Toyota    Blue
+2  Mercedes   Black
+3     Tesla   White
+4       BMW  Silver
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[*] 5 tests passed:
+   - test_result_38_BigCodeBench_63 [0.16739 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.84156 s]: 0.0%
+   - all: 0

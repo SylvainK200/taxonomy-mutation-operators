@@ -1,0 +1,40 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11407_BigCodeBench_9/result_11407_BigCodeBench_9.py
+   - tests: mutpy/result_11407_BigCodeBench_9/test_result_11407_BigCodeBench_9.py
+[*] 8 tests passed:
+   - test_result_11407_BigCodeBench_9 [0.29172 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_11407_BigCodeBench_9: 
+--------------------------------------------------------------------------------
+  71:     (df, ax) = task_func(list_of_pairs)
+  72:     print(df)
+  73: 
+  74: 
+- 75: if __name__ == '__main__':
++ 75: if not (__name__ == '__main__'):
+  76:     main()
+--------------------------------------------------------------------------------
+     Category  Value
+0      Fruits      5
+1  Vegetables      9
+[0.23692 s] survived
+   - [#   2] ROR result_11407_BigCodeBench_9: 
+--------------------------------------------------------------------------------
+  71:     (df, ax) = task_func(list_of_pairs)
+  72:     print(df)
+  73: 
+  74: 
+- 75: if __name__ == '__main__':
++ 75: if __name__ != '__main__':
+  76:     main()
+--------------------------------------------------------------------------------
+     Category  Value
+0      Fruits      5
+1  Vegetables      9
+[0.22345 s] survived
+[*] Mutation score [1.61876 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

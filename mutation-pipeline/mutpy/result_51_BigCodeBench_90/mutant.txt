@@ -1,0 +1,409 @@
+[*] Start mutation process:
+   - targets: mutpy/result_51_BigCodeBench_90/result_51_BigCodeBench_90.py
+   - tests: mutpy/result_51_BigCodeBench_90/test_result_51_BigCodeBench_90.py
+[[np.int64(7), np.int64(8)], [np.int64(14), np.int64(25)]]
+[*] 6 tests passed:
+   - test_result_51_BigCodeBench_90 [0.00127 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+   9:     
+  10:     (lat1, lon1, lat2, lon2) = map(math.radians, [lat1, lon1, lat2, lon2])
+  11:     
+  12:     
+- 13:     dlat = lat2 - lat1
++ 13:     dlat = lat2 + lat1
+  14:     dlon = lon2 - lon1
+  15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+--------------------------------------------------------------------------------
+[[np.int64(1), np.int64(22)], [np.int64(7), np.int64(8)]]
+[0.00910 s] killed by test_correct_neighbors (test_result_51_BigCodeBench_90.TestCases)
+   - [#   2] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  10:     (lat1, lon1, lat2, lon2) = map(math.radians, [lat1, lon1, lat2, lon2])
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+- 14:     dlon = lon2 - lon1
++ 14:     dlon = lon2 + lon1
+  15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+--------------------------------------------------------------------------------
+[[np.int64(7), np.int64(8)], [np.int64(1), np.int64(22)]]
+[0.00832 s] killed by test_correct_neighbors (test_result_51_BigCodeBench_90.TestCases)
+   - [#   3] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat // 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[[np.int64(14), np.int64(25)], [np.int64(7), np.int64(8)]]
+[5.00594 s] timeout
+   - [#   4] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat * 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[[np.int64(7), np.int64(8)], [np.int64(14), np.int64(25)]]
+[0.00897 s] survived
+   - [#   5] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat / 2) * 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   6] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat / 2) ** 2) - ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   7] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) / math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[[np.int64(7), np.int64(8)], [np.int64(14), np.int64(25)]]
+[0.01040 s] survived
+   - [#   8] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) // math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[[np.int64(7), np.int64(8)], [np.int64(1), np.int64(22)]]
+[5.00648 s] timeout
+   - [#   9] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) ** math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[[np.int64(7), np.int64(8)], [np.int64(14), np.int64(25)]]
+[0.00685 s] survived
+   - [#  10] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) / (math.sin(dlon / 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#  11] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) // (math.sin(dlon / 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#  12] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) ** (math.sin(dlon / 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#  13] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon // 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[[np.int64(14), np.int64(25)], [np.int64(1), np.int64(22)]]
+[5.00652 s] timeout
+   - [#  14] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon * 2) ** 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[[np.int64(7), np.int64(8)], [np.int64(1), np.int64(22)]]
+[5.00715 s] timeout
+   - [#  15] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+- 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
++ 15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) * 2))
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#  16] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+  15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
+- 16:     c = 2 * math.asin(math.sqrt(a))
++ 16:     c = 2 / math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+  20:     return c * r
+--------------------------------------------------------------------------------
+[[np.int64(1), np.int64(22)], [np.int64(14), np.int64(25)]]
+[0.00632 s] killed by test_correct_neighbors (test_result_51_BigCodeBench_90.TestCases)
+   - [#  17] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+  15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
+- 16:     c = 2 * math.asin(math.sqrt(a))
++ 16:     c = 2 // math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+  20:     return c * r
+--------------------------------------------------------------------------------
+[[np.int64(1), np.int64(22)], [np.int64(14), np.int64(25)]]
+[0.00493 s] killed by test_correct_neighbors (test_result_51_BigCodeBench_90.TestCases)
+   - [#  18] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     dlat = lat2 - lat1
+  14:     dlon = lon2 - lon1
+  15:     a = (math.sin(dlat / 2) ** 2) + ((math.cos(lat1) * math.cos(lat2)) * (math.sin(dlon / 2) ** 2))
+- 16:     c = 2 * math.asin(math.sqrt(a))
++ 16:     c = 2 ** math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+  20:     return c * r
+--------------------------------------------------------------------------------
+[[np.int64(7), np.int64(8)], [np.int64(14), np.int64(25)]]
+[0.00811 s] survived
+   - [#  19] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+- 20:     return c * r
++ 20:     return c / r
+  21: 
+  22: def task_func(data, target, k):
+  23:     """
+  24:     Calculate the 'k' nearest neighbors by geographic coordinates using a dataset 
+--------------------------------------------------------------------------------
+[[np.int64(7), np.int64(8)], [np.int64(14), np.int64(25)]]
+[0.00760 s] survived
+   - [#  20] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+- 20:     return c * r
++ 20:     return c // r
+  21: 
+  22: def task_func(data, target, k):
+  23:     """
+  24:     Calculate the 'k' nearest neighbors by geographic coordinates using a dataset 
+--------------------------------------------------------------------------------
+[[np.int64(14), np.int64(25)], [np.int64(1), np.int64(22)]]
+[0.00727 s] killed by test_correct_neighbors (test_result_51_BigCodeBench_90.TestCases)
+   - [#  21] AOR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  16:     c = 2 * math.asin(math.sqrt(a))
+  17:     
+  18:     
+  19:     r = 6371
+- 20:     return c * r
++ 20:     return c ** r
+  21: 
+  22: def task_func(data, target, k):
+  23:     """
+  24:     Calculate the 'k' nearest neighbors by geographic coordinates using a dataset 
+--------------------------------------------------------------------------------
+[[np.int64(14), np.int64(25)], [np.int64(1), np.int64(22)]]
+[0.00682 s] killed by test_correct_neighbors (test_result_51_BigCodeBench_90.TestCases)
+   - [#  22] COD result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  24:     Calculate the 'k' nearest neighbors by geographic coordinates using a dataset 
+  25:     and a target data point. The function returns a list of the 'k' nearest neighbors, 
+  26:     sorted in ascending order of their distances from the target.
+  27:     """
+- 28:     if (not (isinstance(k, int)) or k < 0):
++ 28:     if (isinstance(k, int) or k < 0):
+  29:         raise ValueError('k must be a non-negative integer.')
+  30:     
+  31:     
+  32:     (target_lat, target_lon) = target
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#  23] COI result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  24:     Calculate the 'k' nearest neighbors by geographic coordinates using a dataset 
+  25:     and a target data point. The function returns a list of the 'k' nearest neighbors, 
+  26:     sorted in ascending order of their distances from the target.
+  27:     """
+- 28:     if (not (isinstance(k, int)) or k < 0):
++ 28:     if not ((not (isinstance(k, int)) or k < 0)):
+  29:         raise ValueError('k must be a non-negative integer.')
+  30:     
+  31:     
+  32:     (target_lat, target_lon) = target
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#  24] LCR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  24:     Calculate the 'k' nearest neighbors by geographic coordinates using a dataset 
+  25:     and a target data point. The function returns a list of the 'k' nearest neighbors, 
+  26:     sorted in ascending order of their distances from the target.
+  27:     """
+- 28:     if (not (isinstance(k, int)) or k < 0):
++ 28:     if (not (isinstance(k, int)) and k < 0):
+  29:         raise ValueError('k must be a non-negative integer.')
+  30:     
+  31:     
+  32:     (target_lat, target_lon) = target
+--------------------------------------------------------------------------------
+[[np.int64(7), np.int64(8)], [np.int64(14), np.int64(25)]]
+[0.00598 s] killed by test_invalid_k_value_negative (test_result_51_BigCodeBench_90.TestCases)
+   - [#  25] ROR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  24:     Calculate the 'k' nearest neighbors by geographic coordinates using a dataset 
+  25:     and a target data point. The function returns a list of the 'k' nearest neighbors, 
+  26:     sorted in ascending order of their distances from the target.
+  27:     """
+- 28:     if (not (isinstance(k, int)) or k < 0):
++ 28:     if (not (isinstance(k, int)) or k > 0):
+  29:         raise ValueError('k must be a non-negative integer.')
+  30:     
+  31:     
+  32:     (target_lat, target_lon) = target
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#  26] ROR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  24:     Calculate the 'k' nearest neighbors by geographic coordinates using a dataset 
+  25:     and a target data point. The function returns a list of the 'k' nearest neighbors, 
+  26:     sorted in ascending order of their distances from the target.
+  27:     """
+- 28:     if (not (isinstance(k, int)) or k < 0):
++ 28:     if (not (isinstance(k, int)) or k <= 0):
+  29:         raise ValueError('k must be a non-negative integer.')
+  30:     
+  31:     
+  32:     (target_lat, target_lon) = target
+--------------------------------------------------------------------------------
+[[np.int64(7), np.int64(8)], [np.int64(14), np.int64(25)]]
+[0.00717 s] killed by test_zero_k_value (test_result_51_BigCodeBench_90.TestCases)
+   - [#  27] SIR result_51_BigCodeBench_90: 
+--------------------------------------------------------------------------------
+  39:         distances.append((distance, [lat, lon]))
+  40:     
+  41:     
+  42:     distances.sort(key=lambda x: (x[0]))
+- 43:     nearest_neighbors = [location for (_, location) in distances[:k]]
++ 43:     nearest_neighbors = [location for (_, location) in distances[:]]
+  44:     
+  45:     return nearest_neighbors
+  46: 
+  47: 
+--------------------------------------------------------------------------------
+[[np.int64(7), np.int64(8)], [np.int64(14), np.int64(25)], [np.int64(1), np.int64(22)]]
+[0.00724 s] killed by test_correct_neighbors (test_result_51_BigCodeBench_90.TestCases)
+[*] Mutation score [20.85512 s]: 72.2%
+   - all: 27
+   - killed: 9 (33.3%)
+   - survived: 5 (18.5%)
+   - incompetent: 9 (33.3%)
+   - timeout: 4 (14.8%)

@@ -1,0 +1,54 @@
+[*] Start mutation process:
+   - targets: mutpy/result_65_BigCodeBench_118/result_65_BigCodeBench_118.py
+   - tests: mutpy/result_65_BigCodeBench_118/test_result_65_BigCodeBench_118.py
+[*] 5 tests passed:
+   - test_result_65_BigCodeBench_118 [0.00144 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_65_BigCodeBench_118: 
+--------------------------------------------------------------------------------
+   3: 
+   4: 
+   5: def task_func(directory, backup_directory):
+   6:     
+-  7:     if not (os.path.exists(backup_directory)):
++  7:     if os.path.exists(backup_directory):
+   8:         os.makedirs(backup_directory)
+   9:     
+  10:     
+  11:     copied_files = []
+--------------------------------------------------------------------------------
+[0.00382 s] killed by test_backup_directory_creation (test_result_65_BigCodeBench_118.TestCases)
+   - [#   2] COI result_65_BigCodeBench_118: 
+--------------------------------------------------------------------------------
+   3: 
+   4: 
+   5: def task_func(directory, backup_directory):
+   6:     
+-  7:     if not (os.path.exists(backup_directory)):
++  7:     if not ((not (os.path.exists(backup_directory)))):
+   8:         os.makedirs(backup_directory)
+   9:     
+  10:     
+  11:     copied_files = []
+--------------------------------------------------------------------------------
+[0.00464 s] killed by test_backup_directory_creation (test_result_65_BigCodeBench_118.TestCases)
+   - [#   3] COI result_65_BigCodeBench_118: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     
+  14:     for filename in os.listdir(directory):
+  15:         
+- 16:         if filename.endswith('.json'):
++ 16:         if not (filename.endswith('.json')):
+  17:             
+  18:             source_file = os.path.join(directory, filename)
+  19:             destination_file = os.path.join(backup_directory, filename)
+  20:             
+--------------------------------------------------------------------------------
+[0.00763 s] killed by test_file_copying (test_result_65_BigCodeBench_118.TestCases)
+[*] Mutation score [0.07164 s]: 100.0%
+   - all: 3
+   - killed: 3 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

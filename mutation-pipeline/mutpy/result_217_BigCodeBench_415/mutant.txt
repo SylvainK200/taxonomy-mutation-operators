@@ -1,0 +1,104 @@
+[*] Start mutation process:
+   - targets: mutpy/result_217_BigCodeBench_415/result_217_BigCodeBench_415.py
+   - tests: mutpy/result_217_BigCodeBench_415/test_result_217_BigCodeBench_415.py
+[*] 5 tests passed:
+   - test_result_217_BigCodeBench_415 [0.00305 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_217_BigCodeBench_415: 
+--------------------------------------------------------------------------------
+  14:     Raises:
+  15:     KeyError: If the column "UnicodeString" does not exist in the DataFrame.
+  16:     TypeError: If the input is not a Pandas DataFrame.
+  17:     '''
+- 18:     if not (isinstance(dataframe, pd.DataFrame)):
++ 18:     if isinstance(dataframe, pd.DataFrame):
+  19:         raise TypeError('The input must be a Pandas DataFrame.')
+  20:     
+  21:     if 'UnicodeString' not in dataframe.columns:
+  22:         raise KeyError("The DataFrame must contain a column named 'UnicodeString'.")
+--------------------------------------------------------------------------------
+[5.00880 s] timeout
+   - [#   2] COD result_217_BigCodeBench_415: 
+--------------------------------------------------------------------------------
+  17:     '''
+  18:     if not (isinstance(dataframe, pd.DataFrame)):
+  19:         raise TypeError('The input must be a Pandas DataFrame.')
+  20:     
+- 21:     if 'UnicodeString' not in dataframe.columns:
++ 21:     if 'UnicodeString' in dataframe.columns:
+  22:         raise KeyError("The DataFrame must contain a column named 'UnicodeString'.")
+  23:     
+  24:     
+  25:     dataframe['UnicodeString'] = dataframe['UnicodeString'].apply((lambda x: (codecs.decode(x, 'unicode_escape'))))
+--------------------------------------------------------------------------------
+[0.00767 s] killed by test_empty_dataframe (test_result_217_BigCodeBench_415.TestCases)
+   - [#   3] COI result_217_BigCodeBench_415: 
+--------------------------------------------------------------------------------
+  14:     Raises:
+  15:     KeyError: If the column "UnicodeString" does not exist in the DataFrame.
+  16:     TypeError: If the input is not a Pandas DataFrame.
+  17:     '''
+- 18:     if not (isinstance(dataframe, pd.DataFrame)):
++ 18:     if not ((not (isinstance(dataframe, pd.DataFrame)))):
+  19:         raise TypeError('The input must be a Pandas DataFrame.')
+  20:     
+  21:     if 'UnicodeString' not in dataframe.columns:
+  22:         raise KeyError("The DataFrame must contain a column named 'UnicodeString'.")
+--------------------------------------------------------------------------------
+[5.00698 s] timeout
+   - [#   4] COI result_217_BigCodeBench_415: 
+--------------------------------------------------------------------------------
+  17:     '''
+  18:     if not (isinstance(dataframe, pd.DataFrame)):
+  19:         raise TypeError('The input must be a Pandas DataFrame.')
+  20:     
+- 21:     if 'UnicodeString' not in dataframe.columns:
++ 21:     if not ('UnicodeString' not in dataframe.columns):
+  22:         raise KeyError("The DataFrame must contain a column named 'UnicodeString'.")
+  23:     
+  24:     
+  25:     dataframe['UnicodeString'] = dataframe['UnicodeString'].apply((lambda x: (codecs.decode(x, 'unicode_escape'))))
+--------------------------------------------------------------------------------
+[0.00894 s] killed by test_empty_dataframe (test_result_217_BigCodeBench_415.TestCases)
+   - [#   5] COI result_217_BigCodeBench_415: 
+--------------------------------------------------------------------------------
+  26:     
+  27:     return dataframe
+  28: 
+  29: 
+- 30: if __name__ == '__main__':
++ 30: if not (__name__ == '__main__'):
+  31:     df = pd.DataFrame({\
+  32:         'Name': ['John', 'Anna', 'Peter'], \
+  33:         'Age': [27, 23, 29], \
+  34:         'Salary': [50000, 60000, 70000], \
+--------------------------------------------------------------------------------
+    Name  Age  Salary UnicodeString
+0   John   27   50000          John
+1   Anna   23   60000          Anna
+2  Peter   29   70000         Peter
+[0.01028 s] survived
+   - [#   6] ROR result_217_BigCodeBench_415: 
+--------------------------------------------------------------------------------
+  26:     
+  27:     return dataframe
+  28: 
+  29: 
+- 30: if __name__ == '__main__':
++ 30: if __name__ != '__main__':
+  31:     df = pd.DataFrame({\
+  32:         'Name': ['John', 'Anna', 'Peter'], \
+  33:         'Age': [27, 23, 29], \
+  34:         'Salary': [50000, 60000, 70000], \
+--------------------------------------------------------------------------------
+    Name  Age  Salary UnicodeString
+0   John   27   50000          John
+1   Anna   23   60000          Anna
+2  Peter   29   70000         Peter
+[0.00721 s] survived
+[*] Mutation score [10.44689 s]: 66.7%
+   - all: 6
+   - killed: 2 (33.3%)
+   - survived: 2 (33.3%)
+   - incompetent: 0 (0.0%)
+   - timeout: 2 (33.3%)

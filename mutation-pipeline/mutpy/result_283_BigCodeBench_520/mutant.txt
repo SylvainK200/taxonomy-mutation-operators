@@ -1,0 +1,116 @@
+[*] Start mutation process:
+   - targets: mutpy/result_283_BigCodeBench_520/result_283_BigCodeBench_520.py
+   - tests: mutpy/result_283_BigCodeBench_520/test_result_283_BigCodeBench_520.py
+Figure(640x480)
+{'apple': 48, 'banana': 70, 'cherry': 54}
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[*] 11 tests passed:
+   - test_result_283_BigCodeBench_520 [0.05207 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_283_BigCodeBench_520: 
+--------------------------------------------------------------------------------
+  22:         fruits = list(total_sales.keys())
+  23:         quantities = list(total_sales.values())
+  24:         colors = ['red', 'yellow', 'green', 'blue', 'purple']
+  25:         
+- 26:         color_map = {fruit: colors[i % len(colors)] for (i, fruit) in enumerate(fruits)}
++ 26:         color_map = {fruit: colors[i * len(colors)] for (i, fruit) in enumerate(fruits)}
+  27:         bar_colors = [color_map[fruit] for fruit in fruits]
+  28:         
+  29:         (fig, ax) = plt.subplots()
+  30:         bars = ax.bar(fruits, quantities, color=bar_colors)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   2] ASR result_283_BigCodeBench_520: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     total_sales = collections.defaultdict(int)
+  13:     for entry in data:
+  14:         for (fruit, quantity) in entry.items():
+- 15:             total_sales[fruit] += quantity
++ 15:             total_sales[fruit] -= quantity
+  16:     
+  17:     
+  18:     total_sales = dict(total_sales)
+  19:     
+--------------------------------------------------------------------------------
+Figure(640x480)
+{'apple': -48, 'banana': -70, 'cherry': -54}
+Figure(640x480)
+[0.01848 s] killed by test_case_1 (test_result_283_BigCodeBench_520.TestCases)
+   - [#   3] COI result_283_BigCodeBench_520: 
+--------------------------------------------------------------------------------
+   4: def task_func(data):
+   5:     
+   6:     for entry in data:
+   7:         for (fruit, quantity) in entry.items():
+-  8:             if quantity < 0:
++  8:             if not (quantity < 0):
+   9:                 raise ValueError(f'Sales quantity for {fruit} cannot be negative.')
+  10:     
+  11:     
+  12:     total_sales = collections.defaultdict(int)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   4] COI result_283_BigCodeBench_520: 
+--------------------------------------------------------------------------------
+  17:     
+  18:     total_sales = dict(total_sales)
+  19:     
+  20:     
+- 21:     if total_sales:
++ 21:     if not total_sales:
+  22:         fruits = list(total_sales.keys())
+  23:         quantities = list(total_sales.values())
+  24:         colors = ['red', 'yellow', 'green', 'blue', 'purple']
+  25:         
+--------------------------------------------------------------------------------
+{}
+[0.00550 s] killed by test_case_1 (test_result_283_BigCodeBench_520.TestCases)
+   - [#   5] ROR result_283_BigCodeBench_520: 
+--------------------------------------------------------------------------------
+   4: def task_func(data):
+   5:     
+   6:     for entry in data:
+   7:         for (fruit, quantity) in entry.items():
+-  8:             if quantity < 0:
++  8:             if quantity > 0:
+   9:                 raise ValueError(f'Sales quantity for {fruit} cannot be negative.')
+  10:     
+  11:     
+  12:     total_sales = collections.defaultdict(int)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   6] ROR result_283_BigCodeBench_520: 
+--------------------------------------------------------------------------------
+   4: def task_func(data):
+   5:     
+   6:     for entry in data:
+   7:         for (fruit, quantity) in entry.items():
+-  8:             if quantity < 0:
++  8:             if quantity <= 0:
+   9:                 raise ValueError(f'Sales quantity for {fruit} cannot be negative.')
+  10:     
+  11:     
+  12:     total_sales = collections.defaultdict(int)
+--------------------------------------------------------------------------------
+Figure(640x480)
+{'apple': 48, 'banana': 70, 'cherry': 54}
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.04753 s] killed by test_case_4 (test_result_283_BigCodeBench_520.TestCases)
+[*] Mutation score [0.81111 s]: 100.0%
+   - all: 6
+   - killed: 3 (50.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 3 (50.0%)
+   - timeout: 0 (0.0%)

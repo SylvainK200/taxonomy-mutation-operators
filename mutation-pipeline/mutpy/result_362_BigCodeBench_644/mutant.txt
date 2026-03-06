@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_362_BigCodeBench_644/result_362_BigCodeBench_644.py
+   - tests: mutpy/result_362_BigCodeBench_644/test_result_362_BigCodeBench_644.py
+[*] Tests failed:
+   - fail in test_case_5 (test_result_362_BigCodeBench_644.TestCases) - NameError: name 'hashlib' is not defined

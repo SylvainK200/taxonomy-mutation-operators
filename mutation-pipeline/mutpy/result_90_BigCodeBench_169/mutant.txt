@@ -1,0 +1,9 @@
+[*] Start mutation process:
+   - targets: mutpy/result_90_BigCodeBench_169/result_90_BigCodeBench_169.py
+   - tests: mutpy/result_90_BigCodeBench_169/test_result_90_BigCodeBench_169.py
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+Figure(1000x500)
+[*] Tests failed:
+   - fail in test_filtered_image_difference (test_result_90_BigCodeBench_169.TestCases) - NameError: name 'gaussian_filter' is not defined

@@ -1,0 +1,17 @@
+[*] Start mutation process:
+   - targets: mutpy/result_83_BigCodeBench_153/result_83_BigCodeBench_153.py
+   - tests: mutpy/result_83_BigCodeBench_153/test_result_83_BigCodeBench_153.py
+Category  Encoded
+       A        0
+       B        1
+       C        2
+       A        0
+       D        3
+       E        4
+       B        1
+       C        2
+[*] 5 tests passed:
+   - test_result_83_BigCodeBench_153 [0.00240 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.62303 s]: 0.0%
+   - all: 0

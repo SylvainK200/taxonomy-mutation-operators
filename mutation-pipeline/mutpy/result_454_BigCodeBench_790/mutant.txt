@@ -1,0 +1,114 @@
+[*] Start mutation process:
+   - targets: mutpy/result_454_BigCodeBench_790/result_454_BigCodeBench_790.py
+   - tests: mutpy/result_454_BigCodeBench_790/test_result_454_BigCodeBench_790.py
+[*] 9 tests passed:
+   - test_result_454_BigCodeBench_790 [0.03620 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_454_BigCodeBench_790: 
+--------------------------------------------------------------------------------
+  11:     scaler = StandardScaler()
+  12:     standardized_cols = scaler.fit_transform(df[[col1, col2]])
+  13:     
+  14:     
+- 15:     differences = abs(standardized_cols[(:, 0)] - standardized_cols[(:, 1)])
++ 15:     differences = abs(standardized_cols[(:, 0)] + standardized_cols[(:, 1)])
+  16:     
+  17:     
+  18:     largest_indices = heapq.nlargest(N, range(len(differences)), key=lambda i: (differences[i]))
+  19:     
+--------------------------------------------------------------------------------
+[0.03435 s] survived
+   - [#   2] COD result_454_BigCodeBench_790: 
+--------------------------------------------------------------------------------
+   3: from sklearn.preprocessing import StandardScaler
+   4: 
+   5: def task_func(df, col1, col2, N=10):
+   6:     
+-  7:     if (col1 not in df.columns or col2 not in df.columns):
++  7:     if (col1 in df.columns or col2 not in df.columns):
+   8:         raise ValueError(f'Columns {col1} and/or {col2} are not in the DataFrame')
+   9:     
+  10:     
+  11:     scaler = StandardScaler()
+--------------------------------------------------------------------------------
+[0.00925 s] killed by test_deterministic_case_1 (test_result_454_BigCodeBench_790.CorrectedDeterministicTestCases)
+   - [#   3] COD result_454_BigCodeBench_790: 
+--------------------------------------------------------------------------------
+   3: from sklearn.preprocessing import StandardScaler
+   4: 
+   5: def task_func(df, col1, col2, N=10):
+   6:     
+-  7:     if (col1 not in df.columns or col2 not in df.columns):
++  7:     if (col1 not in df.columns or col2 in df.columns):
+   8:         raise ValueError(f'Columns {col1} and/or {col2} are not in the DataFrame')
+   9:     
+  10:     
+  11:     scaler = StandardScaler()
+--------------------------------------------------------------------------------
+[0.01014 s] killed by test_deterministic_case_1 (test_result_454_BigCodeBench_790.CorrectedDeterministicTestCases)
+   - [#   4] COI result_454_BigCodeBench_790: 
+--------------------------------------------------------------------------------
+   3: from sklearn.preprocessing import StandardScaler
+   4: 
+   5: def task_func(df, col1, col2, N=10):
+   6:     
+-  7:     if (col1 not in df.columns or col2 not in df.columns):
++  7:     if not ((col1 not in df.columns or col2 not in df.columns)):
+   8:         raise ValueError(f'Columns {col1} and/or {col2} are not in the DataFrame')
+   9:     
+  10:     
+  11:     scaler = StandardScaler()
+--------------------------------------------------------------------------------
+[0.00637 s] killed by test_deterministic_case_1 (test_result_454_BigCodeBench_790.CorrectedDeterministicTestCases)
+   - [#   5] COI result_454_BigCodeBench_790: 
+--------------------------------------------------------------------------------
+  19:     
+  20:     return largest_indices
+  21: 
+  22: 
+- 23: if __name__ == '__main__':
++ 23: if not (__name__ == '__main__'):
+  24:     df1 = pd.DataFrame({\
+  25:         'col1': [99, 86, 90, 70, 86, 95, 56, 98, 80, 81, 1, 2], \
+  26:         'col2': [21, 11, 21, 1, 26, 40, 4, 50, 34, 37, 3, 4]})
+  27:     
+--------------------------------------------------------------------------------
+[3, 1, 11, 10, 7, 0]
+[2, 3, 0, 1]
+[0.02883 s] survived
+   - [#   6] LCR result_454_BigCodeBench_790: 
+--------------------------------------------------------------------------------
+   3: from sklearn.preprocessing import StandardScaler
+   4: 
+   5: def task_func(df, col1, col2, N=10):
+   6:     
+-  7:     if (col1 not in df.columns or col2 not in df.columns):
++  7:     if (col1 not in df.columns and col2 not in df.columns):
+   8:         raise ValueError(f'Columns {col1} and/or {col2} are not in the DataFrame')
+   9:     
+  10:     
+  11:     scaler = StandardScaler()
+--------------------------------------------------------------------------------
+[0.02984 s] survived
+   - [#   7] ROR result_454_BigCodeBench_790: 
+--------------------------------------------------------------------------------
+  19:     
+  20:     return largest_indices
+  21: 
+  22: 
+- 23: if __name__ == '__main__':
++ 23: if __name__ != '__main__':
+  24:     df1 = pd.DataFrame({\
+  25:         'col1': [99, 86, 90, 70, 86, 95, 56, 98, 80, 81, 1, 2], \
+  26:         'col2': [21, 11, 21, 1, 26, 40, 4, 50, 34, 37, 3, 4]})
+  27:     
+--------------------------------------------------------------------------------
+[3, 1, 11, 10, 7, 0]
+[2, 3, 0, 1]
+[0.02904 s] survived
+[*] Mutation score [1.04135 s]: 42.9%
+   - all: 7
+   - killed: 3 (42.9%)
+   - survived: 4 (57.1%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

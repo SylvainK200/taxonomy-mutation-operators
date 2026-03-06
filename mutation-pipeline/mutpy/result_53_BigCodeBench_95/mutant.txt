@@ -1,0 +1,190 @@
+[*] Start mutation process:
+   - targets: mutpy/result_53_BigCodeBench_95/result_53_BigCodeBench_95.py
+   - tests: mutpy/result_53_BigCodeBench_95/test_result_53_BigCodeBench_95.py
+     Month                Category       Sales
+0  January             Electronics  427.111331
+1  January                Clothing  479.275029
+2  January          Home & Kitchen  214.139538
+3  January                   Books  152.676699
+4  January  Beauty & Personal Care  379.086939
+[*] 6 tests passed:
+   - test_result_53_BigCodeBench_95 [0.00291 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_53_BigCodeBench_95: 
+--------------------------------------------------------------------------------
+  21:     
+  22:     data = []
+  23:     for month in months:
+  24:         for category in categories:
+- 25:             sales = randint(100, 500) + uniform(0, 1)
++ 25:             sales = randint(100, 500) - uniform(0, 1)
+  26:             data.append({'Month': month, 'Category': category, 'Sales': sales})
+  27:     
+  28:     
+  29:     df = pd.DataFrame(data)
+--------------------------------------------------------------------------------
+     Month                Category       Sales
+0  January             Electronics  426.888669
+1  January                Clothing  478.724971
+2  January          Home & Kitchen  213.860462
+3  January                   Books  151.323301
+4  January  Beauty & Personal Care  378.913061
+[0.09419 s] killed by test_values (test_result_53_BigCodeBench_95.TestCases)
+   - [#   2] COD result_53_BigCodeBench_95: 
+--------------------------------------------------------------------------------
+   9:         months = ['January', 'February', 'March', 'April', 'May', 'June', \
+  10:             'July', 'August', 'September', 'October', 'November', 'December']
+  11:     
+  12:     
+- 13:     if (not (isinstance(categories, list)) or not categories):
++ 13:     if (isinstance(categories, list) or not categories):
+  14:         raise ValueError('Categories must be a non-empty list.')
+  15:     if (not (isinstance(months, list)) or not months):
+  16:         raise ValueError('Months must be a non-empty list.')
+  17:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   3] COD result_53_BigCodeBench_95: 
+--------------------------------------------------------------------------------
+   9:         months = ['January', 'February', 'March', 'April', 'May', 'June', \
+  10:             'July', 'August', 'September', 'October', 'November', 'December']
+  11:     
+  12:     
+- 13:     if (not (isinstance(categories, list)) or not categories):
++ 13:     if (not (isinstance(categories, list)) or categories):
+  14:         raise ValueError('Categories must be a non-empty list.')
+  15:     if (not (isinstance(months, list)) or not months):
+  16:         raise ValueError('Months must be a non-empty list.')
+  17:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   4] COD result_53_BigCodeBench_95: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     if (not (isinstance(categories, list)) or not categories):
+  14:         raise ValueError('Categories must be a non-empty list.')
+- 15:     if (not (isinstance(months, list)) or not months):
++ 15:     if (isinstance(months, list) or not months):
+  16:         raise ValueError('Months must be a non-empty list.')
+  17:     
+  18:     
+  19:     seed(random_seed)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   5] COD result_53_BigCodeBench_95: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     if (not (isinstance(categories, list)) or not categories):
+  14:         raise ValueError('Categories must be a non-empty list.')
+- 15:     if (not (isinstance(months, list)) or not months):
++ 15:     if (not (isinstance(months, list)) or months):
+  16:         raise ValueError('Months must be a non-empty list.')
+  17:     
+  18:     
+  19:     seed(random_seed)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   6] COI result_53_BigCodeBench_95: 
+--------------------------------------------------------------------------------
+   2: from random import randint, uniform, seed
+   3: 
+   4: def task_func(categories=None, months=None, random_seed=42):
+   5:     
+-  6:     if categories is None:
++  6:     if not (categories is None):
+   7:         categories = ['Electronics', 'Clothing', 'Home & Kitchen', 'Books', 'Beauty & Personal Care']
+   8:     if months is None:
+   9:         months = ['January', 'February', 'March', 'April', 'May', 'June', \
+  10:             'July', 'August', 'September', 'October', 'November', 'December']
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   7] COI result_53_BigCodeBench_95: 
+--------------------------------------------------------------------------------
+   4: def task_func(categories=None, months=None, random_seed=42):
+   5:     
+   6:     if categories is None:
+   7:         categories = ['Electronics', 'Clothing', 'Home & Kitchen', 'Books', 'Beauty & Personal Care']
+-  8:     if months is None:
++  8:     if not (months is None):
+   9:         months = ['January', 'February', 'March', 'April', 'May', 'June', \
+  10:             'July', 'August', 'September', 'October', 'November', 'December']
+  11:     
+  12:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   8] COI result_53_BigCodeBench_95: 
+--------------------------------------------------------------------------------
+   9:         months = ['January', 'February', 'March', 'April', 'May', 'June', \
+  10:             'July', 'August', 'September', 'October', 'November', 'December']
+  11:     
+  12:     
+- 13:     if (not (isinstance(categories, list)) or not categories):
++ 13:     if not ((not (isinstance(categories, list)) or not categories)):
+  14:         raise ValueError('Categories must be a non-empty list.')
+  15:     if (not (isinstance(months, list)) or not months):
+  16:         raise ValueError('Months must be a non-empty list.')
+  17:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   9] COI result_53_BigCodeBench_95: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     if (not (isinstance(categories, list)) or not categories):
+  14:         raise ValueError('Categories must be a non-empty list.')
+- 15:     if (not (isinstance(months, list)) or not months):
++ 15:     if not ((not (isinstance(months, list)) or not months)):
+  16:         raise ValueError('Months must be a non-empty list.')
+  17:     
+  18:     
+  19:     seed(random_seed)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#  10] LCR result_53_BigCodeBench_95: 
+--------------------------------------------------------------------------------
+   9:         months = ['January', 'February', 'March', 'April', 'May', 'June', \
+  10:             'July', 'August', 'September', 'October', 'November', 'December']
+  11:     
+  12:     
+- 13:     if (not (isinstance(categories, list)) or not categories):
++ 13:     if (not (isinstance(categories, list)) and not categories):
+  14:         raise ValueError('Categories must be a non-empty list.')
+  15:     if (not (isinstance(months, list)) or not months):
+  16:         raise ValueError('Months must be a non-empty list.')
+  17:     
+--------------------------------------------------------------------------------
+     Month                Category       Sales
+0  January             Electronics  427.111331
+1  January                Clothing  479.275029
+2  January          Home & Kitchen  214.139538
+3  January                   Books  152.676699
+4  January  Beauty & Personal Care  379.086939
+[0.00674 s] killed by test_invalid_categories (test_result_53_BigCodeBench_95.TestCases)
+   - [#  11] LCR result_53_BigCodeBench_95: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     
+  13:     if (not (isinstance(categories, list)) or not categories):
+  14:         raise ValueError('Categories must be a non-empty list.')
+- 15:     if (not (isinstance(months, list)) or not months):
++ 15:     if (not (isinstance(months, list)) and not months):
+  16:         raise ValueError('Months must be a non-empty list.')
+  17:     
+  18:     
+  19:     seed(random_seed)
+--------------------------------------------------------------------------------
+     Month                Category       Sales
+0  January             Electronics  427.111331
+1  January                Clothing  479.275029
+2  January          Home & Kitchen  214.139538
+3  January                   Books  152.676699
+4  January  Beauty & Personal Care  379.086939
+[5.00692 s] timeout
+[*] Mutation score [5.50731 s]: 100.0%
+   - all: 11
+   - killed: 2 (18.2%)
+   - survived: 0 (0.0%)
+   - incompetent: 8 (72.7%)
+   - timeout: 1 (9.1%)

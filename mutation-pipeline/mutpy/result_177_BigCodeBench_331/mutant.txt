@@ -1,0 +1,10 @@
+[*] Start mutation process:
+   - targets: mutpy/result_177_BigCodeBench_331/result_177_BigCodeBench_331.py
+   - tests: mutpy/result_177_BigCodeBench_331/test_result_177_BigCodeBench_331.py
+([100, 100, 100, 100, 100], [4, 100, 100, 100, 100, 100])
+([], [15])
+[*] 6 tests passed:
+   - test_result_177_BigCodeBench_331 [0.00189 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.04533 s]: 0.0%
+   - all: 0

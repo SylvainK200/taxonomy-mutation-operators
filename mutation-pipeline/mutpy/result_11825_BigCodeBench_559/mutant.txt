@@ -1,0 +1,43 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11825_BigCodeBench_559/result_11825_BigCodeBench_559.py
+   - tests: mutpy/result_11825_BigCodeBench_559/test_result_11825_BigCodeBench_559.py
+[*] 5 tests passed:
+   - test_result_11825_BigCodeBench_559 [0.26837 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_11825_BigCodeBench_559: 
+--------------------------------------------------------------------------------
+  52:     print(euclidean_distance)
+  53:     plt.show()
+  54: 
+  55: 
+- 56: if __name__ == '__main__':
++ 56: if not (__name__ == '__main__'):
+  57:     main()
+--------------------------------------------------------------------------------
+1.7320508075688772
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.08796 s] survived
+   - [#   2] ROR result_11825_BigCodeBench_559: 
+--------------------------------------------------------------------------------
+  52:     print(euclidean_distance)
+  53:     plt.show()
+  54: 
+  55: 
+- 56: if __name__ == '__main__':
++ 56: if __name__ != '__main__':
+  57:     main()
+--------------------------------------------------------------------------------
+1.7320508075688772
+Figure(640x480)
+[0.07818 s] survived
+[*] Mutation score [1.14186 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

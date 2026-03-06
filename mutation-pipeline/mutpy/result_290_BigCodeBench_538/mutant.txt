@@ -1,0 +1,110 @@
+[*] Start mutation process:
+   - targets: mutpy/result_290_BigCodeBench_538/result_290_BigCodeBench_538.py
+   - tests: mutpy/result_290_BigCodeBench_538/test_result_290_BigCodeBench_538.py
+[*] 9 tests passed:
+   - test_result_290_BigCodeBench_538 [0.29767 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_290_BigCodeBench_538: 
+--------------------------------------------------------------------------------
+  15:     numerical_columns = []
+  16:     for col in columns_info:
+  17:         col_name = col[1]
+  18:         col_type = col[2].upper()
+- 19:         if (col_name.lower() != 'id' and col_type in ('INTEGER', 'REAL', 'FLOAT', 'NUMERIC')):
++ 19:         if not ((col_name.lower() != 'id' and col_type in ('INTEGER', 'REAL', 'FLOAT', 'NUMERIC'))):
+  20:             numerical_columns.append(col_name)
+  21:     
+  22:     
+  23:     if len(numerical_columns) < 2:
+--------------------------------------------------------------------------------
+[0.03791 s] killed by test_case_1 (test_result_290_BigCodeBench_538.TestCases)
+   - [#   2] COI result_290_BigCodeBench_538: 
+--------------------------------------------------------------------------------
+  15:     numerical_columns = []
+  16:     for col in columns_info:
+  17:         col_name = col[1]
+  18:         col_type = col[2].upper()
+- 19:         if (col_name.lower() != 'id' and col_type in ('INTEGER', 'REAL', 'FLOAT', 'NUMERIC')):
++ 19:         if (col_name.lower() != 'id' and col_type not in ('INTEGER', 'REAL', 'FLOAT', 'NUMERIC')):
+  20:             numerical_columns.append(col_name)
+  21:     
+  22:     
+  23:     if len(numerical_columns) < 2:
+--------------------------------------------------------------------------------
+[0.01533 s] killed by test_case_1 (test_result_290_BigCodeBench_538.TestCases)
+   - [#   3] COI result_290_BigCodeBench_538: 
+--------------------------------------------------------------------------------
+  19:         if (col_name.lower() != 'id' and col_type in ('INTEGER', 'REAL', 'FLOAT', 'NUMERIC')):
+  20:             numerical_columns.append(col_name)
+  21:     
+  22:     
+- 23:     if len(numerical_columns) < 2:
++ 23:     if not (len(numerical_columns) < 2):
+  24:         raise ValueError('The table must have at least two numerical columns.')
+  25:     
+  26:     
+  27:     df = pd.read_sql_query(f'SELECT * FROM {table_name}', conn)
+--------------------------------------------------------------------------------
+[0.01748 s] killed by test_case_1 (test_result_290_BigCodeBench_538.TestCases)
+   - [#   4] LCR result_290_BigCodeBench_538: 
+--------------------------------------------------------------------------------
+  15:     numerical_columns = []
+  16:     for col in columns_info:
+  17:         col_name = col[1]
+  18:         col_type = col[2].upper()
+- 19:         if (col_name.lower() != 'id' and col_type in ('INTEGER', 'REAL', 'FLOAT', 'NUMERIC')):
++ 19:         if (col_name.lower() != 'id' or col_type in ('INTEGER', 'REAL', 'FLOAT', 'NUMERIC')):
+  20:             numerical_columns.append(col_name)
+  21:     
+  22:     
+  23:     if len(numerical_columns) < 2:
+--------------------------------------------------------------------------------
+[0.04287 s] killed by test_case_1 (test_result_290_BigCodeBench_538.TestCases)
+   - [#   5] ROR result_290_BigCodeBench_538: 
+--------------------------------------------------------------------------------
+  15:     numerical_columns = []
+  16:     for col in columns_info:
+  17:         col_name = col[1]
+  18:         col_type = col[2].upper()
+- 19:         if (col_name.lower() != 'id' and col_type in ('INTEGER', 'REAL', 'FLOAT', 'NUMERIC')):
++ 19:         if (col_name.lower() == 'id' and col_type in ('INTEGER', 'REAL', 'FLOAT', 'NUMERIC')):
+  20:             numerical_columns.append(col_name)
+  21:     
+  22:     
+  23:     if len(numerical_columns) < 2:
+--------------------------------------------------------------------------------
+[0.01762 s] killed by test_case_1 (test_result_290_BigCodeBench_538.TestCases)
+   - [#   6] ROR result_290_BigCodeBench_538: 
+--------------------------------------------------------------------------------
+  19:         if (col_name.lower() != 'id' and col_type in ('INTEGER', 'REAL', 'FLOAT', 'NUMERIC')):
+  20:             numerical_columns.append(col_name)
+  21:     
+  22:     
+- 23:     if len(numerical_columns) < 2:
++ 23:     if len(numerical_columns) > 2:
+  24:         raise ValueError('The table must have at least two numerical columns.')
+  25:     
+  26:     
+  27:     df = pd.read_sql_query(f'SELECT * FROM {table_name}', conn)
+--------------------------------------------------------------------------------
+[0.15943 s] survived
+   - [#   7] ROR result_290_BigCodeBench_538: 
+--------------------------------------------------------------------------------
+  19:         if (col_name.lower() != 'id' and col_type in ('INTEGER', 'REAL', 'FLOAT', 'NUMERIC')):
+  20:             numerical_columns.append(col_name)
+  21:     
+  22:     
+- 23:     if len(numerical_columns) < 2:
++ 23:     if len(numerical_columns) <= 2:
+  24:         raise ValueError('The table must have at least two numerical columns.')
+  25:     
+  26:     
+  27:     df = pd.read_sql_query(f'SELECT * FROM {table_name}', conn)
+--------------------------------------------------------------------------------
+[0.02337 s] killed by test_case_1 (test_result_290_BigCodeBench_538.TestCases)
+[*] Mutation score [1.22147 s]: 85.7%
+   - all: 7
+   - killed: 6 (85.7%)
+   - survived: 1 (14.3%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

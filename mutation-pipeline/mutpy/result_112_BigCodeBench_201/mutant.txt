@@ -1,0 +1,124 @@
+[*] Start mutation process:
+   - targets: mutpy/result_112_BigCodeBench_201/result_112_BigCodeBench_201.py
+   - tests: mutpy/result_112_BigCodeBench_201/test_result_112_BigCodeBench_201.py
+[*] 6 tests passed:
+   - test_result_112_BigCodeBench_201 [0.18457 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_112_BigCodeBench_201: 
+--------------------------------------------------------------------------------
+   4: import statistics
+   5: 
+   6: def task_func(df, column, value):
+   7:     
+-  8:     if column not in df.columns:
++  8:     if column in df.columns:
+   9:         raise ValueError(f'Column {column} does not exist in the DataFrame.')
+  10:     if not (isinstance(value, (int, float))):
+  11:         raise ValueError('The value must be a number.')
+  12:     
+--------------------------------------------------------------------------------
+[0.01204 s] killed by test_empty_dataframe (test_result_112_BigCodeBench_201.TestCases)
+   - [#   2] COD result_112_BigCodeBench_201: 
+--------------------------------------------------------------------------------
+   6: def task_func(df, column, value):
+   7:     
+   8:     if column not in df.columns:
+   9:         raise ValueError(f'Column {column} does not exist in the DataFrame.')
+- 10:     if not (isinstance(value, (int, float))):
++ 10:     if isinstance(value, (int, float)):
+  11:         raise ValueError('The value must be a number.')
+  12:     
+  13:     
+  14:     column_data = df[column]
+--------------------------------------------------------------------------------
+[5.00791 s] timeout
+   - [#   3] COI result_112_BigCodeBench_201: 
+--------------------------------------------------------------------------------
+   4: import statistics
+   5: 
+   6: def task_func(df, column, value):
+   7:     
+-  8:     if column not in df.columns:
++  8:     if not (column not in df.columns):
+   9:         raise ValueError(f'Column {column} does not exist in the DataFrame.')
+  10:     if not (isinstance(value, (int, float))):
+  11:         raise ValueError('The value must be a number.')
+  12:     
+--------------------------------------------------------------------------------
+[0.00914 s] killed by test_empty_dataframe (test_result_112_BigCodeBench_201.TestCases)
+   - [#   4] COI result_112_BigCodeBench_201: 
+--------------------------------------------------------------------------------
+   6: def task_func(df, column, value):
+   7:     
+   8:     if column not in df.columns:
+   9:         raise ValueError(f'Column {column} does not exist in the DataFrame.')
+- 10:     if not (isinstance(value, (int, float))):
++ 10:     if not ((not (isinstance(value, (int, float))))):
+  11:         raise ValueError('The value must be a number.')
+  12:     
+  13:     
+  14:     column_data = df[column]
+--------------------------------------------------------------------------------
+[5.00723 s] timeout
+   - [#   5] ROR result_112_BigCodeBench_201: 
+--------------------------------------------------------------------------------
+  16:     
+  17:     avg = statistics.mean(column_data)
+  18:     
+  19:     
+- 20:     greater_than_avg = column_data[column_data > avg].to_numpy()
++ 20:     greater_than_avg = column_data[column_data < avg].to_numpy()
+  21:     
+  22:     
+  23:     num_greater_value = len(column_data[column_data > value])
+  24:     
+--------------------------------------------------------------------------------
+[0.02571 s] killed by test_norma_value (test_result_112_BigCodeBench_201.TestCases)
+   - [#   6] ROR result_112_BigCodeBench_201: 
+--------------------------------------------------------------------------------
+  16:     
+  17:     avg = statistics.mean(column_data)
+  18:     
+  19:     
+- 20:     greater_than_avg = column_data[column_data > avg].to_numpy()
++ 20:     greater_than_avg = column_data[column_data >= avg].to_numpy()
+  21:     
+  22:     
+  23:     num_greater_value = len(column_data[column_data > value])
+  24:     
+--------------------------------------------------------------------------------
+[0.02243 s] killed by test_no_values_greater_than_average (test_result_112_BigCodeBench_201.TestCases)
+   - [#   7] ROR result_112_BigCodeBench_201: 
+--------------------------------------------------------------------------------
+  19:     
+  20:     greater_than_avg = column_data[column_data > avg].to_numpy()
+  21:     
+  22:     
+- 23:     num_greater_value = len(column_data[column_data > value])
++ 23:     num_greater_value = len(column_data[column_data < value])
+  24:     
+  25:     
+  26:     (fig, ax) = plt.subplots()
+  27:     ax.hist(column_data, bins='auto', alpha=0.7, rwidth=0.85)
+--------------------------------------------------------------------------------
+[0.02191 s] killed by test_no_values_greater_than_average (test_result_112_BigCodeBench_201.TestCases)
+   - [#   8] ROR result_112_BigCodeBench_201: 
+--------------------------------------------------------------------------------
+  19:     
+  20:     greater_than_avg = column_data[column_data > avg].to_numpy()
+  21:     
+  22:     
+- 23:     num_greater_value = len(column_data[column_data > value])
++ 23:     num_greater_value = len(column_data[column_data >= value])
+  24:     
+  25:     
+  26:     (fig, ax) = plt.subplots()
+  27:     ax.hist(column_data, bins='auto', alpha=0.7, rwidth=0.85)
+--------------------------------------------------------------------------------
+[0.03288 s] killed by test_norma_value (test_result_112_BigCodeBench_201.TestCases)
+[*] Mutation score [10.98895 s]: 100.0%
+   - all: 8
+   - killed: 6 (75.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 2 (25.0%)

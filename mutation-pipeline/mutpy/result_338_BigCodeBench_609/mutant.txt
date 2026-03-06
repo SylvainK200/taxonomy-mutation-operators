@@ -1,0 +1,97 @@
+[*] Start mutation process:
+   - targets: mutpy/result_338_BigCodeBench_609/result_338_BigCodeBench_609.py
+   - tests: mutpy/result_338_BigCodeBench_609/test_result_338_BigCodeBench_609.py
+[*] 5 tests passed:
+   - test_result_338_BigCodeBench_609 [0.36807 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_338_BigCodeBench_609: 
+--------------------------------------------------------------------------------
+  26:     
+  27:     return (df, plots)
+  28: 
+  29: 
+- 30: if __name__ == '__main__':
++ 30: if not (__name__ == '__main__'):
+  31:     import numpy as np
+  32:     df = pd.DataFrame(np.random.rand(10, 5), columns=['A', 'B', 'C', 'D', 'E'])
+  33:     tuples = [(0.1, 0.2, 0.3, 0.4, 0.5)]
+  34:     (modified_df, plots) = task_func(df, tuples, 3)
+--------------------------------------------------------------------------------
+Plot for columns: ('A', 'C')
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Plot for columns: ('A', 'E')
+Plot for columns: ('D', 'E')
+[0.27350 s] survived
+   - [#   2] LOD result_338_BigCodeBench_609: 
+--------------------------------------------------------------------------------
+   8:     for t in tuples:
+   9:         
+  10:         mask = df == pd.Series(t, index=df.columns).all(axis=1)
+  11:         
+- 12:         df = df[~mask]
++ 12:         df = df[mask]
+  13:     
+  14:     
+  15:     column_combinations = list(combinations(df.columns, 2))
+  16:     
+--------------------------------------------------------------------------------
+[0.27094 s] killed by test_case_5 (test_result_338_BigCodeBench_609.TestCases)
+   - [#   3] ROR result_338_BigCodeBench_609: 
+--------------------------------------------------------------------------------
+   6: def task_func(df, tuples, n_plots):
+   7:     
+   8:     for t in tuples:
+   9:         
+- 10:         mask = df == pd.Series(t, index=df.columns).all(axis=1)
++ 10:         mask = df != pd.Series(t, index=df.columns).all(axis=1)
+  11:         
+  12:         df = df[~mask]
+  13:     
+  14:     
+--------------------------------------------------------------------------------
+[0.27246 s] killed by test_case_5 (test_result_338_BigCodeBench_609.TestCases)
+   - [#   4] ROR result_338_BigCodeBench_609: 
+--------------------------------------------------------------------------------
+  26:     
+  27:     return (df, plots)
+  28: 
+  29: 
+- 30: if __name__ == '__main__':
++ 30: if __name__ != '__main__':
+  31:     import numpy as np
+  32:     df = pd.DataFrame(np.random.rand(10, 5), columns=['A', 'B', 'C', 'D', 'E'])
+  33:     tuples = [(0.1, 0.2, 0.3, 0.4, 0.5)]
+  34:     (modified_df, plots) = task_func(df, tuples, 3)
+--------------------------------------------------------------------------------
+Plot for columns: ('C', 'E')
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Plot for columns: ('A', 'E')
+Plot for columns: ('B', 'C')
+[0.26557 s] survived
+[*] Mutation score [2.09904 s]: 50.0%
+   - all: 4
+   - killed: 2 (50.0%)
+   - survived: 2 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

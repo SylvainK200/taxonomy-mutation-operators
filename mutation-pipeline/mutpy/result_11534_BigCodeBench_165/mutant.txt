@@ -1,0 +1,50 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11534_BigCodeBench_165/result_11534_BigCodeBench_165.py
+   - tests: mutpy/result_11534_BigCodeBench_165/test_result_11534_BigCodeBench_165.py
+[*] 5 tests passed:
+   - test_result_11534_BigCodeBench_165 [0.30988 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_11534_BigCodeBench_165: 
+--------------------------------------------------------------------------------
+  38:     df.plot(kind='bar', stacked=True, ax=ax)
+  39:     return fig
+  40: 
+  41: 
+- 42: if __name__ == '__main__':
++ 42: if not (__name__ == '__main__'):
+  43:     
+  44:     import doctest
+  45:     
+  46:     doctest.testmod(verbose=True)
+--------------------------------------------------------------------------------
+1 items had no tests:
+    __main__
+0 tests in 1 items.
+0 passed and 0 failed.
+Test passed.
+[0.13522 s] survived
+   - [#   2] ROR result_11534_BigCodeBench_165: 
+--------------------------------------------------------------------------------
+  38:     df.plot(kind='bar', stacked=True, ax=ax)
+  39:     return fig
+  40: 
+  41: 
+- 42: if __name__ == '__main__':
++ 42: if __name__ != '__main__':
+  43:     
+  44:     import doctest
+  45:     
+  46:     doctest.testmod(verbose=True)
+--------------------------------------------------------------------------------
+1 items had no tests:
+    __main__
+0 tests in 1 items.
+0 passed and 0 failed.
+Test passed.
+[0.12961 s] survived
+[*] Mutation score [1.10421 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

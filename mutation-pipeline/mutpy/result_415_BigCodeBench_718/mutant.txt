@@ -1,0 +1,43 @@
+[*] Start mutation process:
+   - targets: mutpy/result_415_BigCodeBench_718/result_415_BigCodeBench_718.py
+   - tests: mutpy/result_415_BigCodeBench_718/test_result_415_BigCodeBench_718.py
+(np.float64(1.7320508075688774), np.float64(0.22540333075851657))
+[*] 6 tests passed:
+   - test_result_415_BigCodeBench_718 [0.00171 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_415_BigCodeBench_718: 
+--------------------------------------------------------------------------------
+   7:     words1 = re.findall('\\b\\w+\\b', text1)
+   8:     words2 = re.findall('\\b\\w+\\b', text2)
+   9:     
+  10:     
+- 11:     if len(words1) != len(words2):
++ 11:     if not (len(words1) != len(words2)):
+  12:         return (np.nan, np.nan)
+  13:     
+  14:     
+  15:     word_lengths1 = np.array([len(word) for word in words1])
+--------------------------------------------------------------------------------
+(nan, nan)
+[0.00973 s] killed by test_2 (test_result_415_BigCodeBench_718.TestCases)
+   - [#   2] ROR result_415_BigCodeBench_718: 
+--------------------------------------------------------------------------------
+   7:     words1 = re.findall('\\b\\w+\\b', text1)
+   8:     words2 = re.findall('\\b\\w+\\b', text2)
+   9:     
+  10:     
+- 11:     if len(words1) != len(words2):
++ 11:     if len(words1) == len(words2):
+  12:         return (np.nan, np.nan)
+  13:     
+  14:     
+  15:     word_lengths1 = np.array([len(word) for word in words1])
+--------------------------------------------------------------------------------
+(nan, nan)
+[0.00724 s] killed by test_2 (test_result_415_BigCodeBench_718.TestCases)
+[*] Mutation score [0.53867 s]: 100.0%
+   - all: 2
+   - killed: 2 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

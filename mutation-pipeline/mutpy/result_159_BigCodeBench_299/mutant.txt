@@ -1,0 +1,7 @@
+[*] Start mutation process:
+   - targets: mutpy/result_159_BigCodeBench_299/result_159_BigCodeBench_299.py
+   - tests: mutpy/result_159_BigCodeBench_299/test_result_159_BigCodeBench_299.py
+60
+[5, 4]
+[*] Tests failed:
+   - fail in test_case_2 (test_result_159_BigCodeBench_299.TestCases) - NameError: name 'Series' is not defined

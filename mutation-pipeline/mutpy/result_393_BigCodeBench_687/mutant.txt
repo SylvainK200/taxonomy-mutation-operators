@@ -1,0 +1,9 @@
+[*] Start mutation process:
+   - targets: mutpy/result_393_BigCodeBench_687/result_393_BigCodeBench_687.py
+   - tests: mutpy/result_393_BigCodeBench_687/test_result_393_BigCodeBench_687.py
+(np.int64(1), np.int64(2))
+[*] 5 tests passed:
+   - test_result_393_BigCodeBench_687 [0.00113 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.44628 s]: 0.0%
+   - all: 0

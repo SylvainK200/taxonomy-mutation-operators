@@ -1,0 +1,28 @@
+import pandas as pd
+from sklearn.decomposition import PCA
+
+def task_func(df):
+    """
+    Perform Principal Component Analysis (PCA) on the DataFrame and record the first two main components.
+    
+    Parameters:
+    - df (DataFrame): The pandas DataFrame.
+    
+    Returns:
+    - df_pca (DataFrame): The DataFrame with the first two principal components named 'PC1' and 'PC2' as columns.
+    """
+    # Initialize PCA to reduce the data to 2 components
+    pca = PCA(n_components=2)
+    
+    # Fit and transform the data
+    principal_components = pca.fit_transform(df)
+    
+    # Create a DataFrame with the principal components
+    df_pca = pd.DataFrame(data=principal_components, columns=['PC1', 'PC2'])
+    
+    return df_pca
+
+# Example usage
+df = pd.DataFrame([[5.1, 3.5, 1.4], [4.9, 3.0, 1.4], [4.7, 3.2, 1.3]], columns=['x', 'y', 'z'])
+df_pca = task_func(df)
+print(df_pca)

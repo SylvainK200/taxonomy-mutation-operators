@@ -1,0 +1,96 @@
+[*] Start mutation process:
+   - targets: mutpy/result_271_BigCodeBench_497/result_271_BigCodeBench_497.py
+   - tests: mutpy/result_271_BigCodeBench_497/test_result_271_BigCodeBench_497.py
+[*] 5 tests passed:
+   - test_result_271_BigCodeBench_497 [0.00034 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_271_BigCodeBench_497: 
+--------------------------------------------------------------------------------
+  10:     
+  11:     utc_now = datetime.datetime.now(pytz.utc)
+  12:     
+  13:     
+- 14:     target_date = utc_now - datetime.timedelta(days=days_in_past)
++ 14:     target_date = utc_now + datetime.timedelta(days=days_in_past)
+  15:     
+  16:     
+  17:     weekday_index = target_date.weekday()
+  18:     
+--------------------------------------------------------------------------------
+[0.00360 s] killed by test_case_2 (test_result_271_BigCodeBench_497.TestCases)
+   - [#   2] COD result_271_BigCodeBench_497: 
+--------------------------------------------------------------------------------
+   3:     import pytz
+   4:     import calendar
+   5:     
+   6:     
+-  7:     if (not (isinstance(days_in_past, int)) or days_in_past < 0):
++  7:     if (isinstance(days_in_past, int) or days_in_past < 0):
+   8:         raise ValueError('days_in_past must be a non-negative integer')
+   9:     
+  10:     
+  11:     utc_now = datetime.datetime.now(pytz.utc)
+--------------------------------------------------------------------------------
+[0.00479 s] killed by test_case_1 (test_result_271_BigCodeBench_497.TestCases)
+   - [#   3] COI result_271_BigCodeBench_497: 
+--------------------------------------------------------------------------------
+   3:     import pytz
+   4:     import calendar
+   5:     
+   6:     
+-  7:     if (not (isinstance(days_in_past, int)) or days_in_past < 0):
++  7:     if not ((not (isinstance(days_in_past, int)) or days_in_past < 0)):
+   8:         raise ValueError('days_in_past must be a non-negative integer')
+   9:     
+  10:     
+  11:     utc_now = datetime.datetime.now(pytz.utc)
+--------------------------------------------------------------------------------
+[0.00533 s] killed by test_case_1 (test_result_271_BigCodeBench_497.TestCases)
+   - [#   4] LCR result_271_BigCodeBench_497: 
+--------------------------------------------------------------------------------
+   3:     import pytz
+   4:     import calendar
+   5:     
+   6:     
+-  7:     if (not (isinstance(days_in_past, int)) or days_in_past < 0):
++  7:     if (not (isinstance(days_in_past, int)) and days_in_past < 0):
+   8:         raise ValueError('days_in_past must be a non-negative integer')
+   9:     
+  10:     
+  11:     utc_now = datetime.datetime.now(pytz.utc)
+--------------------------------------------------------------------------------
+[0.00492 s] killed by test_case_5 (test_result_271_BigCodeBench_497.TestCases)
+   - [#   5] ROR result_271_BigCodeBench_497: 
+--------------------------------------------------------------------------------
+   3:     import pytz
+   4:     import calendar
+   5:     
+   6:     
+-  7:     if (not (isinstance(days_in_past, int)) or days_in_past < 0):
++  7:     if (not (isinstance(days_in_past, int)) or days_in_past > 0):
+   8:         raise ValueError('days_in_past must be a non-negative integer')
+   9:     
+  10:     
+  11:     utc_now = datetime.datetime.now(pytz.utc)
+--------------------------------------------------------------------------------
+[0.00546 s] killed by test_case_1 (test_result_271_BigCodeBench_497.TestCases)
+   - [#   6] ROR result_271_BigCodeBench_497: 
+--------------------------------------------------------------------------------
+   3:     import pytz
+   4:     import calendar
+   5:     
+   6:     
+-  7:     if (not (isinstance(days_in_past, int)) or days_in_past < 0):
++  7:     if (not (isinstance(days_in_past, int)) or days_in_past <= 0):
+   8:         raise ValueError('days_in_past must be a non-negative integer')
+   9:     
+  10:     
+  11:     utc_now = datetime.datetime.now(pytz.utc)
+--------------------------------------------------------------------------------
+[0.00692 s] killed by test_case_3 (test_result_271_BigCodeBench_497.TestCases)
+[*] Mutation score [0.11550 s]: 100.0%
+   - all: 6
+   - killed: 6 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

@@ -1,0 +1,17 @@
+[*] Start mutation process:
+   - targets: mutpy/result_441_BigCodeBench_758/result_441_BigCodeBench_758.py
+   - tests: mutpy/result_441_BigCodeBench_758/test_result_441_BigCodeBench_758.py
+  Country  Age  Gender
+0     USA   46       0
+1  Brazil   21       1
+2     USA   37       1
+3  Russia   32       1
+4     USA   46       0
+   Country  Age  Gender
+0  Germany   51       1
+1  Austria   54       1
+2  Austria   42       0
+3  Austria   19       1
+4  Austria   21       1
+[*] Tests failed:
+   - fail in test_case_6 (test_result_441_BigCodeBench_758.TestCases) - NameError: name 'pd' is not defined

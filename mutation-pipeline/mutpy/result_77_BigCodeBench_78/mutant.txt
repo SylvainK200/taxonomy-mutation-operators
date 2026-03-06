@@ -1,0 +1,8 @@
+[*] Start mutation process:
+   - targets: mutpy/result_77_BigCodeBench_78/result_77_BigCodeBench_78.py
+   - tests: mutpy/result_77_BigCodeBench_78/test_result_77_BigCodeBench_78.py
+[*] 5 tests passed:
+   - test_result_77_BigCodeBench_78 [0.02076 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.11116 s]: 0.0%
+   - all: 0

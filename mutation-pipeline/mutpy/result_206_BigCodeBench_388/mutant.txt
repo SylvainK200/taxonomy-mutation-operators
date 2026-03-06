@@ -1,0 +1,70 @@
+[*] Start mutation process:
+   - targets: mutpy/result_206_BigCodeBench_388/result_206_BigCodeBench_388.py
+   - tests: mutpy/result_206_BigCodeBench_388/test_result_206_BigCodeBench_388.py
+[*] 5 tests passed:
+   - test_result_206_BigCodeBench_388 [0.00301 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_206_BigCodeBench_388: 
+--------------------------------------------------------------------------------
+  11:         df = pd.read_csv(file_path)
+  12:         
+  13:         
+  14:         for column in my_tuple:
+- 15:             if column in df.columns:
++ 15:             if not (column in df.columns):
+  16:                 
+  17:                 result[column].update(df[column])
+  18:     
+  19:     
+--------------------------------------------------------------------------------
+[0.01170 s] killed by test_missing_column (test_result_206_BigCodeBench_388.TestCases)
+   - [#   2] COI result_206_BigCodeBench_388: 
+--------------------------------------------------------------------------------
+  11:         df = pd.read_csv(file_path)
+  12:         
+  13:         
+  14:         for column in my_tuple:
+- 15:             if column in df.columns:
++ 15:             if column not in df.columns:
+  16:                 
+  17:                 result[column].update(df[column])
+  18:     
+  19:     
+--------------------------------------------------------------------------------
+[0.01164 s] killed by test_missing_column (test_result_206_BigCodeBench_388.TestCases)
+   - [#   3] COI result_206_BigCodeBench_388: 
+--------------------------------------------------------------------------------
+  21:     
+  22:     return result
+  23: 
+  24: 
+- 25: if __name__ == '__main__':
++ 25: if not (__name__ == '__main__'):
+  26:     from unittest.mock import MagicMock
+  27:     import pandas as pd
+  28:     
+  29:     
+--------------------------------------------------------------------------------
+{'USA': 3, 'Canada': 1, 'UK': 1, 'Germany': 1}
+[0.01280 s] survived
+   - [#   4] ROR result_206_BigCodeBench_388: 
+--------------------------------------------------------------------------------
+  21:     
+  22:     return result
+  23: 
+  24: 
+- 25: if __name__ == '__main__':
++ 25: if __name__ != '__main__':
+  26:     from unittest.mock import MagicMock
+  27:     import pandas as pd
+  28:     
+  29:     
+--------------------------------------------------------------------------------
+{'USA': 3, 'Canada': 1, 'UK': 1, 'Germany': 1}
+[0.01125 s] survived
+[*] Mutation score [0.43908 s]: 50.0%
+   - all: 4
+   - killed: 2 (50.0%)
+   - survived: 2 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

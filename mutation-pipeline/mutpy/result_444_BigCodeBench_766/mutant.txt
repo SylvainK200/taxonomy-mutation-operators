@@ -1,0 +1,102 @@
+[*] Start mutation process:
+   - targets: mutpy/result_444_BigCodeBench_766/result_444_BigCodeBench_766.py
+   - tests: mutpy/result_444_BigCodeBench_766/test_result_444_BigCodeBench_766.py
+{'nnn': 1, 'aaa': 1, 'sss': 1, 'ddd': 1, 'fff': 1}
+{'a': 8, 'asdf': 3}
+{'123': 3, '1234': 1}
+[*] 7 tests passed:
+   - test_result_444_BigCodeBench_766 [0.00043 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_444_BigCodeBench_766: 
+--------------------------------------------------------------------------------
+   2: import collections
+   3: 
+   4: def task_func(string, patterns=['nnn', 'aaa', 'sss', 'ddd', 'fff']):
+   5:     
+-  6:     if not (isinstance(string, str)):
++  6:     if isinstance(string, str):
+   7:         raise TypeError('The input string must be of type str.')
+   8:     if (not (isinstance(patterns, list)) or not (all((isinstance(p, str) for p in patterns)))):
+   9:         raise TypeError('Patterns must be a list of strings.')
+  10:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   2] COD result_444_BigCodeBench_766: 
+--------------------------------------------------------------------------------
+   4: def task_func(string, patterns=['nnn', 'aaa', 'sss', 'ddd', 'fff']):
+   5:     
+   6:     if not (isinstance(string, str)):
+   7:         raise TypeError('The input string must be of type str.')
+-  8:     if (not (isinstance(patterns, list)) or not (all((isinstance(p, str) for p in patterns)))):
++  8:     if (isinstance(patterns, list) or not (all((isinstance(p, str) for p in patterns)))):
+   9:         raise TypeError('Patterns must be a list of strings.')
+  10:     
+  11:     
+  12:     pattern_counts = collections.defaultdict(int)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   3] COD result_444_BigCodeBench_766: 
+--------------------------------------------------------------------------------
+   4: def task_func(string, patterns=['nnn', 'aaa', 'sss', 'ddd', 'fff']):
+   5:     
+   6:     if not (isinstance(string, str)):
+   7:         raise TypeError('The input string must be of type str.')
+-  8:     if (not (isinstance(patterns, list)) or not (all((isinstance(p, str) for p in patterns)))):
++  8:     if (not (isinstance(patterns, list)) or all((isinstance(p, str) for p in patterns))):
+   9:         raise TypeError('Patterns must be a list of strings.')
+  10:     
+  11:     
+  12:     pattern_counts = collections.defaultdict(int)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   4] COI result_444_BigCodeBench_766: 
+--------------------------------------------------------------------------------
+   2: import collections
+   3: 
+   4: def task_func(string, patterns=['nnn', 'aaa', 'sss', 'ddd', 'fff']):
+   5:     
+-  6:     if not (isinstance(string, str)):
++  6:     if not ((not (isinstance(string, str)))):
+   7:         raise TypeError('The input string must be of type str.')
+   8:     if (not (isinstance(patterns, list)) or not (all((isinstance(p, str) for p in patterns)))):
+   9:         raise TypeError('Patterns must be a list of strings.')
+  10:     
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   5] COI result_444_BigCodeBench_766: 
+--------------------------------------------------------------------------------
+   4: def task_func(string, patterns=['nnn', 'aaa', 'sss', 'ddd', 'fff']):
+   5:     
+   6:     if not (isinstance(string, str)):
+   7:         raise TypeError('The input string must be of type str.')
+-  8:     if (not (isinstance(patterns, list)) or not (all((isinstance(p, str) for p in patterns)))):
++  8:     if not ((not (isinstance(patterns, list)) or not (all((isinstance(p, str) for p in patterns))))):
+   9:         raise TypeError('Patterns must be a list of strings.')
+  10:     
+  11:     
+  12:     pattern_counts = collections.defaultdict(int)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   6] LCR result_444_BigCodeBench_766: 
+--------------------------------------------------------------------------------
+   4: def task_func(string, patterns=['nnn', 'aaa', 'sss', 'ddd', 'fff']):
+   5:     
+   6:     if not (isinstance(string, str)):
+   7:         raise TypeError('The input string must be of type str.')
+-  8:     if (not (isinstance(patterns, list)) or not (all((isinstance(p, str) for p in patterns)))):
++  8:     if (not (isinstance(patterns, list)) and not (all((isinstance(p, str) for p in patterns)))):
+   9:         raise TypeError('Patterns must be a list of strings.')
+  10:     
+  11:     
+  12:     pattern_counts = collections.defaultdict(int)
+--------------------------------------------------------------------------------
+{'nnn': 1, 'aaa': 1, 'sss': 1, 'ddd': 1, 'fff': 1}
+{'a': 8, 'asdf': 3}
+{'123': 3, '1234': 1}
+[0.00407 s] survived
+[*] Mutation score [0.08189 s]: 0.0%
+   - all: 6
+   - killed: 0 (0.0%)
+   - survived: 1 (16.7%)
+   - incompetent: 5 (83.3%)
+   - timeout: 0 (0.0%)

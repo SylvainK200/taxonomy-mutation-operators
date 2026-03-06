@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_446_BigCodeBench_770/result_446_BigCodeBench_770.py
+   - tests: mutpy/result_446_BigCodeBench_770/test_result_446_BigCodeBench_770.py
+[*] Tests failed:
+   - fail in test_case_2 (test_result_446_BigCodeBench_770.TestCases) - NameError: name 'LinearRegression' is not defined

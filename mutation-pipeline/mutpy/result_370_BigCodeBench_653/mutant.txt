@@ -1,0 +1,61 @@
+[*] Start mutation process:
+   - targets: mutpy/result_370_BigCodeBench_653/result_370_BigCodeBench_653.py
+   - tests: mutpy/result_370_BigCodeBench_653/test_result_370_BigCodeBench_653.py
+[*] 5 tests passed:
+   - test_result_370_BigCodeBench_653 [0.31769 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_370_BigCodeBench_653: 
+--------------------------------------------------------------------------------
+  31:     
+  32:     return (mask, ax)
+  33: 
+  34: 
+- 35: if __name__ == '__main__':
++ 35: if not (__name__ == '__main__'):
+  36:     df = pd.DataFrame({\
+  37:         'Column1': ['0', 'a', '332', '33'], \
+  38:         'Column2': ['1', 'bb', '33', '22'], \
+  39:         'Column3': ['2', 'ccc', '2', '332']})
+--------------------------------------------------------------------------------
+Figure(1000x600)
+Figure(1000x600)
+Figure(1000x600)
+Figure(1000x600)
+Figure(1000x600)
+Figure(1000x600)
+[0.22897 s] survived
+   - [#   2] ROR result_370_BigCodeBench_653: 
+--------------------------------------------------------------------------------
+  15:         - pd.DataFrame: A DataFrame with Boolean values indicating the presence of the target value in the input DataFrame.
+  16:         - matplotlib.axes._axes.Axes: The Axes object of the heatmap.
+  17:     """
+  18:     
+- 19:     mask = dataframe == target_value
++ 19:     mask = dataframe != target_value
+  20:     
+  21:     
+  22:     plt.figure(figsize=(10, 6))
+  23:     ax = sns.heatmap(mask, cmap='viridis', cbar=False, linewidths=0.5, linecolor='gray')
+--------------------------------------------------------------------------------
+[0.04582 s] killed by test_custom_target_value (test_result_370_BigCodeBench_653.TestCases)
+   - [#   3] ROR result_370_BigCodeBench_653: 
+--------------------------------------------------------------------------------
+  31:     
+  32:     return (mask, ax)
+  33: 
+  34: 
+- 35: if __name__ == '__main__':
++ 35: if __name__ != '__main__':
+  36:     df = pd.DataFrame({\
+  37:         'Column1': ['0', 'a', '332', '33'], \
+  38:         'Column2': ['1', 'bb', '33', '22'], \
+  39:         'Column3': ['2', 'ccc', '2', '332']})
+--------------------------------------------------------------------------------
+Figure(1000x600)
+[0.15219 s] survived
+[*] Mutation score [1.80145 s]: 33.3%
+   - all: 3
+   - killed: 1 (33.3%)
+   - survived: 2 (66.7%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

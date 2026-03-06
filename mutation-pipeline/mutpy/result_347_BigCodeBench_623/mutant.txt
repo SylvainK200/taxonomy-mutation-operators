@@ -1,0 +1,40 @@
+[*] Start mutation process:
+   - targets: mutpy/result_347_BigCodeBench_623/result_347_BigCodeBench_623.py
+   - tests: mutpy/result_347_BigCodeBench_623/test_result_347_BigCodeBench_623.py
+[*] 5 tests passed:
+   - test_result_347_BigCodeBench_623 [0.32251 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOD result_347_BigCodeBench_623: 
+--------------------------------------------------------------------------------
+  17:     
+  18:     flat_list = list(chain.from_iterable(L))
+  19:     
+  20:     
+- 21:     data = np.array(flat_list).reshape(-1, 1)
++ 21:     data = np.array(flat_list).reshape(1, 1)
+  22:     
+  23:     
+  24:     kmeans = KMeans(n_clusters=3, random_state=0)
+  25:     kmeans.fit(data)
+--------------------------------------------------------------------------------
+[0.01236 s] killed by test_case_1 (test_result_347_BigCodeBench_623.TestCases)
+   - [#   2] AOR result_347_BigCodeBench_623: 
+--------------------------------------------------------------------------------
+  17:     
+  18:     flat_list = list(chain.from_iterable(L))
+  19:     
+  20:     
+- 21:     data = np.array(flat_list).reshape(-1, 1)
++ 21:     data = np.array(flat_list).reshape(+1, 1)
+  22:     
+  23:     
+  24:     kmeans = KMeans(n_clusters=3, random_state=0)
+  25:     kmeans.fit(data)
+--------------------------------------------------------------------------------
+[0.01118 s] killed by test_case_1 (test_result_347_BigCodeBench_623.TestCases)
+[*] Mutation score [1.30814 s]: 100.0%
+   - all: 2
+   - killed: 2 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

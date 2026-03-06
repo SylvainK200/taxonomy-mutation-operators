@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_269_BigCodeBench_495/result_269_BigCodeBench_495.py
+   - tests: mutpy/result_269_BigCodeBench_495/test_result_269_BigCodeBench_495.py
+[*] Tests failed:
+   - fail in test_case_4 (test_result_269_BigCodeBench_495.TestCases) - OverflowError: Python integer -1 out of bounds for uint64

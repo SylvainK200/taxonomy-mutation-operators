@@ -1,0 +1,124 @@
+[*] Start mutation process:
+   - targets: mutpy/result_239_BigCodeBench_448/result_239_BigCodeBench_448.py
+   - tests: mutpy/result_239_BigCodeBench_448/test_result_239_BigCodeBench_448.py
+[*] 8 tests passed:
+   - test_result_239_BigCodeBench_448 [0.22528 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_239_BigCodeBench_448: 
+--------------------------------------------------------------------------------
+  15:     Returns:
+  16:     matplotlib.axes.Axes: The subplot representing the normal distribution.
+  17:     """
+  18:     
+- 19:     x = np.linspace(mu - (3 * sigma), mu + (3 * sigma), 100)
++ 19:     x = np.linspace(mu + (3 * sigma), mu + (3 * sigma), 100)
+  20:     
+  21:     
+  22:     y = norm.pdf(x, mu, sigma)
+  23:     
+--------------------------------------------------------------------------------
+[0.02247 s] killed by test_case_1 (test_result_239_BigCodeBench_448.TestCases)
+   - [#   2] AOR result_239_BigCodeBench_448: 
+--------------------------------------------------------------------------------
+  15:     Returns:
+  16:     matplotlib.axes.Axes: The subplot representing the normal distribution.
+  17:     """
+  18:     
+- 19:     x = np.linspace(mu - (3 * sigma), mu + (3 * sigma), 100)
++ 19:     x = np.linspace(mu - (3 / sigma), mu + (3 * sigma), 100)
+  20:     
+  21:     
+  22:     y = norm.pdf(x, mu, sigma)
+  23:     
+--------------------------------------------------------------------------------
+[0.02224 s] killed by test_case_2 (test_result_239_BigCodeBench_448.TestCases)
+   - [#   3] AOR result_239_BigCodeBench_448: 
+--------------------------------------------------------------------------------
+  15:     Returns:
+  16:     matplotlib.axes.Axes: The subplot representing the normal distribution.
+  17:     """
+  18:     
+- 19:     x = np.linspace(mu - (3 * sigma), mu + (3 * sigma), 100)
++ 19:     x = np.linspace(mu - (3 // sigma), mu + (3 * sigma), 100)
+  20:     
+  21:     
+  22:     y = norm.pdf(x, mu, sigma)
+  23:     
+--------------------------------------------------------------------------------
+[0.02146 s] killed by test_case_2 (test_result_239_BigCodeBench_448.TestCases)
+   - [#   4] AOR result_239_BigCodeBench_448: 
+--------------------------------------------------------------------------------
+  15:     Returns:
+  16:     matplotlib.axes.Axes: The subplot representing the normal distribution.
+  17:     """
+  18:     
+- 19:     x = np.linspace(mu - (3 * sigma), mu + (3 * sigma), 100)
++ 19:     x = np.linspace(mu - (3 ** sigma), mu + (3 * sigma), 100)
+  20:     
+  21:     
+  22:     y = norm.pdf(x, mu, sigma)
+  23:     
+--------------------------------------------------------------------------------
+[0.02639 s] killed by test_case_2 (test_result_239_BigCodeBench_448.TestCases)
+   - [#   5] AOR result_239_BigCodeBench_448: 
+--------------------------------------------------------------------------------
+  15:     Returns:
+  16:     matplotlib.axes.Axes: The subplot representing the normal distribution.
+  17:     """
+  18:     
+- 19:     x = np.linspace(mu - (3 * sigma), mu + (3 * sigma), 100)
++ 19:     x = np.linspace(mu - (3 * sigma), mu - (3 * sigma), 100)
+  20:     
+  21:     
+  22:     y = norm.pdf(x, mu, sigma)
+  23:     
+--------------------------------------------------------------------------------
+[0.01809 s] killed by test_case_1 (test_result_239_BigCodeBench_448.TestCases)
+   - [#   6] AOR result_239_BigCodeBench_448: 
+--------------------------------------------------------------------------------
+  15:     Returns:
+  16:     matplotlib.axes.Axes: The subplot representing the normal distribution.
+  17:     """
+  18:     
+- 19:     x = np.linspace(mu - (3 * sigma), mu + (3 * sigma), 100)
++ 19:     x = np.linspace(mu - (3 * sigma), mu + (3 / sigma), 100)
+  20:     
+  21:     
+  22:     y = norm.pdf(x, mu, sigma)
+  23:     
+--------------------------------------------------------------------------------
+[0.02710 s] killed by test_case_2 (test_result_239_BigCodeBench_448.TestCases)
+   - [#   7] AOR result_239_BigCodeBench_448: 
+--------------------------------------------------------------------------------
+  15:     Returns:
+  16:     matplotlib.axes.Axes: The subplot representing the normal distribution.
+  17:     """
+  18:     
+- 19:     x = np.linspace(mu - (3 * sigma), mu + (3 * sigma), 100)
++ 19:     x = np.linspace(mu - (3 * sigma), mu + (3 // sigma), 100)
+  20:     
+  21:     
+  22:     y = norm.pdf(x, mu, sigma)
+  23:     
+--------------------------------------------------------------------------------
+[0.02809 s] killed by test_case_2 (test_result_239_BigCodeBench_448.TestCases)
+   - [#   8] AOR result_239_BigCodeBench_448: 
+--------------------------------------------------------------------------------
+  15:     Returns:
+  16:     matplotlib.axes.Axes: The subplot representing the normal distribution.
+  17:     """
+  18:     
+- 19:     x = np.linspace(mu - (3 * sigma), mu + (3 * sigma), 100)
++ 19:     x = np.linspace(mu - (3 * sigma), mu + (3 ** sigma), 100)
+  20:     
+  21:     
+  22:     y = norm.pdf(x, mu, sigma)
+  23:     
+--------------------------------------------------------------------------------
+[0.03191 s] killed by test_case_2 (test_result_239_BigCodeBench_448.TestCases)
+[*] Mutation score [1.20282 s]: 100.0%
+   - all: 8
+   - killed: 8 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_176_BigCodeBench_330/result_176_BigCodeBench_330.py
+   - tests: mutpy/result_176_BigCodeBench_330/test_result_176_BigCodeBench_330.py
+[*] Tests failed:
+   - fail in test_empty_list (test_result_176_BigCodeBench_330.TestCases) - NameError: name 'random' is not defined

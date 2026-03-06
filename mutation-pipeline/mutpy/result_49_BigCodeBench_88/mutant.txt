@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_49_BigCodeBench_88/result_49_BigCodeBench_88.py
+   - tests: mutpy/result_49_BigCodeBench_88/test_result_49_BigCodeBench_88.py
+[*] Tests failed:
+   - (<class 'TypeError'>, TypeError("'module' object is not callable"), <traceback object at 0x72a0481f8f00>)

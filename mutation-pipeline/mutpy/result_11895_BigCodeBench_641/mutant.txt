@@ -1,0 +1,236 @@
+[*] Start mutation process:
+   - targets: mutpy/result_11895_BigCodeBench_641/result_11895_BigCodeBench_641.py
+   - tests: mutpy/result_11895_BigCodeBench_641/test_result_11895_BigCodeBench_641.py
+[*] 5 tests passed:
+   - test_result_11895_BigCodeBench_641 [0.00649 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_11895_BigCodeBench_641: 
+--------------------------------------------------------------------------------
+   31:     
+   32:     for (root, dirs, files) in os.walk(directory):
+   33:         
+   34:         for file in files:
+-  35:             if re.match(pattern, file):
++  35:             if not (re.match(pattern, file)):
+   36:                 file_paths.append(os.path.join(root, file))
+   37:     
+   38:     df = pd.DataFrame(file_paths, columns=['File Path'])
+   39:     
+--------------------------------------------------------------------------------
+[0.01363 s] killed by test_file_matching (test_result_11895_BigCodeBench_641.TestCases)
+   - [#   2] COI result_11895_BigCodeBench_641: 
+--------------------------------------------------------------------------------
+   40:     df.to_csv(output_csv, index=False)
+   41:     return df
+   42: 
+   43: 
+-  44: if __name__ == '__main__':
++  44: if not (__name__ == '__main__'):
+   45:     
+   46:     df = task_func('.*\\.txt$', '/path/to/search', 'matched_files.csv')
+   47:     
+   48:     print(df)
+--------------------------------------------------------------------------------
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Number of matched files: 0
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+[0.01505 s] survived
+   - [#   3] ROR result_11895_BigCodeBench_641: 
+--------------------------------------------------------------------------------
+   40:     df.to_csv(output_csv, index=False)
+   41:     return df
+   42: 
+   43: 
+-  44: if __name__ == '__main__':
++  44: if __name__ != '__main__':
+   45:     
+   46:     df = task_func('.*\\.txt$', '/path/to/search', 'matched_files.csv')
+   47:     
+   48:     print(df)
+--------------------------------------------------------------------------------
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Number of matched files: 0
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+Empty DataFrame
+Columns: [File Path]
+Index: []
+[0.01650 s] survived
+[*] Mutation score [0.55353 s]: 33.3%
+   - all: 3
+   - killed: 1 (33.3%)
+   - survived: 2 (66.7%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

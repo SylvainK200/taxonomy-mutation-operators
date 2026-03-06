@@ -1,0 +1,24 @@
+[*] Start mutation process:
+   - targets: mutpy/result_154_BigCodeBench_289/result_154_BigCodeBench_289.py
+   - tests: mutpy/result_154_BigCodeBench_289/test_result_154_BigCodeBench_289.py
+[*] 6 tests passed:
+   - test_result_154_BigCodeBench_289 [22.75432 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_154_BigCodeBench_289: 
+--------------------------------------------------------------------------------
+  42:     
+  43:     return histories
+  44: 
+  45: 
+- 46: if __name__ == '__main__':
++ 46: if not (__name__ == '__main__'):
+  47:     X = np.random.rand(100, 10)
+  48:     y = np.random.randint(0, 2, 100)
+  49:     history = task_func(X, y, 5, 32, 1)
+  50:     print(isinstance(history, list))
+--------------------------------------------------------------------------------
+True
+5
+True
+[*] Mutation score [58.39886 s]: 0.0%
+   - all: 0

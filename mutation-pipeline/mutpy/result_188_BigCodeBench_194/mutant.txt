@@ -1,0 +1,51 @@
+[*] Start mutation process:
+   - targets: mutpy/result_188_BigCodeBench_194/result_188_BigCodeBench_194.py
+   - tests: mutpy/result_188_BigCodeBench_194/test_result_188_BigCodeBench_194.py
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[*] 5 tests passed:
+   - test_result_188_BigCodeBench_194 [0.21026 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_188_BigCodeBench_194: 
+--------------------------------------------------------------------------------
+  37:     
+  38:     return (data, color)
+  39: 
+  40: 
+- 41: if __name__ == '__main__':
++ 41: if not (__name__ == '__main__'):
+  42:     task_func(10)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.05852 s] survived
+   - [#   2] ROR result_188_BigCodeBench_194: 
+--------------------------------------------------------------------------------
+  37:     
+  38:     return (data, color)
+  39: 
+  40: 
+- 41: if __name__ == '__main__':
++ 41: if __name__ != '__main__':
+  42:     task_func(10)
+--------------------------------------------------------------------------------
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.04987 s] survived
+[*] Mutation score [0.72462 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

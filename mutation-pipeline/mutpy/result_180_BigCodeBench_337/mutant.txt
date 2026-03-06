@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_180_BigCodeBench_337/result_180_BigCodeBench_337.py
+   - tests: mutpy/result_180_BigCodeBench_337/test_result_180_BigCodeBench_337.py
+[*] Tests failed:
+   - fail in test_bar_chart (test_result_180_BigCodeBench_337.TestCases) - NameError: name 'plt' is not defined

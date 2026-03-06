@@ -1,0 +1,44 @@
+[*] Start mutation process:
+   - targets: mutpy/result_178_BigCodeBench_333/result_178_BigCodeBench_333.py
+   - tests: mutpy/result_178_BigCodeBench_333/test_result_178_BigCodeBench_333.py
+[*] 5 tests passed:
+   - test_result_178_BigCodeBench_333 [0.00024 s]
+[*] Start mutants generation and execution:
+   - [#   1] COI result_178_BigCodeBench_333: 
+--------------------------------------------------------------------------------
+  24:     
+  25:     return (rand_list, least_k)
+  26: 
+  27: 
+- 28: if __name__ == '__main__':
++ 28: if not (__name__ == '__main__'):
+  29:     random.seed(0)
+  30:     (rand_list, least_k) = task_func(3)
+  31:     print('Random List:', rand_list)
+  32:     print('K Smallest Numbers:', least_k)
+--------------------------------------------------------------------------------
+Random List: [49, 97, 53, 5, 33]
+K Smallest Numbers: [5, 33, 49]
+[0.00326 s] survived
+   - [#   2] ROR result_178_BigCodeBench_333: 
+--------------------------------------------------------------------------------
+  24:     
+  25:     return (rand_list, least_k)
+  26: 
+  27: 
+- 28: if __name__ == '__main__':
++ 28: if __name__ != '__main__':
+  29:     random.seed(0)
+  30:     (rand_list, least_k) = task_func(3)
+  31:     print('Random List:', rand_list)
+  32:     print('K Smallest Numbers:', least_k)
+--------------------------------------------------------------------------------
+Random List: [49, 97, 53, 5, 33]
+K Smallest Numbers: [5, 33, 49]
+[0.00339 s] survived
+[*] Mutation score [0.05025 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 2 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

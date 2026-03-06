@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_152_BigCodeBench_285/result_152_BigCodeBench_285.py
+   - tests: mutpy/result_152_BigCodeBench_285/test_result_152_BigCodeBench_285.py
+[*] Tests failed:
+   - fail in test_incorrect_form_id (test_result_152_BigCodeBench_285.TestCases) - NameError: name 'mechanize' is not defined

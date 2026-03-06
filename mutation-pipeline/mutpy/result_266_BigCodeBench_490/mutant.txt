@@ -1,0 +1,40 @@
+[*] Start mutation process:
+   - targets: mutpy/result_266_BigCodeBench_490/result_266_BigCodeBench_490.py
+   - tests: mutpy/result_266_BigCodeBench_490/test_result_266_BigCodeBench_490.py
+John, 30
+Emma
+[*] 7 tests passed:
+   - test_result_266_BigCodeBench_490 [0.00127 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_266_BigCodeBench_490: 
+--------------------------------------------------------------------------------
+  24:     return xml_dict
+  25: 
+  26: 
+  27: result = task_func('<person><name>John</name><age>30</age></person>', 'temp.json')
+- 28: print((result['person']['name'] + ', ') + result['person']['age'])
++ 28: print((result['person']['name'] - ', ') + result['person']['age'])
+  29: 
+  30: result = task_func('<school><class><student>Emma</student></class></school>', 'temp.json')
+  31: print(result['school']['class']['student'])
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   2] AOR result_266_BigCodeBench_490: 
+--------------------------------------------------------------------------------
+  24:     return xml_dict
+  25: 
+  26: 
+  27: result = task_func('<person><name>John</name><age>30</age></person>', 'temp.json')
+- 28: print((result['person']['name'] + ', ') + result['person']['age'])
++ 28: print((result['person']['name'] + ', ') - result['person']['age'])
+  29: 
+  30: result = task_func('<school><class><student>Emma</student></class></school>', 'temp.json')
+  31: print(result['school']['class']['student'])
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+[*] Mutation score [0.05271 s]: 0.0%
+   - all: 2
+   - killed: 0 (0.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 2 (100.0%)
+   - timeout: 0 (0.0%)

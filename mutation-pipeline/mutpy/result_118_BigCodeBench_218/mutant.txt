@@ -1,0 +1,152 @@
+[*] Start mutation process:
+   - targets: mutpy/result_118_BigCodeBench_218/result_118_BigCodeBench_218.py
+   - tests: mutpy/result_118_BigCodeBench_218/test_result_118_BigCodeBench_218.py
+Figure(640x480)
+[*] 6 tests passed:
+   - test_result_118_BigCodeBench_218 [0.15941 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_118_BigCodeBench_218: 
+--------------------------------------------------------------------------------
+  11:     if not (isinstance(df, pd.DataFrame)):
+  12:         raise ValueError('Input must be a pandas DataFrame.')
+  13:     
+  14:     
+- 15:     required_columns = FEATURES + [TARGET]
++ 15:     required_columns = FEATURES - [TARGET]
+  16:     if not (all((column in df.columns for column in required_columns))):
+  17:         raise ValueError('DataFrame must contain the required FEATURES and TARGET columns.')
+  18:     
+  19:     
+--------------------------------------------------------------------------------
+[5.00947 s] timeout
+   - [#   2] COD result_118_BigCodeBench_218: 
+--------------------------------------------------------------------------------
+   7: TARGET = 'target'
+   8: 
+   9: def task_func(df, dict_mapping, plot_histogram=False):
+  10:     
+- 11:     if not (isinstance(df, pd.DataFrame)):
++ 11:     if isinstance(df, pd.DataFrame):
+  12:         raise ValueError('Input must be a pandas DataFrame.')
+  13:     
+  14:     
+  15:     required_columns = FEATURES + [TARGET]
+--------------------------------------------------------------------------------
+[0.00921 s] killed by test_feature_standardization (test_result_118_BigCodeBench_218.TestCases)
+   - [#   3] COD result_118_BigCodeBench_218: 
+--------------------------------------------------------------------------------
+  12:         raise ValueError('Input must be a pandas DataFrame.')
+  13:     
+  14:     
+  15:     required_columns = FEATURES + [TARGET]
+- 16:     if not (all((column in df.columns for column in required_columns))):
++ 16:     if all((column in df.columns for column in required_columns)):
+  17:         raise ValueError('DataFrame must contain the required FEATURES and TARGET columns.')
+  18:     
+  19:     
+  20:     df_replaced = df.replace(dict_mapping)
+--------------------------------------------------------------------------------
+[0.00925 s] killed by test_feature_standardization (test_result_118_BigCodeBench_218.TestCases)
+   - [#   4] COI result_118_BigCodeBench_218: 
+--------------------------------------------------------------------------------
+   7: TARGET = 'target'
+   8: 
+   9: def task_func(df, dict_mapping, plot_histogram=False):
+  10:     
+- 11:     if not (isinstance(df, pd.DataFrame)):
++ 11:     if not ((not (isinstance(df, pd.DataFrame)))):
+  12:         raise ValueError('Input must be a pandas DataFrame.')
+  13:     
+  14:     
+  15:     required_columns = FEATURES + [TARGET]
+--------------------------------------------------------------------------------
+[0.01067 s] killed by test_feature_standardization (test_result_118_BigCodeBench_218.TestCases)
+   - [#   5] COI result_118_BigCodeBench_218: 
+--------------------------------------------------------------------------------
+  12:         raise ValueError('Input must be a pandas DataFrame.')
+  13:     
+  14:     
+  15:     required_columns = FEATURES + [TARGET]
+- 16:     if not (all((column in df.columns for column in required_columns))):
++ 16:     if not ((not (all((column in df.columns for column in required_columns))))):
+  17:         raise ValueError('DataFrame must contain the required FEATURES and TARGET columns.')
+  18:     
+  19:     
+  20:     df_replaced = df.replace(dict_mapping)
+--------------------------------------------------------------------------------
+[0.01134 s] killed by test_feature_standardization (test_result_118_BigCodeBench_218.TestCases)
+   - [#   6] COI result_118_BigCodeBench_218: 
+--------------------------------------------------------------------------------
+  12:         raise ValueError('Input must be a pandas DataFrame.')
+  13:     
+  14:     
+  15:     required_columns = FEATURES + [TARGET]
+- 16:     if not (all((column in df.columns for column in required_columns))):
++ 16:     if not (all((column not in df.columns for column in required_columns))):
+  17:         raise ValueError('DataFrame must contain the required FEATURES and TARGET columns.')
+  18:     
+  19:     
+  20:     df_replaced = df.replace(dict_mapping)
+--------------------------------------------------------------------------------
+[0.00772 s] killed by test_feature_standardization (test_result_118_BigCodeBench_218.TestCases)
+   - [#   7] COI result_118_BigCodeBench_218: 
+--------------------------------------------------------------------------------
+  24:     df_replaced[FEATURES] = scaler.fit_transform(df_replaced[FEATURES])
+  25:     
+  26:     
+  27:     ax = None
+- 28:     if plot_histogram:
++ 28:     if not plot_histogram:
+  29:         ax = df_replaced[TARGET].plot.hist()
+  30:         plt.xlabel(TARGET)
+  31:         plt.title(f'Histogram of {TARGET}')
+  32:         plt.show()
+--------------------------------------------------------------------------------
+Figure(640x480)
+[0.04116 s] killed by test_histogram_plotting (test_result_118_BigCodeBench_218.TestCases)
+   - [#   8] COI result_118_BigCodeBench_218: 
+--------------------------------------------------------------------------------
+  33:     
+  34:     return (df_replaced, ax)
+  35: 
+  36: 
+- 37: if __name__ == '__main__':
++ 37: if not (__name__ == '__main__'):
+  38:     df = pd.DataFrame({\
+  39:         'feature1': [1, 2, 3], \
+  40:         'feature2': [4, 5, 6], \
+  41:         'feature3': [7, 8, 9], \
+--------------------------------------------------------------------------------
+Figure(640x480)
+   feature1  feature2  feature3  feature4  feature5  target
+0  1.406930 -1.224745 -1.224745 -1.224745 -1.224745      22
+1 -0.827606  0.000000  0.000000  0.000000  0.000000      11
+2 -0.579324  1.224745  1.224745  1.224745  1.224745      11
+Figure(640x480)
+[0.03429 s] survived
+   - [#   9] ROR result_118_BigCodeBench_218: 
+--------------------------------------------------------------------------------
+  33:     
+  34:     return (df_replaced, ax)
+  35: 
+  36: 
+- 37: if __name__ == '__main__':
++ 37: if __name__ != '__main__':
+  38:     df = pd.DataFrame({\
+  39:         'feature1': [1, 2, 3], \
+  40:         'feature2': [4, 5, 6], \
+  41:         'feature3': [7, 8, 9], \
+--------------------------------------------------------------------------------
+Figure(640x480)
+   feature1  feature2  feature3  feature4  feature5  target
+0  1.406930 -1.224745 -1.224745 -1.224745 -1.224745      22
+1 -0.827606  0.000000  0.000000  0.000000  0.000000      11
+2 -0.579324  1.224745  1.224745  1.224745  1.224745      11
+Figure(640x480)
+[0.03669 s] survived
+[*] Mutation score [6.43738 s]: 77.8%
+   - all: 9
+   - killed: 6 (66.7%)
+   - survived: 2 (22.2%)
+   - incompetent: 0 (0.0%)
+   - timeout: 1 (11.1%)

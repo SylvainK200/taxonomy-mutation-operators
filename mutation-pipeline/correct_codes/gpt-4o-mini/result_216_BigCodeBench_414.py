@@ -1,0 +1,39 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+
+def task_func(data, column="c"):
+    """
+    Remove a column from a data dictionary if it exists, and then plot the remaining data
+    if it contains numeric data.
+
+    Parameters:
+    - data (dict): The input data dictionary.
+    - column (str): Name of column to remove. Defaults to "c".
+
+    Returns:
+    - df (pd.DataFrame): The modified DataFrame after removing the specified column.
+    - ax (matplotlib.axes._axes.Axes or None): The plot of the modified DataFrame if there's
+      numeric data to plot, otherwise None.
+    """
+    # Convert the data dictionary to a DataFrame
+    df = pd.DataFrame(data)
+    
+    # Remove the specified column if it exists
+    if column in df.columns:
+        df = df.drop(columns=[column])
+    
+    # Check if there's any numeric data to plot
+    if df.select_dtypes(include=[np.number]).empty:
+        return df, None
+    
+    # Plot the numeric data
+    ax = df.plot()
+    plt.show()
+    
+    return df, ax
+
+# Example usage
+data = {'a': [1, 2, 3], 'b': [4, 5, 6], 'c': [7, 8, 9]}
+modified_df, ax = task_func(data)
+print(modified_df)

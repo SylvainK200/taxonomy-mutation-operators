@@ -1,0 +1,151 @@
+[*] Start mutation process:
+   - targets: mutpy/result_256_BigCodeBench_477/result_256_BigCodeBench_477.py
+   - tests: mutpy/result_256_BigCodeBench_477/test_result_256_BigCodeBench_477.py
+Figure(640x480)
+          x         y category
+0  0.374540  0.031429        A
+1  0.950714  0.636410        B
+2  0.731994  0.314356        B
+3  0.598658  0.508571        B
+4  0.156019  0.907566        B
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[*] 9 tests passed:
+   - test_result_256_BigCodeBench_477 [0.20565 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOR result_256_BigCodeBench_477: 
+--------------------------------------------------------------------------------
+  12:     
+  13:     
+  14:     if N >= len(CATEGORIES):
+  15:         
+- 16:         categories = np.random.choice(CATEGORIES, N - len(CATEGORIES))
++ 16:         categories = np.random.choice(CATEGORIES, N + len(CATEGORIES))
+  17:         categories = np.concatenate([categories, CATEGORIES])
+  18:         np.random.shuffle(categories)
+  19:     else:
+  20:         
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   2] COI result_256_BigCodeBench_477: 
+--------------------------------------------------------------------------------
+  10:     x = np.random.rand(N)
+  11:     y = np.random.rand(N)
+  12:     
+  13:     
+- 14:     if N >= len(CATEGORIES):
++ 14:     if not (N >= len(CATEGORIES)):
+  15:         
+  16:         categories = np.random.choice(CATEGORIES, N - len(CATEGORIES))
+  17:         categories = np.concatenate([categories, CATEGORIES])
+  18:         np.random.shuffle(categories)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   3] ROR result_256_BigCodeBench_477: 
+--------------------------------------------------------------------------------
+  10:     x = np.random.rand(N)
+  11:     y = np.random.rand(N)
+  12:     
+  13:     
+- 14:     if N >= len(CATEGORIES):
++ 14:     if N <= len(CATEGORIES):
+  15:         
+  16:         categories = np.random.choice(CATEGORIES, N - len(CATEGORIES))
+  17:         categories = np.concatenate([categories, CATEGORIES])
+  18:         np.random.shuffle(categories)
+--------------------------------------------------------------------------------
+[0.00000 s] incompetent
+   - [#   4] ROR result_256_BigCodeBench_477: 
+--------------------------------------------------------------------------------
+  10:     x = np.random.rand(N)
+  11:     y = np.random.rand(N)
+  12:     
+  13:     
+- 14:     if N >= len(CATEGORIES):
++ 14:     if N > len(CATEGORIES):
+  15:         
+  16:         categories = np.random.choice(CATEGORIES, N - len(CATEGORIES))
+  17:         categories = np.concatenate([categories, CATEGORIES])
+  18:         np.random.shuffle(categories)
+--------------------------------------------------------------------------------
+Figure(640x480)
+          x         y category
+0  0.374540  0.031429        A
+1  0.950714  0.636410        B
+2  0.731994  0.314356        B
+3  0.598658  0.508571        B
+4  0.156019  0.907566        B
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.26573 s] survived
+   - [#   5] ROR result_256_BigCodeBench_477: 
+--------------------------------------------------------------------------------
+  25:     
+  26:     
+  27:     (fig, ax) = plt.subplots()
+  28:     for category in CATEGORIES:
+- 29:         subset = df[df['category'] == category]
++ 29:         subset = df[df['category'] != category]
+  30:         ax.scatter(subset['x'], subset['y'], label=category)
+  31:     
+  32:     ax.set_xlabel('x')
+  33:     ax.set_ylabel('y')
+--------------------------------------------------------------------------------
+Figure(640x480)
+          x         y category
+0  0.374540  0.031429        A
+1  0.950714  0.636410        B
+2  0.731994  0.314356        B
+3  0.598658  0.508571        B
+4  0.156019  0.907566        B
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+Figure(640x480)
+[0.25578 s] survived
+[*] Mutation score [1.60357 s]: 0.0%
+   - all: 5
+   - killed: 0 (0.0%)
+   - survived: 2 (40.0%)
+   - incompetent: 3 (60.0%)
+   - timeout: 0 (0.0%)

@@ -1,0 +1,6 @@
+[*] Start mutation process:
+   - targets: mutpy/result_325_BigCodeBench_587/result_325_BigCodeBench_587.py
+   - tests: mutpy/result_325_BigCodeBench_587/test_result_325_BigCodeBench_587.py
+[*] Tests failed:
+   - fail in test_aes_key_file_content (test_result_325_BigCodeBench_587.TestCases) - NameError: name 'os' is not defined
+   - fail in test_aes_key_file_content (test_result_325_BigCodeBench_587.TestCases) - NameError: name 'os' is not defined

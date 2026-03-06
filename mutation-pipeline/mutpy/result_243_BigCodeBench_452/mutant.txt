@@ -1,0 +1,36 @@
+[*] Start mutation process:
+   - targets: mutpy/result_243_BigCodeBench_452/result_243_BigCodeBench_452.py
+   - tests: mutpy/result_243_BigCodeBench_452/test_result_243_BigCodeBench_452.py
+Predictions: [ 180.79207843 -295.0210232   118.23799221]
+Coefficients: [60.58692801 98.649735   64.55680389 57.06246717 35.61331699]
+Intercept: 0.005488129784415818
+Mean Squared Error: 0.011344800318058875
+[*] 9 tests passed:
+   - test_result_243_BigCodeBench_452 [0.62975 s]
+[*] Start mutants generation and execution:
+   - [#   1] SIR result_243_BigCodeBench_452: 
+--------------------------------------------------------------------------------
+  28:     return (predictions, coefficients, intercept, mse)
+  29: 
+  30: 
+  31: (predictions, coefficients, intercept, mse) = task_func(100, 5, random_seed=42)
+- 32: print('Predictions:', predictions[:3])
++ 32: print('Predictions:', predictions[:])
+  33: print('Coefficients:', coefficients)
+  34: print('Intercept:', intercept)
+  35: print('Mean Squared Error:', mse)
+--------------------------------------------------------------------------------
+Predictions: [ 180.79207843 -295.0210232   118.23799221  175.19052185  399.47531096
+   71.23914478  -27.03574166  -89.38886905    2.35096082  -57.00733504
+   49.57922559 -120.36520507  -83.58686286   31.44007386  -84.18315746
+ -123.73204364  -65.94429687   52.39588607  -63.98515461   53.3196766 ]
+Coefficients: [60.58692801 98.649735   64.55680389 57.06246717 35.61331699]
+Intercept: 0.005488129784415818
+Mean Squared Error: 0.011344800318058875
+[0.72210 s] survived
+[*] Mutation score [2.11489 s]: 0.0%
+   - all: 1
+   - killed: 0 (0.0%)
+   - survived: 1 (100.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

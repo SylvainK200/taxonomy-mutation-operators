@@ -1,0 +1,137 @@
+[*] Start mutation process:
+   - targets: mutpy/result_8_BigCodeBench_14/result_8_BigCodeBench_14.py
+   - tests: mutpy/result_8_BigCodeBench_14/test_result_8_BigCodeBench_14.py
+[*] 4 tests passed:
+   - test_result_8_BigCodeBench_14 [0.00944 s]
+[*] Start mutants generation and execution:
+   - [#   1] COD result_8_BigCodeBench_14: 
+--------------------------------------------------------------------------------
+   5: def task_func(config_file_path, archive_dir='/home/user/archive'):
+   6:     
+   7:     config = configparser.ConfigParser()
+   8:     
+-  9:     if not (os.path.exists(config_file_path)):
++  9:     if os.path.exists(config_file_path):
+  10:         raise FileNotFoundError(f'The configuration file {config_file_path} does not exist.')
+  11:     
+  12:     config.read(config_file_path)
+  13:     
+--------------------------------------------------------------------------------
+[0.00701 s] killed by test_archive_content (test_result_8_BigCodeBench_14.TestCases)
+   - [#   2] COD result_8_BigCodeBench_14: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     config.read(config_file_path)
+  13:     
+  14:     
+- 15:     if ('Project' not in config or 'directory' not in config['Project']):
++ 15:     if ('Project' in config or 'directory' not in config['Project']):
+  16:         raise ValueError("The configuration file is missing the 'Project' section or 'directory' option.")
+  17:     
+  18:     project_dir = config['Project']['directory']
+  19:     
+--------------------------------------------------------------------------------
+[0.00627 s] killed by test_archive_content (test_result_8_BigCodeBench_14.TestCases)
+   - [#   3] COD result_8_BigCodeBench_14: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     config.read(config_file_path)
+  13:     
+  14:     
+- 15:     if ('Project' not in config or 'directory' not in config['Project']):
++ 15:     if ('Project' not in config or 'directory' in config['Project']):
+  16:         raise ValueError("The configuration file is missing the 'Project' section or 'directory' option.")
+  17:     
+  18:     project_dir = config['Project']['directory']
+  19:     
+--------------------------------------------------------------------------------
+[0.00506 s] killed by test_archive_content (test_result_8_BigCodeBench_14.TestCases)
+   - [#   4] COD result_8_BigCodeBench_14: 
+--------------------------------------------------------------------------------
+  16:         raise ValueError("The configuration file is missing the 'Project' section or 'directory' option.")
+  17:     
+  18:     project_dir = config['Project']['directory']
+  19:     
+- 20:     if not (os.path.exists(project_dir)):
++ 20:     if os.path.exists(project_dir):
+  21:         raise FileNotFoundError(f'The project directory {project_dir} does not exist.')
+  22:     
+  23:     
+  24:     os.makedirs(archive_dir, exist_ok=True)
+--------------------------------------------------------------------------------
+[0.00489 s] killed by test_archive_content (test_result_8_BigCodeBench_14.TestCases)
+   - [#   5] COI result_8_BigCodeBench_14: 
+--------------------------------------------------------------------------------
+   5: def task_func(config_file_path, archive_dir='/home/user/archive'):
+   6:     
+   7:     config = configparser.ConfigParser()
+   8:     
+-  9:     if not (os.path.exists(config_file_path)):
++  9:     if not ((not (os.path.exists(config_file_path)))):
+  10:         raise FileNotFoundError(f'The configuration file {config_file_path} does not exist.')
+  11:     
+  12:     config.read(config_file_path)
+  13:     
+--------------------------------------------------------------------------------
+[0.00518 s] killed by test_archive_content (test_result_8_BigCodeBench_14.TestCases)
+   - [#   6] COI result_8_BigCodeBench_14: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     config.read(config_file_path)
+  13:     
+  14:     
+- 15:     if ('Project' not in config or 'directory' not in config['Project']):
++ 15:     if not (('Project' not in config or 'directory' not in config['Project'])):
+  16:         raise ValueError("The configuration file is missing the 'Project' section or 'directory' option.")
+  17:     
+  18:     project_dir = config['Project']['directory']
+  19:     
+--------------------------------------------------------------------------------
+[0.00555 s] killed by test_archive_content (test_result_8_BigCodeBench_14.TestCases)
+   - [#   7] COI result_8_BigCodeBench_14: 
+--------------------------------------------------------------------------------
+  16:         raise ValueError("The configuration file is missing the 'Project' section or 'directory' option.")
+  17:     
+  18:     project_dir = config['Project']['directory']
+  19:     
+- 20:     if not (os.path.exists(project_dir)):
++ 20:     if not ((not (os.path.exists(project_dir)))):
+  21:         raise FileNotFoundError(f'The project directory {project_dir} does not exist.')
+  22:     
+  23:     
+  24:     os.makedirs(archive_dir, exist_ok=True)
+--------------------------------------------------------------------------------
+[0.00644 s] killed by test_archive_content (test_result_8_BigCodeBench_14.TestCases)
+   - [#   8] EXS result_8_BigCodeBench_14: 
+--------------------------------------------------------------------------------
+  28:         base_name = os.path.basename(os.path.normpath(project_dir))
+  29:         archive_path = os.path.join(archive_dir, base_name)
+  30:         shutil.make_archive(archive_path, 'zip', project_dir)
+  31:     except Exception as e:
+- 32:         raise Exception(f'Failed to create ZIP archive: {e}')
++ 32:         pass
+  33:     
+  34:     
+  35:     return True
+--------------------------------------------------------------------------------
+[0.01320 s] survived
+   - [#   9] LCR result_8_BigCodeBench_14: 
+--------------------------------------------------------------------------------
+  11:     
+  12:     config.read(config_file_path)
+  13:     
+  14:     
+- 15:     if ('Project' not in config or 'directory' not in config['Project']):
++ 15:     if ('Project' not in config and 'directory' not in config['Project']):
+  16:         raise ValueError("The configuration file is missing the 'Project' section or 'directory' option.")
+  17:     
+  18:     project_dir = config['Project']['directory']
+  19:     
+--------------------------------------------------------------------------------
+[0.01288 s] survived
+[*] Mutation score [0.20972 s]: 77.8%
+   - all: 9
+   - killed: 7 (77.8%)
+   - survived: 2 (22.2%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

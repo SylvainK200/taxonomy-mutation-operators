@@ -1,0 +1,15 @@
+[*] Start mutation process:
+   - targets: mutpy/result_449_BigCodeBench_782/result_449_BigCodeBench_782.py
+   - tests: mutpy/result_449_BigCodeBench_782/test_result_449_BigCodeBench_782.py
+       title                    title_url  id    category  views
+0  Article 0  samplewebsite.com/Article_0   0  Technology    992
+1  Article 1  samplewebsite.com/Article_1   1    Business    962
+2  Article 2  samplewebsite.com/Article_2   2      Sports    968
+3  Article 3  samplewebsite.com/Article_3   3      Health    991
+4  Article 4  samplewebsite.com/Article_4   4      Sports    993
+       title          title_url  id category  views
+0  Article 0  test.de/Article_0   0        B    963
+1  Article 1  test.de/Article_1   1        B    977
+2  Article 2  test.de/Article_2   2        B   1048
+[*] Tests failed:
+   - fail in test_rng (test_result_449_BigCodeBench_782.TestCases) - NameError: name 'pd' is not defined

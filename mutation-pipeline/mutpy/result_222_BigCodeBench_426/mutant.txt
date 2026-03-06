@@ -1,0 +1,5 @@
+[*] Start mutation process:
+   - targets: mutpy/result_222_BigCodeBench_426/result_222_BigCodeBench_426.py
+   - tests: mutpy/result_222_BigCodeBench_426/test_result_222_BigCodeBench_426.py
+[*] Tests failed:
+   - fail in test_invalid_threshold_non_integer (test_result_222_BigCodeBench_426.TestCases) - NameError: name 'os' is not defined

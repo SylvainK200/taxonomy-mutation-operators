@@ -1,0 +1,43 @@
+
+def triangle_area(a, b, c):
+    '''
+    Given the lengths of the three sides of a triangle. Return the area of
+    the triangle rounded to 2 decimal points if the three sides form a valid triangle. 
+    Otherwise return -1
+    Three sides make a valid triangle when the sum of any two sides is greater 
+    than the third side.
+    Example:
+    triangle_area(3, 4, 5) == 6.00
+    triangle_area(1, 2, 10) == -1
+    '''
+    # A triangle with sides a, b and c always has sides with lengths a, b & c.
+    # So there's only one possible combination of a, b and c with c > a + b
+    if a + b > c and a + c > b and b + c > a:
+        p = (a + b + c) / 2
+        area = math.sqrt(p * (p - a) * (p - b) * (p - c))
+        return round(area, 2)
+    return -1
+
+
+#Import error
+
+
+import math
+def triangle_area(a, b, c):
+    '''
+    Given the lengths of the three sides of a triangle. Return the area of
+    the triangle rounded to 2 decimal points if the three sides form a valid triangle.
+    Otherwise return -1
+    Three sides make a valid triangle when the sum of any two sides is greater
+    than the third side.
+    Example:
+    triangle_area(3, 4, 5) == 6.00
+    triangle_area(1, 2, 10) == -1
+    '''
+    # A triangle with sides a, b and c always has sides with lengths a, b & c.
+    # So there's only one possible combination of a, b and c with c > a + b
+    if a + b > c and a + c > b and b + c > a:
+        p = (a + b + c) / 2
+        area = math.sqrt(p * (p - a) * (p - b) * (p - c))
+        return round(area, 2)
+    return -1

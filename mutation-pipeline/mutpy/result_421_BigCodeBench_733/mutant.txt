@@ -1,0 +1,73 @@
+[*] Start mutation process:
+   - targets: mutpy/result_421_BigCodeBench_733/result_421_BigCodeBench_733.py
+   - tests: mutpy/result_421_BigCodeBench_733/test_result_421_BigCodeBench_733.py
+1
+[*] 8 tests passed:
+   - test_result_421_BigCodeBench_733 [0.00030 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOD result_421_BigCodeBench_733: 
+--------------------------------------------------------------------------------
+  32:     
+  33:     words = content.split()
+  34:     
+  35:     
+- 36:     words = words[:-1]
++ 36:     words = words[:1]
+  37:     
+  38:     
+  39:     non_stopword_count = sum((1 for word in words if word.lower() not in stop_words))
+  40:     
+--------------------------------------------------------------------------------
+0
+[0.00420 s] killed by test_case_1 (test_result_421_BigCodeBench_733.TestCases)
+   - [#   2] AOR result_421_BigCodeBench_733: 
+--------------------------------------------------------------------------------
+  32:     
+  33:     words = content.split()
+  34:     
+  35:     
+- 36:     words = words[:-1]
++ 36:     words = words[:+1]
+  37:     
+  38:     
+  39:     non_stopword_count = sum((1 for word in words if word.lower() not in stop_words))
+  40:     
+--------------------------------------------------------------------------------
+0
+[0.00455 s] killed by test_case_1 (test_result_421_BigCodeBench_733.TestCases)
+   - [#   3] COD result_421_BigCodeBench_733: 
+--------------------------------------------------------------------------------
+  35:     
+  36:     words = words[:-1]
+  37:     
+  38:     
+- 39:     non_stopword_count = sum((1 for word in words if word.lower() not in stop_words))
++ 39:     non_stopword_count = sum((1 for word in words if word.lower() in stop_words))
+  40:     
+  41:     return non_stopword_count
+  42: 
+  43: 
+--------------------------------------------------------------------------------
+3
+[0.00381 s] killed by test_case_1 (test_result_421_BigCodeBench_733.TestCases)
+   - [#   4] SIR result_421_BigCodeBench_733: 
+--------------------------------------------------------------------------------
+  32:     
+  33:     words = content.split()
+  34:     
+  35:     
+- 36:     words = words[:-1]
++ 36:     words = words[:]
+  37:     
+  38:     
+  39:     non_stopword_count = sum((1 for word in words if word.lower() not in stop_words))
+  40:     
+--------------------------------------------------------------------------------
+2
+[0.00431 s] killed by test_case_1 (test_result_421_BigCodeBench_733.TestCases)
+[*] Mutation score [0.12195 s]: 100.0%
+   - all: 4
+   - killed: 4 (100.0%)
+   - survived: 0 (0.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)

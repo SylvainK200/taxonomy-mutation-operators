@@ -1,0 +1,9 @@
+[*] Start mutation process:
+   - targets: mutpy/result_397_BigCodeBench_692/result_397_BigCodeBench_692.py
+   - tests: mutpy/result_397_BigCodeBench_692/test_result_397_BigCodeBench_692.py
+          0         1         2         3
+0  0.841471  0.909297  0.141120 -0.756802
+1 -0.958924 -0.279415  0.656987  0.989358
+2  0.412118 -0.544021 -0.999990 -0.536573
+[*] Tests failed:
+   - fail in test_case_1 (test_result_397_BigCodeBench_692.TestCases) - NameError: name 'math' is not defined

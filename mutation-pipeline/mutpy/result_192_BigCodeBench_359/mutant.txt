@@ -1,0 +1,9 @@
+[*] Start mutation process:
+   - targets: mutation-pipeline/mutpy/result_192_BigCodeBench_359/result_192_BigCodeBench_359.py
+   - tests: mutation-pipeline/mutpy/result_192_BigCodeBench_359/test_result_192_BigCodeBench_359.py
+Correlation coefficient: 0.9923
+[*] 5 tests passed:
+   - test_result_192_BigCodeBench_359 [0.03931 s]
+[*] Start mutants generation and execution:
+[*] Mutation score [0.82758 s]: 0.0%
+   - all: 0

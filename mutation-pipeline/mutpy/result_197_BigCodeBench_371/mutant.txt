@@ -1,0 +1,78 @@
+[*] Start mutation process:
+   - targets: mutpy/result_197_BigCodeBench_371/result_197_BigCodeBench_371.py
+   - tests: mutpy/result_197_BigCodeBench_371/test_result_197_BigCodeBench_371.py
+[*] 5 tests passed:
+   - test_result_197_BigCodeBench_371 [0.00244 s]
+[*] Start mutants generation and execution:
+   - [#   1] AOD result_197_BigCodeBench_371: 
+--------------------------------------------------------------------------------
+  27:     >>> print(int(df.iloc[0]['Scaled Values']))
+  28:     0
+  29:     """
+  30:     
+- 31:     l_reshaped = l.reshape(-1, 1)
++ 31:     l_reshaped = l.reshape(1, 1)
+  32:     
+  33:     
+  34:     scaler = MinMaxScaler()
+  35:     
+--------------------------------------------------------------------------------
+[0.01103 s] killed by test_case_1 (test_result_197_BigCodeBench_371.TestCases)
+   - [#   2] AOR result_197_BigCodeBench_371: 
+--------------------------------------------------------------------------------
+  27:     >>> print(int(df.iloc[0]['Scaled Values']))
+  28:     0
+  29:     """
+  30:     
+- 31:     l_reshaped = l.reshape(-1, 1)
++ 31:     l_reshaped = l.reshape(+1, 1)
+  32:     
+  33:     
+  34:     scaler = MinMaxScaler()
+  35:     
+--------------------------------------------------------------------------------
+[0.00681 s] killed by test_case_1 (test_result_197_BigCodeBench_371.TestCases)
+   - [#   3] COI result_197_BigCodeBench_371: 
+--------------------------------------------------------------------------------
+  41:     
+  42:     return df
+  43: 
+  44: 
+- 45: if __name__ == '__main__':
++ 45: if not (__name__ == '__main__'):
+  46:     l = np.array([10, 20, 30, 40, 50])
+  47:     df = task_func(l)
+  48:     print(df)
+--------------------------------------------------------------------------------
+   Scaled Values
+0           0.00
+1           0.25
+2           0.50
+3           0.75
+4           1.00
+[0.00981 s] survived
+   - [#   4] ROR result_197_BigCodeBench_371: 
+--------------------------------------------------------------------------------
+  41:     
+  42:     return df
+  43: 
+  44: 
+- 45: if __name__ == '__main__':
++ 45: if __name__ != '__main__':
+  46:     l = np.array([10, 20, 30, 40, 50])
+  47:     df = task_func(l)
+  48:     print(df)
+--------------------------------------------------------------------------------
+   Scaled Values
+0           0.00
+1           0.25
+2           0.50
+3           0.75
+4           1.00
+[0.01076 s] survived
+[*] Mutation score [0.70327 s]: 50.0%
+   - all: 4
+   - killed: 2 (50.0%)
+   - survived: 2 (50.0%)
+   - incompetent: 0 (0.0%)
+   - timeout: 0 (0.0%)
